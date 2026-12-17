@@ -1,8 +1,7 @@
-const CACHE_NAME = 'shinpro-scorecard-v3';
+const CACHE_NAME = 'shinpro-scorecard-v4';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
   './poster-all.jpg',
@@ -28,14 +27,16 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.pathname.endsWith('manifest.webmanifest')) {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }));
+    return;
+  }
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((resp) => {
-        const copy = resp.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        return resp;
-      }).catch(() => caches.match('./index.html'));
-    })
+    fetch(event.request).then((resp) => {
+      const copy = resp.clone();
+      caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+      return resp;
+    }).catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
   );
 });
