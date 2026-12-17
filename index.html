@@ -563,13 +563,21 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     var i, h;
     for (i = 1; i <= S.playerCount; i++){
       var per = {}, total = 0, parSum = 0, entered = 0;
+      var eagles = 0, birdies = 0, pars = 0;
       for (h = 1; h <= holes; h++){
         var v = getScore(i, h);
-        if (v !== null){ per[h] = v; total += v; parSum += getPar(h); entered++; }
+        if (v !== null){
+          var pv = getPar(h);
+          per[h] = v; total += v; parSum += pv; entered++;
+          if (v <= pv - 2) eagles++;
+          else if (v === pv - 1) birdies++;
+          else if (v === pv) pars++;
+        }
       }
       rows.push({
         i: i, name: playerName(i), color: pcolor(i), year: birthYear(i),
         per: per, total: total, parSum: parSum, diff: total - parSum, entered: entered,
+        eagles: eagles, birdies: birdies, pars: pars,
         rank: 0, note: null
       });
     }
@@ -616,8 +624,20 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
       r.note = tieReason(r, other);
     });
 
+    function topAward(key){
+      var max = 0;
+      played.forEach(function(r){ if (r[key] > max) max = r[key]; });
+      if (max <= 0) return { max: 0, winners: [] };
+      var ws = played.filter(function(r){ return r[key] === max; });
+      return { max: max, winners: ws };
+    }
+    var awards = {
+      eagle: topAward('eagles'),
+      birdie: topAward('birdies'),
+      par: topAward('pars')
+    };
     var complete = played.length > 0 && played.every(function(r){ return r.entered === holes; });
-    return { rows: rows, played: played, unplayed: unplayed, holes: holes, W: W, complete: complete };
+    return { rows: rows, played: played, unplayed: unplayed, holes: holes, W: W, complete: complete, awards: awards };
   }
 
   /* ================= dom helpers ================= */
@@ -995,6 +1015,14 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
       lines.push(line);
     });
     st.unplayed.forEach(function(r){ lines.push(r.name + ' 기록 없음'); });
+    if (st.awards){
+      function awLine(label, aw){
+        if (!aw || !aw.winners.length) return null;
+        return label + ': ' + aw.winners.map(function(w){ return w.name; }).join(', ') + ' (' + aw.max + '개)';
+      }
+      var awParts = [awLine('다이글상', st.awards.eagle), awLine('다버디상', st.awards.birdie), awLine('다파상', st.awards.par)].filter(Boolean);
+      if (awParts.length) lines.push('🏅 특별상 · ' + awParts.join(' / '));
+    }
     var tieUsed = st.played.some(function(r){ return !!r.note; });
     if (tieUsed) lines.push('동타는 백카운터(마지막 9홀부터) → 연장자 순으로 순위를 정했습니다.');
     return lines.join('\n');
@@ -1521,6 +1549,24 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
       ));
     });
     frag.appendChild(ranks);
+
+    if (st.awards){
+      var awCard = el('section', { class: 'card', style: 'margin-top:10px' });
+      awCard.appendChild(el('div', { class: 'card-title', text: '🏅 특별상 (다이글 · 다버디 · 다파)' }));
+      function awRow(label, aw){
+        var txt = (aw && aw.winners.length)
+          ? aw.winners.map(function(w){ return w.name; }).join(' · ') + ' (' + aw.max + '개)'
+          : '해당 없음';
+        return el('div', { style: 'display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:17px' },
+          el('span', { style: 'font-weight:700;color:var(--text)', text: label }),
+          el('span', { style: 'font-weight:700;color:' + ((aw && aw.winners.length) ? 'var(--grass)' : 'var(--muted)'), text: txt })
+        );
+      }
+      awCard.appendChild(awRow('🦅 다이글상', st.awards.eagle));
+      awCard.appendChild(awRow('🐦 다버디상', st.awards.birdie));
+      awCard.appendChild(awRow('⛳ 다파상', st.awards.par));
+      frag.appendChild(awCard);
+    }
 
     if (!st.complete){
       var shortPlayer = st.played.filter(function(r){ return r.entered < S.holeCount; })[0];
