@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shinpro-scorecard-v6';
+const CACHE_NAME = 'shinpro-scorecard-v7';
 const ASSETS = [
   './',
   './index.html',

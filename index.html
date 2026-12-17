@@ -1774,7 +1774,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
         S.holeCount + '홀 중 ' + filled + '홀 입력됨'),
       el('button', { class: 'btn primary wide', type: 'button', onclick: function(){ switchTab('result'); } }, '결과 보기', iconEl('chev-right', 18))
     ));
-    frag.appendChild(el('p', { class: 'hint', text: '사진을 올리고 \'사진 읽어서 자동 입력\'을 누르면 똘똘아가 사진을 읽어 이름·타수를 채워 넣습니다. 채워진 뒤에는 화면에서 바로 고칠 수 있어요.' }));
+    frag.appendChild(el('p', { class: 'hint', text: '종이 스코어카드 사진을 띄워 놓고 바로 옆 칸에 이름과 홀별 타수를 적으면 등수(백카운터·나이순)와 다이글·다버디·다파상까지 자동 계산됩니다.' }));
     return frag;
   }
 
