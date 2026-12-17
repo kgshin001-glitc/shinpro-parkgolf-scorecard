@@ -1,0 +1,9 @@
+{
+  "name": "신프로 아카데미 파크골프 스코어카드",
+  "short_name": "신프로 스코어카드",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f2d1e",
+  "theme_color": "#0f2d1e",
+  "lang": "ko"
+}
