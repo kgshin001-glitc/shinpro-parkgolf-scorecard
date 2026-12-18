@@ -288,6 +288,34 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
 .aca-cdesc{font-size:16px;color:var(--muted);line-height:1.45;margin:0 0 8px}
 .aca-poster-main{width:100%;border-radius:12px;border:1px solid var(--line-2);display:block;cursor:pointer;margin-top:8px}
 .aca-list{margin:8px 0 0;padding-left:18px;font-size:16.5px;line-height:1.65;color:var(--text)}
+
+/* ---------- quick menu & courses & history ---------- */
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.quick-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;min-height:104px;padding:14px;border-radius:18px;border:1.5px solid var(--line-2);background:var(--card);color:var(--text);text-align:left;box-shadow:var(--shadow);word-break:keep-all}
+.quick-card:active{transform:scale(.98);border-color:var(--grass)}
+.quick-card .qc-top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.quick-card .qc-ico{width:38px;height:38px;border-radius:12px;background:var(--card-2);color:var(--grass);display:grid;place-items:center}
+.quick-card .qc-badge{font-size:13px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--deep);color:var(--gold-2)}
+.quick-card .qc-title{font-family:Jua,Pretendard,sans-serif;font-size:20px;line-height:1.25;color:var(--text)}
+.quick-card .qc-sub{font-size:14px;color:var(--muted);line-height:1.3}
+.course-item{padding:12px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card-2);margin-top:9px}
+.course-item.on{border-color:var(--grass);background:var(--card)}
+.course-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.course-name{font-family:Jua,Pretendard,sans-serif;font-size:19px;color:var(--text);word-break:keep-all}
+.course-meta{font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.course-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.course-actions .btn{min-height:42px;font-size:15.5px;padding:0 12px}
+.hist-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.hstat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.hstat b{display:block;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:28px;color:var(--num);line-height:1.05}
+.hstat span{font-size:13.5px;color:var(--muted)}
+.hist-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:10px;box-shadow:var(--shadow)}
+.hist-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.hist-date{font-size:14.5px;color:var(--muted);font-weight:700}
+.hist-title{font-family:Jua,Pretendard,sans-serif;font-size:20px;color:var(--text);margin-top:2px;word-break:keep-all}
+.hist-ranks{margin-top:8px;font-size:16px;line-height:1.55;color:var(--text)}
+.hist-del{border:1px solid var(--line-2);background:var(--card-2);color:var(--muted);border-radius:10px;padding:5px 10px;font-size:14px;font-weight:700}
+
 .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(8px);bottom:calc(86px + env(safe-area-inset-bottom));z-index:90;background:rgba(12,36,24,.96);color:#f6f1e4;font-size:16.5px;padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:88vw;text-align:center;line-height:1.4}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -413,6 +441,157 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     [3, [4,4,3,4,4,3,4,4,5, 4,4,3,4,5,3,4,4,5]],   // 박순자 71
     [4, [3,5,3,4,4,3,5,3,5, 3,5,3,4,5,3,4,4,5]]    // 이철수 71 (박순자와 백카운터까지 동일 → 연장자 우선)
   ];
+
+
+  var COURSE_PRESETS = [
+    { id: 'custom', name: '직접 설정 (표준 9홀 33타)', area: '안산', holes: 18, desc: '표준 파3×4·파4×4·파5×1 (9홀 33타 · 18홀 66타)', query: '안산 파크골프장', weather: '안산 날씨' },
+    { id: 'ansan-hosu', name: '안산 호수공원 파크골프장', area: '안산시 단원구 고잔동', holes: 18, desc: '18홀 (A·B코스) · 표준 파 66타 · 잔디 평지형', query: '안산 호수공원 파크골프장', weather: '안산 고잔동 날씨' },
+    { id: 'ansan-sangnok', name: '안산 상록수 파크골프장', area: '안산시 상록구', holes: 18, desc: '9홀×2회전 (18홀) · 표준 파 66타', query: '안산 파크골프장', weather: '안산 상록구 날씨' },
+    { id: 'daebudo', name: '대부도 파크골프리조트', area: '안산시 단원구 대부도', holes: 18, desc: 'A·B·C·D코스 (18~36홀) · 표준 파 66타', query: '대부도 파크골프리조트', weather: '안산 대부동 날씨' },
+    { id: 'bucheon-sangdong', name: '부천 상동 파크골프장', area: '부천시 원미구 상동', holes: 18, desc: '18홀 · 표준 파 66타 · 부천시협회장배 구장', query: '부천 상동 파크골프장', weather: '부천 상동 날씨' },
+    { id: 'siheung-gaetgol', name: '시흥 갯골생태공원 파크골프장', area: '시흥시 장곡동', holes: 18, desc: '18홀 · 표준 파 66타 · 바람 변수 참고', query: '시흥 갯골생태공원 파크골프장', weather: '시흥 장곡동 날씨' }
+  ];
+  function currentCourse(){
+    var cid = lsGet('cfg.courseId') || 'custom';
+    for (var i = 0; i < COURSE_PRESETS.length; i++){
+      if (COURSE_PRESETS[i].id === cid) return COURSE_PRESETS[i];
+    }
+    return COURSE_PRESETS[0];
+  }
+  function selectCourse(cid){
+    lsSet('cfg.courseId', cid);
+    var c = currentCourse();
+    if (c.holes && HOLE_OPTIONS.indexOf(c.holes) >= 0){
+      S.holeCount = c.holes;
+      lsSet(LS.holeCount, S.holeCount);
+    }
+    closeSheet();
+    refresh();
+    toast(c.name + ' 선택됨');
+  }
+  function loadHistory(){
+    try{
+      var raw = lsGet('round.history');
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    }catch(e){ return []; }
+  }
+  function saveHistoryList(arr){
+    try{ lsSet('round.history', JSON.stringify(arr.slice(0, 60))); return true; }catch(e){ return false; }
+  }
+  function saveCurrentRoundToHistory(){
+    var st = standings();
+    if (!st.played.length){ toast('저장할 타수 기록이 없어요'); return; }
+    var c = currentCourse();
+    var item = {
+      id: String(Date.now()),
+      date: roundDateISO(),
+      course: c.name,
+      holes: S.holeCount,
+      playerCount: st.played.length,
+      parSum: st.played[0].parSum,
+      top3: st.played.slice(0, 4).map(function(r){
+        return { rank: r.rank, name: r.name, total: r.total, diff: r.diff, eagles: r.eagles, birdies: r.birdies, pars: r.pars };
+      }),
+      me: st.played[0] ? {
+        name: playerName(1),
+        total: (st.played.filter(function(r){ return r.i === 1; })[0] || st.played[0]).total,
+        diff: (st.played.filter(function(r){ return r.i === 1; })[0] || st.played[0]).diff,
+        eagles: (st.played.filter(function(r){ return r.i === 1; })[0] || st.played[0]).eagles,
+        birdies: (st.played.filter(function(r){ return r.i === 1; })[0] || st.played[0]).birdies,
+        pars: (st.played.filter(function(r){ return r.i === 1; })[0] || st.played[0]).pars
+      } : null
+    };
+    var arr = loadHistory();
+    arr.unshift(item);
+    saveHistoryList(arr);
+    toast('지난 기록에 저장했어요!');
+    refresh();
+  }
+  function openCoursesSheet(){
+    var cur = currentCourse();
+    var box = el('div', null,
+      el('div', { class: 'kp-head' },
+        el('div', null,
+          el('div', { class: 'kp-title', text: '⛳ 구장 · 코스 정보' }),
+          el('div', { class: 'kp-sub', text: '구장을 고르면 길찾기·날씨도 바로 열 수 있어요' })
+        ),
+        el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
+      )
+    );
+    COURSE_PRESETS.forEach(function(c){
+      var isCur = c.id === cur.id;
+      box.appendChild(el('div', { class: 'course-item' + (isCur ? ' on' : '') },
+        el('div', { class: 'course-head' },
+          el('div', { class: 'course-name', text: c.name }),
+          isCur ? el('span', { class: 'demo-chip', style: 'background:var(--grass);color:#fff', text: '선택됨' }) : null
+        ),
+        el('div', { class: 'course-meta', text: c.area + ' · ' + c.desc }),
+        el('div', { class: 'course-actions' },
+          el('button', { class: 'btn primary', type: 'button', text: isCur ? '사용 중' : '이 구장 선택', onclick: function(){ selectCourse(c.id); } }),
+          el('a', { class: 'btn', href: 'https://map.kakao.com/link/search/' + encodeURIComponent(c.query), target: '_blank', rel: 'noopener' }, '🗺️ 길찾기'),
+          el('a', { class: 'btn', href: 'https://m.search.naver.com/search.naver?query=' + encodeURIComponent(c.weather), target: '_blank', rel: 'noopener' }, '🌤️ 날씨')
+        )
+      ));
+    });
+    openSheet(box);
+  }
+  function viewHistory(){
+    var frag = el('div', { class: 'view-history' });
+    frag.appendChild(el('div', { class: 'paper-head' },
+      el('button', { class: 'backbtn', type: 'button', onclick: function(){ switchTab('home'); } }, iconEl('back', 16), '홈'),
+      el('div', { class: 'paper-title', text: '지난 라운딩 기록 · 통계' })
+    ));
+    var list = loadHistory();
+    if (!list.length){
+      frag.appendChild(el('div', { class: 'empty-note' },
+        el('div', { class: 'kp-title', text: '아직 저장된 기록이 없어요', style: 'margin-bottom:6px' }),
+        '경기를 마친 뒤 결과 화면에서 [이 경기 기록 저장] 버튼을 누르면 날짜·구장·평균 타수 통계가 여기에 쌓입니다.'
+      ));
+      frag.appendChild(el('div', { class: 'btnrow' },
+        el('button', { class: 'btn primary wide', type: 'button', onclick: function(){ switchTab('result'); } }, '결과 화면으로 가기')
+      ));
+      return frag;
+    }
+    var sumTotal = 0, best = 999, birdSum = 0, parSum = 0;
+    list.forEach(function(h){
+      var t = (h.me && h.me.total) ? h.me.total : (h.top3[0] ? h.top3[0].total : 0);
+      sumTotal += t;
+      if (t > 0 && t < best) best = t;
+      if (h.me){ birdSum += (h.me.birdies || 0); parSum += (h.me.pars || 0); }
+    });
+    var avg = (sumTotal / list.length).toFixed(1);
+    frag.appendChild(el('div', { class: 'hist-stats' },
+      el('div', { class: 'hstat' }, el('b', { text: String(list.length) }), el('span', { text: '총 라운딩' })),
+      el('div', { class: 'hstat' }, el('b', { text: avg }), el('span', { text: '평균 타수' })),
+      el('div', { class: 'hstat' }, el('b', { text: best < 999 ? String(best) : '–' }), el('span', { text: '최저 타수' }))
+    ));
+    frag.appendChild(el('p', { class: 'hint', text: '누적 버디 ' + birdSum + '개 · 파 ' + parSum + '개 (폰 안에 안전하게 보관됩니다)' }));
+    list.forEach(function(h){
+      var lines = (h.top3 || []).map(function(r){
+        return r.rank + '위 ' + r.name + ' ' + r.total + '타(' + fmtDiff(r.diff) + ')';
+      }).join(' · ');
+      frag.appendChild(el('div', { class: 'hist-item' },
+        el('div', { class: 'hist-top' },
+          el('div', null,
+            el('div', { class: 'hist-date', text: fmtDateDots(h.date) + ' · ' + h.holes + '홀 · ' + h.playerCount + '명' }),
+            el('div', { class: 'hist-title', text: h.course || '파크골프장' })
+          ),
+          el('button', {
+            class: 'hist-del', type: 'button', text: '삭제',
+            onclick: function(){
+              var next = loadHistory().filter(function(x){ return x.id !== h.id; });
+              saveHistoryList(next);
+              refresh();
+              toast('기록을 삭제했어요');
+            }
+          })
+        ),
+        el('div', { class: 'hist-ranks', text: lines })
+      ));
+    });
+    return frag;
+  }
 
   /* ================= storage ================= */
   function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -1283,6 +1462,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     if (S.tab === 'record') node = viewRecord();
     else if (S.tab === 'result') node = viewResult();
     else if (S.tab === 'paper') node = viewPaper();
+    else if (S.tab === 'history') node = viewHistory();
     else if (S.tab === 'academy') node = viewAcademy();
     else node = viewHome();
     clear(v);
@@ -1337,6 +1517,31 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
       }
     }, iconEl('pencil', 20), ctaLabel));
     frag.appendChild(hero);
+
+    var histCount = loadHistory().length;
+    var curCourseObj = currentCourse();
+    var qgrid = el('div', { class: 'quick-grid' },
+      el('button', { class: 'quick-card', type: 'button', onclick: function(){
+        if (demoMode){ leaveDemo(); refresh(); }
+        switchTab('record');
+      } },
+        el('div', { class: 'qc-top' }, el('span', { class: 'qc-ico' }, iconEl('pencil', 20)), el('span', { class: 'qc-badge', text: S.holeCount + '홀' })),
+        el('div', null, el('div', { class: 'qc-title', text: '점수 적기' }), el('div', { class: 'qc-sub', text: '큰 숫자판으로 바로 입력' }))
+      ),
+      el('button', { class: 'quick-card', type: 'button', onclick: function(){ switchTab('history'); } },
+        el('div', { class: 'qc-top' }, el('span', { class: 'qc-ico' }, iconEl('trophy', 20)), el('span', { class: 'qc-badge', text: histCount + '건' })),
+        el('div', null, el('div', { class: 'qc-title', text: '지난 기록 보기' }), el('div', { class: 'qc-sub', text: '평균 타수 · 날짜별 기록' }))
+      ),
+      el('button', { class: 'quick-card', type: 'button', onclick: openCoursesSheet },
+        el('div', { class: 'qc-top' }, el('span', { class: 'qc-ico' }, iconEl('flag', 20)), el('span', { class: 'qc-badge', text: '코스' })),
+        el('div', null, el('div', { class: 'qc-title', text: '구장 · 코스 정보' }), el('div', { class: 'qc-sub', text: curCourseObj.name }))
+      ),
+      el('button', { class: 'quick-card', type: 'button', onclick: function(){ switchTab('paper'); } },
+        el('div', { class: 'qc-top' }, el('span', { class: 'qc-ico' }, iconEl('camera', 20)), el('span', { class: 'qc-badge', text: '정산' })),
+        el('div', null, el('div', { class: 'qc-title', text: '종이 카드 정산' }), el('div', { class: 'qc-sub', text: '사진 띄우고 타수 정리' }))
+      )
+    );
+    frag.appendChild(qgrid);
 
     var setup = el('section', { class: 'card', style: 'margin-top:10px' });
     setup.appendChild(el('h2', { class: 'card-title', text: '라운드 준비' }));
@@ -1614,9 +1819,11 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     frag.appendChild(resultTable(st));
 
     var sharebox = el('section', { class: 'sharebox' });
-    sharebox.appendChild(el('h3', { text: '결과 보내기' }));
+    sharebox.appendChild(el('h3', { text: '기록 저장 · 결과 보내기' }));
     var btns = el('div', { class: 'sharebtns' },
-      el('button', { class: 'btn primary', type: 'button', onclick: doCopyResult },
+      el('button', { class: 'btn primary', type: 'button', onclick: saveCurrentRoundToHistory },
+        '💾 이 경기 기록 저장하기'),
+      el('button', { class: 'btn', type: 'button', onclick: doCopyResult },
         iconEl('copy', 18), '결과 글 보기 · 복사'),
       el('button', {
         class: 'btn', type: 'button',
