@@ -318,6 +318,28 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
 
 .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(8px);bottom:calc(86px + env(safe-area-inset-bottom));z-index:90;background:rgba(12,36,24,.96);color:#f6f1e4;font-size:16.5px;padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:88vw;text-align:center;line-height:1.4}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---------- v15: 구장 검색·지역 필터 & 9홀 이어서 치기 ---------- */
+.chips.hole-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.extend-btn{width:100%;margin-top:10px;min-height:54px;padding:0 12px;border-radius:15px;border:1.5px dashed var(--grass);background:var(--card);color:var(--grass);font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;word-break:keep-all}
+.extend-btn:active{transform:scale(.99);background:var(--card-2)}
+@media (prefers-color-scheme:dark){ .extend-btn{color:var(--grass-2)} }
+.course-search{width:100%;margin-top:10px;font-size:17px}
+.course-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.course-chips .chip-btn{flex:0 0 auto;height:44px;padding:0 12px;font-size:15.5px;border-radius:12px}
+.course-count{font-size:14px;color:var(--muted);margin-top:10px;padding:0 2px}
+.course-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;text-align:left}
+.course-toggle .course-name{flex:1 1 auto;min-width:0}
+.course-toggle svg{flex:0 0 auto;color:var(--muted)}
+.course-badge{flex:0 0 auto;font-size:12.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--card-3);color:var(--muted);white-space:nowrap}
+.course-item.open{border-color:var(--grass);background:var(--card)}
+.course-detail{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.course-line{margin:0 0 5px;font-size:14.5px;color:var(--text);line-height:1.5;word-break:keep-all}
+.course-detail .course-actions{margin-top:8px}
+.course-detail .course-actions .btn{text-decoration:none}
+.course-subhead{font-size:14px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+.course-holes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.course-holes .chip-btn{height:46px;font-size:16.5px;border-radius:12px;color:var(--text)}
+.course-cta{width:100%;margin-top:10px;min-height:56px;font-size:17.5px}
 </style>
 </head>
 <body>
@@ -326,7 +348,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     <div class="brand-mark" id="brandMark" aria-hidden="true"></div>
     <div class="brand-text">
       <h1>신프로 아카데미 파크골프 스코어카드</h1>
-      <p class="tagline">9~54홀 · 인원 제한 없음 · 상담 <a class="tel-a" href="tel:01090947247">010-9094-7247</a></p>
+      <p class="tagline">9~72홀 · 인원 제한 없음 · 상담 <a class="tel-a" href="tel:01090947247">010-9094-7247</a></p>
     </div>
   </header>
   <div id="academyStatic" hidden>
@@ -398,8 +420,8 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
   'use strict';
 
   /* ================= constants ================= */
-  var MAX_HOLES = 54;
-  var HOLE_OPTIONS = [9, 18, 27, 36, 45, 54];
+  var MAX_HOLES = 72;
+  var HOLE_OPTIONS = [9, 18, 27, 36, 45, 54, 63, 72];
   var MAX_PLAYERS = 999;
   var PLAYER_OPTIONS = [];            /* 인원 제한 없음 */
   var DEFAULT_NAMES = ['신재균', '동반 1', '동반 2', '동반 3'];
@@ -409,7 +431,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
   function pcolor(i){ return PCOLORS[(i - 1) % PCOLORS.length]; }
   var MAX_SCORE = 99;
   /* 파크골프 표준 파: 9홀 33타 = 파3×4 + 파4×4 + 파5×1. 9홀마다 반복해
-     18홀 66타 / 36홀 132타 / 54홀 198타. 구장별로 다르면 홀마다 파 칩으로 고칠 수 있음. */
+     18홀 66타 / 36홀 132타 / 54홀 198타 / 63홀 231타 / 72홀 264타. 구장별로 다르면 홀마다 파 칩으로 고칠 수 있음. */
   var PAR_PATTERN = [3, 4, 3, 4, 4, 3, 4, 3, 5];
   function defaultPar(h){ return PAR_PATTERN[(h - 1) % PAR_PATTERN.length]; }
   /* 9홀 코스를 여러 바퀴 돌 때(예: 9홀×4 = 36홀) 파를 9홀 단위로 똑같이 맞춤 */
@@ -443,31 +465,112 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
   ];
 
 
-  var COURSE_PRESETS = [
-    { id: 'custom', name: '직접 설정 (표준 9홀 33타)', area: '안산', holes: 18, desc: '표준 파3×4·파4×4·파5×1 (9홀 33타 · 18홀 66타)', query: '안산 파크골프장', weather: '안산 날씨' },
-    { id: 'ansan-hosu', name: '안산 호수공원 파크골프장', area: '안산시 단원구 고잔동', holes: 18, desc: '18홀 (A·B코스) · 표준 파 66타 · 잔디 평지형', query: '안산 호수공원 파크골프장', weather: '안산 고잔동 날씨' },
-    { id: 'ansan-sangnok', name: '안산 상록수 파크골프장', area: '안산시 상록구', holes: 18, desc: '9홀×2회전 (18홀) · 표준 파 66타', query: '안산 파크골프장', weather: '안산 상록구 날씨' },
-    { id: 'daebudo', name: '대부도 파크골프리조트', area: '안산시 단원구 대부도', holes: 18, desc: 'A·B·C·D코스 (18~36홀) · 표준 파 66타', query: '대부도 파크골프리조트', weather: '안산 대부동 날씨' },
-    { id: 'bucheon-sangdong', name: '부천 상동 파크골프장', area: '부천시 원미구 상동', holes: 18, desc: '18홀 · 표준 파 66타 · 부천시협회장배 구장', query: '부천 상동 파크골프장', weather: '부천 상동 날씨' },
-    { id: 'siheung-gaetgol', name: '시흥 갯골생태공원 파크골프장', area: '시흥시 장곡동', holes: 18, desc: '18홀 · 표준 파 66타 · 바람 변수 참고', query: '시흥 갯골생태공원 파크골프장', weather: '시흥 장곡동 날씨' }
+  /* ================= 파크골프장 정보 (v15: 공식 명칭·실제 구장만) ================= */
+  var CUSTOM_COURSE = {
+    id: 'custom', region: 'custom',
+    name: '직접 설정 (9~72홀 자유 설정)',
+    addr: '', spec: '', fee: '', closed: '', phone: '', holes: 18, weather: '날씨',
+    desc: '원하는 홀 수(9~72홀)와 코스별 파를 직접 정해 기록'
+  };
+  var COURSE_REGIONS = [
+    { id: 'all', label: '전체' },
+    { id: 'ansan', label: '안산·근접' },
+    { id: 'daebudo', label: '대부도·선재도' },
+    { id: 'gyeonggi', label: '경기' },
+    { id: 'incheon', label: '인천' }
   ];
+  function regionLabel(id){
+    for (var r = 0; r < COURSE_REGIONS.length; r++){ if (COURSE_REGIONS[r].id === id) return COURSE_REGIONS[r].label; }
+    return '';
+  }
+  /* holes: 구장 기준 홀 수. 9~72홀 선택 칩의 기본값은 9~72홀 중 가능한 값으로 자동 조정. */
+  var COURSES = [
+    /* 안산·근접 */
+    { id: 'ansan-singil', region: 'ansan', name: '안산신길파크골프장', addr: '경기도 안산시 단원구 중앙대로 114 (신길동)', spec: '18홀(A·B코스)', fee: '', closed: '', phone: '031-481-4998', holes: 18, weather: '안산 신길동 날씨' },
+    { id: 'siheung-dani', region: 'ansan', name: '다니파크골프장 (목감동)', addr: '경기도 시흥시 마산로 43 (조남동 689 다니체육공원)', spec: '9홀', fee: '무료', closed: '월 휴장', phone: '031-8084-0143', holes: 9, weather: '시흥 목감동 날씨' },
+    { id: 'siheung-janghyeon', region: 'ansan', name: '장현파크골프장', addr: '경기도 시흥시 장현동 702-1 (연성체육공원 1호)', spec: '9홀', fee: '무료', closed: '월 휴장', phone: '', holes: 9, weather: '시흥 장현동 날씨' },
+    { id: 'siheung-huimang', region: 'ansan', name: '희망공원파크골프장', addr: '경기도 시흥시 군자천로131번길 64 (정왕동 1358)', spec: '18홀(A·B코스)', fee: '유료', closed: '월 휴장', phone: '031-8084-0145', holes: 18, weather: '시흥 정왕동 날씨' },
+    { id: 'siheung-eungye', region: 'ansan', name: '은계파크골프장', addr: '경기도 시흥시 은행동 670 (은계수변공원 3호)', spec: '9홀', fee: '무료', closed: '월 휴장', phone: '', holes: 9, weather: '시흥 은행동 날씨' },
+    { id: 'hwaseong-hyangnam', region: 'ansan', name: '향남오음공원파크골프장 (향남2지구)', addr: '경기도 화성시 향남읍 하길리 1512 (화성한우마을 옆)', spec: '9~18홀', fee: '유료', closed: '', phone: '031-8059-5983', holes: 18, weather: '화성 향남 날씨' },
+    /* 대부도·선재도 */
+    { id: 'daebudo-resort', region: 'daebudo', name: '대부도파크골프리조트', addr: '경기도 안산시 단원구 선감동 683-61', spec: '36홀(64홀 운영)', fee: '유료', closed: '', phone: '1644-3655', holes: 36, weather: '안산 대부동 날씨' },
+    { id: 'daebudo-badahyanggi', region: 'daebudo', name: '대부바다향기테마파크 파크골프장', addr: '경기도 안산시 단원구 대부황금로 1480-7 (화훼단지)', spec: '18홀(A·B코스)', fee: '무료', closed: '', phone: '', holes: 18, weather: '안산 대부동 날씨' },
+    { id: 'seonjaedo', region: 'daebudo', name: '선재도 파크골프장', addr: '인천시 옹진군 영흥면 선재리 일원', spec: '18~36홀', fee: '', closed: '', phone: '', holes: 18, weather: '인천 영흥도 날씨' },
+    /* 경기 */
+    { id: 'bucheon-sangdong', region: 'gyeonggi', name: '상동영상문화단지 임시 파크골프장', addr: '경기도 부천시 원미구 길주로 1', spec: '18홀', fee: '무료', closed: '', phone: '', holes: 18, weather: '부천 상동 날씨' },
+    { id: 'bucheon-kkachiul', region: 'gyeonggi', name: '까치울임시파크골프장', addr: '경기도 부천시 오정구 길주로 691', spec: '9홀', fee: '무료', closed: '', phone: '', holes: 9, weather: '부천 오정구 날씨' },
+    { id: 'gwangmyeong-soha', region: 'gyeonggi', name: '광명소하파크골프장', addr: '경기도 광명시 소하동 1-1', spec: '9홀', fee: '무료', closed: '', phone: '', holes: 9, weather: '광명 소하동 날씨' },
+    { id: 'gunpo-chomakgol', region: 'gyeonggi', name: '초막골생태공원 파크골프장', addr: '경기도 군포시 초막골길 164', spec: '9홀', fee: '무료', closed: '', phone: '', holes: 9, weather: '군포 초막골 날씨' },
+    { id: 'anyang-saemul', region: 'gyeonggi', name: '안양새물공원파크골프장', addr: '경기도 안양시 만안구 석천로 1', spec: '18홀', fee: '유료', closed: '', phone: '', holes: 18, weather: '안양 만안구 날씨' },
+    { id: 'suwon-chilbo', region: 'gyeonggi', name: '수원시파크골프장 (칠보)', addr: '경기도 수원시 권선구 서수원로577번길 171', spec: '9홀', fee: '무료', closed: '', phone: '', holes: 9, weather: '수원 권선구 날씨' },
+    { id: 'hwaseong-dongtan', region: 'gyeonggi', name: '동탄2수질복원센터 파크골프장', addr: '경기도 화성시 동탄산단7길 74', spec: '18홀', fee: '유료', closed: '', phone: '', holes: 18, weather: '화성 동탄 날씨' },
+    { id: 'seongnam-seohyeon', region: 'gyeonggi', name: '성남시파크골프장 (서현·수내)', addr: '경기도 성남시 분당구 서현동 290-3', spec: '18홀', fee: '무료', closed: '', phone: '', holes: 18, weather: '성남 분당 날씨' },
+    { id: 'yongin-giheung', region: 'gyeonggi', name: '기흥호수공원 파크골프장', addr: '경기도 용인시 기흥구 덕영대로 1826', spec: '14홀', fee: '무료', closed: '', phone: '', holes: 14, weather: '용인 기흥 날씨' },
+    { id: 'pyeongtaek', region: 'gyeonggi', name: '평택파크골프장', addr: '경기도 평택시 비전동 1005-1', spec: '18홀', fee: '유료', closed: '', phone: '', holes: 18, weather: '평택 비전동 날씨' },
+    { id: 'yangpyeong', region: 'gyeonggi', name: '양평파크골프장', addr: '경기도 양평군 강상면 교평리 419', spec: '81홀', fee: '유료', closed: '', phone: '', holes: 81, weather: '양평 강상면 날씨' },
+    { id: 'yeoju-ohak', region: 'gyeonggi', name: '여주파크골프장 (오학)', addr: '경기도 여주시 강변북로 241', spec: '63홀', fee: '유료', closed: '', phone: '', holes: 63, weather: '여주 오학동 날씨' },
+    { id: 'gapyeong', region: 'gyeonggi', name: '가평파크골프장', addr: '경기도 가평군 청평면 대성리 388-13', spec: '36홀', fee: '유료', closed: '', phone: '', holes: 36, weather: '가평 청평 날씨' },
+    { id: 'hanam-misa', region: 'gyeonggi', name: '하남시파크골프장 (미사리)', addr: '경기도 하남시 미사대로 505', spec: '18홀', fee: '무료/유료', closed: '', phone: '', holes: 18, weather: '하남 미사 날씨' },
+    { id: 'goyang-seongjeo', region: 'gyeonggi', name: '성저파크골프장', addr: '경기도 고양시 일산서구 중앙로 1601', spec: '18홀', fee: '유료', closed: '', phone: '', holes: 18, weather: '고양 일산서구 날씨' },
+    { id: 'namyangju-mieum', region: 'gyeonggi', name: '미음나루 파크골프장', addr: '경기도 남양주시 수석동 369-1', spec: '27홀', fee: '무료', closed: '', phone: '', holes: 27, weather: '남양주 수석동 날씨' },
+    { id: 'paju-simhaksan', region: 'gyeonggi', name: '심학산 파크골프장', addr: '경기도 파주시 동패동 2112', spec: '18홀', fee: '유료', closed: '', phone: '', holes: 18, weather: '파주 동패동 날씨' },
+    { id: 'icheon', region: 'gyeonggi', name: '이천시파크골프장', addr: '경기도 이천시 안흥동 33', spec: '18홀', fee: '유료', closed: '', phone: '', holes: 18, weather: '이천 안흥동 날씨' },
+    { id: 'yeoncheon', region: 'gyeonggi', name: '연천파크골프장', addr: '경기도 연천군 군남면 진상리 610', spec: '36홀', fee: '유료', closed: '', phone: '', holes: 36, weather: '연천 군남면 날씨' },
+    /* 인천 */
+    { id: 'incheon-songdo', region: 'incheon', name: '송도달빛공원 파크골프장', addr: '인천시 연수구 송도동', spec: '18홀', fee: '', closed: '', phone: '', holes: 18, weather: '인천 송도 날씨' },
+    { id: 'incheon-seonhak', region: 'incheon', name: '선학파크골프장', addr: '인천시 연수구 선학동', spec: '9홀', fee: '', closed: '', phone: '', holes: 9, weather: '인천 연수구 날씨' },
+    { id: 'incheon-asiad', region: 'incheon', name: '인천아시아드주경기장 파크골프장', addr: '인천시 서구 연희동', spec: '36홀', fee: '', closed: '', phone: '', holes: 36, weather: '인천 서구 날씨' },
+    { id: 'incheon-gongchon', region: 'incheon', name: '공촌유수지 파크골프장', addr: '인천시 서구 경서동', spec: '18홀', fee: '', closed: '', phone: '', holes: 18, weather: '인천 서구 날씨' },
+    { id: 'incheon-jangsu', region: 'incheon', name: '장수파크골프장', addr: '인천시 남동구 장수동', spec: '18홀', fee: '', closed: '', phone: '', holes: 18, weather: '인천 남동구 날씨' }
+  ];
+  function defaultHolesFor(c){
+    if (!c || !c.holes) return 18;
+    if (HOLE_OPTIONS.indexOf(c.holes) >= 0) return c.holes;
+    for (var i = 0; i < HOLE_OPTIONS.length; i++){ if (HOLE_OPTIONS[i] >= c.holes) return HOLE_OPTIONS[i]; }
+    return MAX_HOLES;
+  }
+  function parForHoles(hc){
+    var s = 0;
+    for (var h = 1; h <= hc; h++) s += defaultPar(h);
+    return s;
+  }
+  function courseSearchQuery(c){
+    return String(c.name || '').replace(/\s*\([^)]*\)/g, '').trim();
+  }
   function currentCourse(){
     var cid = lsGet('cfg.courseId') || 'custom';
-    for (var i = 0; i < COURSE_PRESETS.length; i++){
-      if (COURSE_PRESETS[i].id === cid) return COURSE_PRESETS[i];
+    if (cid !== 'custom'){
+      for (var i = 0; i < COURSES.length; i++){
+        if (COURSES[i].id === cid) return COURSES[i];
+      }
     }
-    return COURSE_PRESETS[0];
+    return CUSTOM_COURSE;
   }
-  function selectCourse(cid){
-    lsSet('cfg.courseId', cid);
-    var c = currentCourse();
-    if (c.holes && HOLE_OPTIONS.indexOf(c.holes) >= 0){
-      S.holeCount = c.holes;
-      lsSet(LS.holeCount, S.holeCount);
+  function resetStandardPar(){
+    S.pars = {};
+    for (var h = 1; h <= MAX_HOLES; h++) lsDel(LS.par(h));
+  }
+  function startWithCourse(c, holeSel){
+    if (demoMode) leaveDemo();
+    var hc = HOLE_OPTIONS.indexOf(holeSel) >= 0 ? holeSel : defaultHolesFor(c);
+    lsSet('cfg.courseId', c.id);
+    S.holeCount = hc;
+    lsSet(LS.holeCount, hc);
+    resetStandardPar();
+    var eh = 1, found = false;
+    for (var h = 1; h <= hc && !found; h++){
+      for (var i = 1; i <= S.playerCount; i++){
+        if (getScore(i, h) === null){ eh = h; found = true; break; }
+      }
     }
+    S.hole = clamp(eh, 1, hc);
+    lsSet(LS.uiHole, S.hole);
     closeSheet();
+    S.tab = 'record';
+    ssSet('ui.tab', 'record');
     refresh();
-    toast(c.name + ' 선택됨');
+    window.scrollTo(0, 0);
+    toast(c.name + ' · ' + hc + '홀 · 표준 파 ' + totalPar() + '타로 기록합니다');
   }
   function loadHistory(){
     try{
@@ -510,31 +613,127 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
   }
   function openCoursesSheet(){
     var cur = currentCourse();
-    var box = el('div', null,
+    var ui = { region: 'all', query: '', openId: null, pick: {} };
+    var root = el('div', null,
       el('div', { class: 'kp-head' },
         el('div', null,
           el('div', { class: 'kp-title', text: '⛳ 구장 · 코스 정보' }),
-          el('div', { class: 'kp-sub', text: '구장을 고르면 길찾기·날씨도 바로 열 수 있어요' })
+          el('div', { class: 'kp-sub', text: '지역으로 찾고 구장을 누르면 홀 수를 골라 바로 기록할 수 있어요' })
         ),
         el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
       )
     );
-    COURSE_PRESETS.forEach(function(c){
-      var isCur = c.id === cur.id;
-      box.appendChild(el('div', { class: 'course-item' + (isCur ? ' on' : '') },
-        el('div', { class: 'course-head' },
-          el('div', { class: 'course-name', text: c.name }),
-          isCur ? el('span', { class: 'demo-chip', style: 'background:var(--grass);color:#fff', text: '선택됨' }) : null
-        ),
-        el('div', { class: 'course-meta', text: c.area + ' · ' + c.desc }),
-        el('div', { class: 'course-actions' },
-          el('button', { class: 'btn primary', type: 'button', text: isCur ? '사용 중' : '이 구장 선택', onclick: function(){ selectCourse(c.id); } }),
-          el('a', { class: 'btn', href: 'https://map.kakao.com/link/search/' + encodeURIComponent(c.query), target: '_blank', rel: 'noopener' }, '🗺️ 길찾기'),
-          el('a', { class: 'btn', href: 'https://m.search.naver.com/search.naver?query=' + encodeURIComponent(c.weather), target: '_blank', rel: 'noopener' }, '🌤️ 날씨')
-        )
-      ));
+    root.appendChild(el('input', {
+      class: 'inp course-search', type: 'search', placeholder: '구장 이름·지역 검색 (예: 안산, 부천, 시흥)',
+      'aria-label': '구장 검색',
+      oninput: function(e){ ui.query = e.target.value || ''; renderList(); }
+    }));
+
+    var chipBox = el('div', { class: 'course-chips' });
+    COURSE_REGIONS.forEach(function(r){
+      chipBox.appendChild(el('button', {
+        class: 'chip-btn' + (r.id === ui.region ? ' on' : ''), type: 'button', text: r.label,
+        onclick: function(){ ui.region = r.id; renderList(); }
+      }));
     });
-    openSheet(box);
+    root.appendChild(chipBox);
+
+    var countLine = el('div', { class: 'course-count' });
+    root.appendChild(countLine);
+    var listBox = el('div', null);
+    root.appendChild(listBox);
+    root.appendChild(el('p', { class: 'hint', text: '※ 운영 시간·요금·월 휴장일은 구장 사정으로 바뀔 수 있으니 방문 전에 전화나 지도로 한 번 더 확인해 주세요.' }));
+
+    function matches(c){
+      if (ui.region !== 'all' && c.region !== ui.region) return false;
+      var toks = String(ui.query || '').toLowerCase().split(/\s+/).filter(function(t){ return t; });
+      if (!toks.length) return true;
+      var hay = (c.name + ' ' + c.addr + ' ' + regionLabel(c.region)).toLowerCase().replace(/\s+/g, '');
+      for (var i = 0; i < toks.length; i++){ if (hay.indexOf(toks[i]) < 0) return false; }
+      return true;
+    }
+
+    function courseCard(c, badge){
+      var isCustom = c.id === 'custom';
+      var open = ui.openId === c.id;
+      var pick = ui.pick[c.id];
+      if (HOLE_OPTIONS.indexOf(pick) < 0){
+        pick = isCustom ? (HOLE_OPTIONS.indexOf(S.holeCount) >= 0 ? S.holeCount : 18) : defaultHolesFor(c);
+      }
+      ui.pick[c.id] = pick;
+      var isCur = cur.id === c.id;
+      var card = el('div', { class: 'course-item' + (open ? ' open' : '') + (isCur ? ' on' : '') });
+      card.appendChild(el('button', {
+        class: 'course-toggle', type: 'button', 'aria-expanded': open ? 'true' : 'false',
+        onclick: function(){ ui.openId = (ui.openId === c.id) ? null : c.id; renderList(); }
+      },
+        el('div', { style: 'flex:1 1 auto;min-width:0' },
+          el('div', { class: 'course-name', text: c.name }),
+          el('div', { class: 'course-meta', text: isCustom ? c.desc : c.addr })
+        ),
+        el('span', { class: 'course-badge', text: isCur ? '사용 중' : badge }),
+        iconEl(open ? 'chev-down' : 'chev-right', 16)
+      ));
+      if (open){
+        var detail = el('div', { class: 'course-detail' });
+        if (isCustom){
+          detail.appendChild(el('p', { class: 'course-line', text: c.desc }));
+          detail.appendChild(el('p', { class: 'course-line', text: '기본 파는 9홀마다 파3×4·파4×4·파5×1 (9홀 33타 · 18홀 66타 · 72홀 264타)이고, 타수를 적다가 홀마다 파를 바꿀 수 있어요.' }));
+        } else {
+          detail.appendChild(el('p', { class: 'course-line' }, '📍 ', c.addr));
+          var info = [c.spec, c.fee, c.closed].filter(function(x){ return !!x; }).join(' · ');
+          detail.appendChild(el('p', { class: 'course-line' }, '⛳ ', info || '홀 정보 없음', c.phone ? (' · ☎ ' + c.phone) : ''));
+          var links = el('div', { class: 'course-actions' },
+            el('a', { class: 'btn', href: 'https://map.kakao.com/link/search/' + encodeURIComponent(courseSearchQuery(c)), target: '_blank', rel: 'noopener' }, '🗺️ 카카오맵 길찾기'),
+            el('a', { class: 'btn', href: 'https://m.search.naver.com/search.naver?query=' + encodeURIComponent(c.weather || '날씨'), target: '_blank', rel: 'noopener' }, '🌤️ 네이버 날씨')
+          );
+          if (c.phone){
+            links.appendChild(el('a', { class: 'btn', href: 'tel:' + c.phone.replace(/[^0-9]/g, '') }, '📞 ' + c.phone));
+          }
+          detail.appendChild(links);
+        }
+        detail.appendChild(el('div', { class: 'course-subhead', text: '홀 수 선택' }));
+        var holeRow = el('div', { class: 'course-holes' });
+        HOLE_OPTIONS.forEach(function(v){
+          holeRow.appendChild(el('button', {
+            class: 'chip-btn' + (v === pick ? ' on' : ''), type: 'button', text: v + '홀',
+            onclick: function(){ ui.pick[c.id] = v; renderList(); }
+          }));
+        });
+        detail.appendChild(holeRow);
+        detail.appendChild(el('p', {
+          class: 'hint',
+          text: (isCustom ? '' : ('이 구장 기준 ' + (c.spec || (c.holes + '홀')) + ' · ')) + '선택한 ' + pick + '홀의 표준 파 ' + parForHoles(pick) + '타로 기록합니다.'
+        }));
+        detail.appendChild(el('button', {
+          class: 'btn primary course-cta', type: 'button',
+          onclick: function(){ startWithCourse(c, pick); }
+        }, iconEl('pencil', 18), isCustom ? '이 설정으로 점수 기록하기' : '이 구장으로 점수 기록하기'));
+        card.appendChild(detail);
+      }
+      return card;
+    }
+
+    function renderList(){
+      var chips = chipBox.children;
+      for (var i = 0; i < chips.length; i++){
+        chips[i].className = 'chip-btn' + (COURSE_REGIONS[i] && COURSE_REGIONS[i].id === ui.region ? ' on' : '');
+      }
+      clear(listBox);
+      var q = String(ui.query || '').replace(/\s+/g, '');
+      var showCustom = ui.region === 'all' && !q;
+      var list = COURSES.filter(matches);
+      countLine.textContent = (ui.region === 'all' ? '전체' : regionLabel(ui.region)) + ' 공식 구장 ' + list.length + '곳' + (showCustom ? ' · 직접 설정 1개' : '') + (q ? ' (검색 결과)' : '');
+      if (showCustom) listBox.appendChild(courseCard(CUSTOM_COURSE, '자유 설정'));
+      if (!list.length){
+        listBox.appendChild(el('div', { class: 'empty-note', style: 'margin-top:10px;padding:14px;font-size:15px' }, '찾는 구장이 없어요. 지역 칩을 바꾸거나 다른 이름으로 검색해 보세요.'));
+        return;
+      }
+      list.forEach(function(c){ listBox.appendChild(courseCard(c, regionLabel(c.region))); });
+    }
+
+    renderList();
+    openSheet(root);
   }
   function viewHistory(){
     var frag = el('div', { class: 'view-history' });
@@ -553,20 +752,28 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
       ));
       return frag;
     }
-    var sumTotal = 0, best = 999, birdSum = 0, parSum = 0;
+    var sumTotal = 0, sumHoles = 0, eqSum = 0, eqN = 0, bestEq = 999, birdSum = 0, parSum = 0;
     list.forEach(function(h){
       var t = (h.me && h.me.total) ? h.me.total : (h.top3[0] ? h.top3[0].total : 0);
-      sumTotal += t;
-      if (t > 0 && t < best) best = t;
+      var hh = parseInt(h.holes, 10) || 18;
+      if (t > 0){
+        sumTotal += t;
+        sumHoles += hh;
+        var eq = t * 18 / hh;
+        eqSum += eq;
+        eqN++;
+        if (eq < bestEq) bestEq = eq;
+      }
       if (h.me){ birdSum += (h.me.birdies || 0); parSum += (h.me.pars || 0); }
     });
-    var avg = (sumTotal / list.length).toFixed(1);
+    var avg = eqN ? (eqSum / eqN).toFixed(1) : '–';
+    var perHole = sumHoles ? (sumTotal / sumHoles).toFixed(2) : '–';
     frag.appendChild(el('div', { class: 'hist-stats' },
       el('div', { class: 'hstat' }, el('b', { text: String(list.length) }), el('span', { text: '총 라운딩' })),
-      el('div', { class: 'hstat' }, el('b', { text: avg }), el('span', { text: '평균 타수' })),
-      el('div', { class: 'hstat' }, el('b', { text: best < 999 ? String(best) : '–' }), el('span', { text: '최저 타수' }))
+      el('div', { class: 'hstat' }, el('b', { text: String(avg) }), el('span', { text: '18홀 환산 평균' })),
+      el('div', { class: 'hstat' }, el('b', { text: String(sumTotal) }), el('span', { text: '누적 타수 · ' + sumHoles + '홀' }))
     ));
-    frag.appendChild(el('p', { class: 'hint', text: '누적 버디 ' + birdSum + '개 · 파 ' + parSum + '개 (폰 안에 안전하게 보관됩니다)' }));
+    frag.appendChild(el('p', { class: 'hint', text: '1홀 평균 ' + perHole + '타 · 최저 18홀 환산 ' + (bestEq < 999 ? bestEq.toFixed(1) : '–') + '타 · 누적 버디 ' + birdSum + '개 · 파 ' + parSum + '개 (폰 안에 안전하게 보관됩니다)' }));
     list.forEach(function(h){
       var lines = (h.top3 || []).map(function(r){
         return r.rank + '위 ' + r.name + ' ' + r.total + '타(' + fmtDiff(r.diff) + ')';
@@ -1064,14 +1271,56 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     refresh();
   }
   function setHoleCount(v){
+    var prev = S.holeCount;
     var left = leaveDemo();
     if (!left && S.holeCount === v) return;
     S.holeCount = v;
     lsSet(LS.holeCount, v);
-    S.hole = clamp(S.hole, 1, v);
+    if (v > prev){
+      var eh = 1, found = false;
+      for (var h = 1; h <= v && !found; h++){
+        for (var i = 1; i <= S.playerCount; i++){
+          if (getScore(i, h) === null){ eh = h; found = true; break; }
+        }
+      }
+      S.hole = clamp(eh, 1, v);
+    } else {
+      S.hole = clamp(S.hole, 1, v);
+    }
     lsSet(LS.uiHole, S.hole);
     refresh();
-    toast(v + '홀로 바꿨어요');
+    toast(v + '홀로 바꿨어요' + (v > prev ? ' · ' + prev + '홀까지 적은 타수는 그대로예요' : ''));
+  }
+  function extendHoles(extra, goRecord){
+    if (S.holeCount >= MAX_HOLES){ toast('최대 ' + MAX_HOLES + '홀까지 기록할 수 있어요'); return; }
+    var prev = S.holeCount;
+    if (demoMode) leaveDemo();
+    var next = prev + (extra || 9);
+    if (HOLE_OPTIONS.indexOf(next) < 0){
+      next = MAX_HOLES;
+      for (var k = 0; k < HOLE_OPTIONS.length; k++){ if (HOLE_OPTIONS[k] > prev){ next = HOLE_OPTIONS[k]; break; } }
+    }
+    if (next > MAX_HOLES) next = MAX_HOLES;
+    S.holeCount = next;
+    lsSet(LS.holeCount, next);
+    var eh = prev + 1, found = false;
+    for (var h = prev + 1; h <= next && !found; h++){
+      for (var i = 1; i <= S.playerCount; i++){
+        if (getScore(i, h) === null){ eh = h; found = true; break; }
+      }
+    }
+    if (!found) eh = prev + 1;
+    S.hole = clamp(eh, 1, next);
+    lsSet(LS.uiHole, S.hole);
+    if (goRecord){
+      S.tab = 'record';
+      ssSet('ui.tab', 'record');
+      refresh();
+      window.scrollTo(0, 0);
+    } else {
+      refresh();
+    }
+    toast(prev + '홀까지 적은 그대로 두고 ' + next + '홀까지 늘렸어요 · ' + S.hole + '번 홀부터');
   }
   function setPlayerCount(v){
     var left = leaveDemo();
@@ -1548,7 +1797,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
 
     setup.appendChild(el('div', { class: 'field' },
       el('label', { class: 'field-label', text: '홀 수' }),
-      el('div', { class: 'chips' }, HOLE_OPTIONS.map(function(v){
+      el('div', { class: 'chips hole-chips' }, HOLE_OPTIONS.map(function(v){
         return el('button', {
           class: 'chip-btn' + (v === S.holeCount ? ' on' : ''), type: 'button', text: v + '홀',
           onclick: function(){ setHoleCount(v); }
@@ -1568,7 +1817,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
           onclick: function(){ setRepeatPar(false); }
         })
       ),
-      el('p', { class: 'hint', text: '예를 들어 9홀 코스를 네 바퀴(36홀)나 여섯 바퀴(54홀) 도시면, 1번 홀에서 정한 파가 10·19·28번 홀에도 그대로 들어가요.' })
+      el('p', { class: 'hint', text: '예를 들어 9홀 코스를 네 바퀴(36홀), 일곱 바퀴(63홀), 여덟 바퀴(72홀) 도시면, 1번 홀에서 정한 파가 10·19·28번 홀에도 그대로 들어가요.' })
     ));
 
     setup.appendChild(el('div', { class: 'field' },
@@ -1717,6 +1966,15 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
       }, hole < S.holeCount ? '다음 홀' : '결과 보기', iconEl('chev-right', 18))
     ));
 
+    if (S.holeCount < MAX_HOLES){
+      var nextHcRec = S.holeCount + 9;
+      if (nextHcRec > MAX_HOLES) nextHcRec = MAX_HOLES;
+      frag.appendChild(el('button', {
+        class: 'extend-btn', type: 'button',
+        onclick: function(){ extendHoles(9, false); }
+      }, '＋ 9홀 이어서 치기 · ' + nextHcRec + '홀까지'));
+    }
+
     frag.appendChild(el('div', { class: 'rec-foot' },
       el('span', { class: 'hint', text: '타수 칸을 누르면 큰 숫자판' }),
       el('button', {
@@ -1817,6 +2075,15 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     }
 
     frag.appendChild(resultTable(st));
+
+    if (S.holeCount < MAX_HOLES){
+      var nextHcRes = S.holeCount + 9;
+      if (nextHcRes > MAX_HOLES) nextHcRes = MAX_HOLES;
+      frag.appendChild(el('button', {
+        class: 'extend-btn', type: 'button',
+        onclick: function(){ extendHoles(9, true); }
+      }, '＋ 9홀 이어서 치기 · ' + nextHcRes + '홀까지 이어서 기록'));
+    }
 
     var sharebox = el('section', { class: 'sharebox' });
     sharebox.appendChild(el('h3', { text: '기록 저장 · 결과 보내기' }));
