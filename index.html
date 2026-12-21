@@ -442,6 +442,153 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
 .cam-subrow{display:flex;gap:8px}
 .cam-subrow .btn{flex:1 1 0;min-width:0;min-height:54px;font-size:18px;background:#173424;border-color:#3d6249;color:#f6f1e4;white-space:normal;line-height:1.2;padding:4px 8px}
 .cam-subrow .btn:active{transform:scale(.98)}
+/* ---------- v23: 27년 교육안내 탭 (edu.html 기준) ---------- */
+.ed-cta{display:flex;flex-direction:column;gap:3px;margin-top:10px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,var(--deep),#1f5a39);color:#fff;text-decoration:none;border:2px solid var(--gold-2);box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){ .ed-cta{background:linear-gradient(135deg,#174a2d,#0f2a1b)} }
+.ed-cta-main{display:flex;align-items:center;gap:8px;font-family:Jua,Pretendard,sans-serif;font-size:19px;line-height:1.3;color:#fff;word-break:keep-all}
+.ed-cta-sub{font-size:15px;color:#ffe9a8;line-height:1.45;word-break:keep-all}
+.ed-cta:active{transform:scale(.995)}
+.ed-sechead{margin:18px 2px 0;font-family:Jua,Pretendard,sans-serif;font-size:22px;font-weight:400;line-height:1.3;letter-spacing:-.01em;color:var(--text);word-break:keep-all}
+.ed-imgbtn{display:block;width:100%;padding:0;border:2px solid var(--gold);border-radius:14px;overflow:hidden;background:#fff;text-align:center;cursor:zoom-in;box-shadow:var(--shadow);margin-top:8px;font:inherit}
+.ed-imgbtn img{display:block;width:100%;height:auto}
+.ed-zoombar{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 10px;background:var(--deep);color:#ffe9a8;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.ed-imgbtn:active{transform:scale(.995)}
+.ed-keyfacts{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.ed-kf{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:13px;background:var(--card-2);border:1px solid var(--line)}
+.ed-kf-ico{flex:none;width:36px;height:36px;border-radius:11px;background:var(--card-3);display:grid;place-items:center;font-size:19px;line-height:1}
+.ed-kf-body{min-width:0;flex:1}
+.ed-kf-label{display:block;font-size:14.5px;font-weight:800;color:var(--grass);line-height:1.3}
+@media (prefers-color-scheme:dark){ .ed-kf-label{color:var(--grass-2)} }
+.ed-kf-value{display:block;font-size:18px;font-weight:800;color:var(--text);line-height:1.42;letter-spacing:-.01em;word-break:keep-all}
+.ed-kf-value.hl{color:var(--deep);font-size:19.5px}
+@media (prefers-color-scheme:dark){ .ed-kf-value.hl{color:var(--gold-2)} }
+.ed-kf-sub{display:block;font-size:15px;font-weight:600;color:var(--muted);line-height:1.4;margin-top:1px;word-break:keep-all}
+.ed-nw{white-space:nowrap}
+.ed-notice{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(232,196,104,.22);border:1px solid rgba(184,134,11,.55);color:var(--text);font-size:15.5px;font-weight:700;line-height:1.5;letter-spacing:-.01em;word-break:keep-all}
+.ed-mini{display:flex;align-items:center;gap:7px;margin:13px 0 8px;padding-top:11px;border-top:2px dashed var(--line);font-family:Jua,Pretendard,sans-serif;font-size:17.5px;font-weight:400;color:var(--text);line-height:1.3}
+.ed-mini::before{content:"\25B8";color:var(--gold);font-weight:800}
+.ed-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+table.ed-sess{width:100%;border-collapse:collapse;table-layout:fixed}
+table.ed-sess col.ed-c-no{width:64px}
+table.ed-sess th{background:var(--deep);color:var(--on-deep);font-size:15.5px;font-weight:800;padding:9px 6px;text-align:center;letter-spacing:.01em;line-height:1.3}
+table.ed-sess td{padding:9px 8px;border-top:1px solid var(--line-2);font-size:16px;line-height:1.45;font-weight:600;vertical-align:middle;word-break:keep-all;color:var(--text)}
+table.ed-sess td.no{text-align:center;background:var(--card-2);color:var(--deep);font-size:17px;font-weight:800;line-height:1.22}
+@media (prefers-color-scheme:dark){ table.ed-sess td.no{color:var(--gold-2)} }
+table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weight:700;color:var(--muted)}
+.ed-field{display:inline-block;padding:0 6px;border-radius:7px;background:rgba(79,159,87,.18);border:1px solid rgba(79,159,87,.55);color:var(--grass);font-size:14.5px;font-weight:800;white-space:nowrap}
+@media (prefers-color-scheme:dark){ .ed-field{color:var(--grass-2)} }
+.ed-chips{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.ed-chips li{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--card-2);border:1px solid var(--line-2);color:var(--text);font-size:16px;font-weight:800;line-height:1.3;white-space:nowrap}
+.ed-text{margin:0;font-size:16.5px;line-height:1.6;font-weight:600;color:var(--text);word-break:keep-all}
+.ed-text.muted{color:var(--muted);font-size:15.5px}
+.ed-text strong{font-weight:800;color:var(--deep)}
+@media (prefers-color-scheme:dark){ .ed-text strong{color:var(--gold-2)} }
+.ed-bullets{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ed-bullets li{position:relative;padding-left:18px;font-size:16.5px;line-height:1.52;font-weight:600;color:var(--text);word-break:keep-all}
+.ed-bullets li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px rgba(184,134,11,.2)}
+.ed-bullets li strong{font-weight:800;color:var(--deep)}
+@media (prefers-color-scheme:dark){ .ed-bullets li strong{color:var(--gold-2)} }
+.ed-fee{margin-top:10px;padding:13px;border-radius:14px;background:linear-gradient(180deg,rgba(232,196,104,.30),rgba(232,196,104,.12));border:2px solid var(--gold);box-shadow:var(--shadow)}
+.ed-fee-line{margin:0 0 8px;padding:10px 12px;border-radius:11px;background:var(--card);border:1px solid var(--gold);font-size:17px;font-weight:700;line-height:1.5;word-break:keep-all;color:var(--text)}
+.ed-fee-line strong{font-weight:800;color:#8a3a00}
+@media (prefers-color-scheme:dark){ .ed-fee-line strong{color:#ffc08a} }
+.ed-fee p{margin:0;font-size:15.5px;line-height:1.58;font-weight:600;color:var(--muted);word-break:keep-all}
+.ed-fee p strong{font-weight:800;color:var(--text)}
+.ed-profile{background:linear-gradient(165deg,#154f30,#123322 60%,#0b2417);border:2px solid var(--gold);color:#fff;padding:16px}
+.ed-kicker{display:inline-block;margin-bottom:8px;padding:3px 11px;border-radius:999px;background:var(--gold-2);color:#1b2a1d;font-size:15px;font-weight:800;line-height:1.4}
+.ed-name{margin:0 0 2px;font-family:Jua,Pretendard,sans-serif;font-size:26px;font-weight:400;letter-spacing:-.01em;line-height:1.25;color:#fff}
+.ed-profile .aca-badges{margin-top:8px}
+.ed-profile .aca-badge{font-size:15.5px}
+.ed-chead{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+.ed-cno{flex:none;width:34px;height:34px;border-radius:50%;background:var(--deep);color:var(--gold-2);border:1.5px solid var(--gold);display:grid;place-items:center;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:20px;font-weight:700;line-height:1}
+.ed-ctitle{margin:0;font-family:Jua,Pretendard,sans-serif;font-size:21px;font-weight:400;line-height:1.25;color:var(--text)}
+.ed-csub{margin:0 0 4px 44px;font-size:15.5px;font-weight:800;color:var(--grass);line-height:1.4;word-break:keep-all}
+@media (prefers-color-scheme:dark){ .ed-csub{color:var(--grass-2)} }
+.ed-spec{margin:4px 0 0;padding:0}
+.ed-spec > div{padding:9px 0;border-top:1px solid var(--line-2)}
+.ed-spec > div:first-child{border-top:0;padding-top:2px}
+.ed-spec dt{font-size:14.5px;font-weight:800;color:var(--grass);line-height:1.35;letter-spacing:.01em}
+@media (prefers-color-scheme:dark){ .ed-spec dt{color:var(--grass-2)} }
+.ed-spec dd{margin:2px 0 0;font-size:16.5px;font-weight:600;line-height:1.5;color:var(--text);word-break:keep-all}
+.ed-spec dd .em{font-weight:800;color:var(--deep)}
+@media (prefers-color-scheme:dark){ .ed-spec dd .em{color:var(--gold-2)} }
+.ed-spec dd a{color:var(--grass);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-color-scheme:dark){ .ed-spec dd a{color:var(--grass-2)} }
+.ed-price{font-size:19px;font-weight:800;color:var(--flag)}
+.ed-specnote{display:block;margin-top:2px;font-size:15px;font-weight:600;color:var(--muted);line-height:1.45;word-break:keep-all}
+.ed-schedlist{list-style:none;display:grid;gap:6px;margin:0;padding:0}
+.ed-schedlist li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:8px 10px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);font-size:15.5px;line-height:1.45;color:var(--text)}
+.ed-schedlist .wk{flex:0 0 auto;min-width:96px;font-weight:800;color:var(--deep)}
+@media (prefers-color-scheme:dark){ .ed-schedlist .wk{color:var(--gold-2)} }
+.ed-schedlist .when{flex:1 1 150px;font-weight:600;min-width:0;word-break:keep-all}
+.ed-cert{margin-top:12px;padding:12px;border-radius:13px;background:var(--card-2);border:1px solid var(--line-2)}
+.ed-cert .ed-mini{margin:0 0 4px;padding-top:0;border-top:0;font-size:17px}
+.ed-cert .ed-spec > div{padding:7px 0;border-top:1px dashed var(--line)}
+.ed-cert .ed-spec dd{font-size:16px}
+.ed-fine{margin:8px 0 0;font-size:15px;line-height:1.5;font-weight:600;color:var(--muted);word-break:keep-all}
+@media (max-width:359px){
+  .ed-csub{margin-left:0}
+  table.ed-sess td{font-size:15px;padding:8px 6px}
+  .ed-schedlist .wk{min-width:0}
+}
+
+/* ---------- v23: 교육신청서 (온라인 신청·양식 다운로드·간편 작성) ---------- */
+.ap-formbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;padding:10px 14px;border-radius:16px;background:linear-gradient(180deg,#ffe9a0,#f1cd68);color:#1b2a1d;text-decoration:none;font-size:19px;font-weight:900;letter-spacing:-.01em;line-height:1.28;text-align:center;word-break:keep-all;border:2px solid #fff3c4;box-shadow:0 2px 0 rgba(0,0,0,.18),0 10px 18px -12px rgba(0,0,0,.45)}
+.ap-formbtn:active{transform:translateY(1px);filter:brightness(.97)}
+.ap-guidebtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.11);border:1.5px solid rgba(255,209,102,.55);color:#fff;text-decoration:none;font-size:17px;font-weight:800;line-height:1.3;text-align:center;word-break:keep-all}
+.ap-guidebtn:active{transform:translateY(1px)}
+.ap-card{margin-top:10px}
+.ap-title{margin:0 0 8px;font-family:Jua,Pretendard,sans-serif;font-size:20px;font-weight:400;line-height:1.3;color:var(--text);word-break:keep-all}
+.ap-desc{margin:0 0 10px;font-size:16.5px;line-height:1.58;font-weight:600;color:var(--text);word-break:keep-all}
+.ap-desc strong,.ap-desc b{font-weight:800;color:var(--deep)}
+.ap-small{margin:8px 0 0;font-size:15px;line-height:1.5;font-weight:600;color:var(--muted);word-break:keep-all}
+.ap-items{margin:0 0 10px;padding-left:19px;font-size:15.5px;line-height:1.6;font-weight:600;color:var(--text);word-break:keep-all}
+.ap-items li{margin:2px 0}
+.ap-acct{display:grid;gap:8px;margin:8px 0 10px}
+.ap-acct-row{display:flex;flex-wrap:wrap;gap:3px 10px;padding:10px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--line)}
+.ap-acct-k{flex:0 0 auto;min-width:72px;font-size:15px;font-weight:800;color:var(--grass);line-height:1.4}
+.ap-acct-v{flex:1 1 150px;min-width:0;font-size:16px;font-weight:600;line-height:1.5;color:var(--text);word-break:keep-all}
+.ap-acct-v b{font-weight:800;color:var(--text)}
+.ap-fees{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:7px}
+.ap-fees li{display:flex;flex-direction:column;gap:1px;padding:9px 11px;border-radius:12px;background:var(--card-2);border:1px solid var(--line)}
+.ap-fees b{font-size:16px;font-weight:800;color:var(--deep);line-height:1.35}
+.ap-fees span{font-size:15px;font-weight:600;color:var(--text);line-height:1.45;word-break:keep-all}
+.ap-dlbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:9px 14px;border-radius:15px;background:var(--card-2);border:2px solid var(--deep);color:var(--deep);text-decoration:none;font-size:18px;font-weight:800;line-height:1.3;text-align:center;word-break:keep-all}
+.ap-dlbtn:active{transform:translateY(1px)}
+.ap-form{display:grid;gap:10px;margin-top:10px}
+.ap-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ap-field > span{font-size:15px;font-weight:800;color:var(--grass);line-height:1.35}
+.ap-field input,.ap-field select{width:100%;min-height:50px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;font-size:18px;font-weight:600;line-height:1.3}
+.ap-field select{padding-right:28px}
+.ap-field input:focus,.ap-field select:focus{outline:none;border-color:var(--grass);background:var(--card)}
+.ap-field input::placeholder{color:var(--muted);font-weight:500}
+.ap-check{display:flex;align-items:flex-start;gap:9px;font-size:16px;font-weight:700;line-height:1.45;color:var(--text);min-height:44px;padding:4px 0;cursor:pointer;word-break:keep-all}
+.ap-check input{flex:none;width:24px;height:24px;margin-top:2px;accent-color:var(--grass)}
+.ap-fixed{padding:10px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);font-size:15.5px;font-weight:600;line-height:1.5;color:var(--text);word-break:keep-all}
+.ap-fixed b{font-weight:800;color:var(--deep)}
+.ap-actions{display:grid;gap:9px;margin-top:12px}
+.ap-copybtn,.ap-smsbtn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:58px;padding:10px 12px;border-radius:15px;font-family:inherit;font-size:18.5px;font-weight:900;letter-spacing:-.01em;line-height:1.28;text-align:center;text-decoration:none;word-break:keep-all}
+.ap-copybtn{border:2px solid var(--deep);background:var(--card-2);color:var(--deep);cursor:pointer}
+.ap-smsbtn{border:2px solid #f8e3a6;background:linear-gradient(135deg,#ffd166,#f4b942);color:#163020;box-shadow:0 2px 0 rgba(0,0,0,.14),0 10px 18px -12px rgba(0,0,0,.4)}
+.ap-copybtn:active,.ap-smsbtn:active{transform:translateY(1px)}
+.ap-status{margin:9px 0 0;min-height:1.4em;font-size:16px;font-weight:800;line-height:1.45;color:var(--grass);word-break:keep-all}
+.ap-manual{margin-top:10px;padding:10px;border-radius:12px;background:var(--card-2);border:1px solid var(--line-2)}
+.ap-manual p{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--text);line-height:1.45;word-break:keep-all}
+.ap-manual textarea{display:block;width:100%;min-height:230px;padding:8px;border-radius:10px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font-family:inherit;font-size:15px;line-height:1.5}
+.ap-hero-form{margin:0 0 12px}
+.ap-foot-form{background:linear-gradient(180deg,#fff1b8,#f0cd68);border-color:#d9b04a;color:#1b2a1d}
+.ap-foot-form svg{color:#1b2a1d}
+@media (prefers-color-scheme:dark){
+  .ap-desc strong,.ap-desc b{color:var(--gold-2)}
+  .ap-acct-k{color:var(--grass-2)}
+  .ap-fees b{color:var(--gold-2)}
+  .ap-fixed b{color:var(--gold-2)}
+  .ap-field > span{color:var(--grass-2)}
+  .ap-copybtn{border-color:var(--gold-2);color:var(--gold-2)}
+  .ap-dlbtn{border-color:var(--gold-2);color:var(--gold-2)}
+  .ap-status{color:var(--grass-2)}
+}
+
 </style>
 </head>
 <body>
@@ -456,48 +603,110 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
   <div id="academyStatic" hidden>
     <section class="hero">
       <div style="display:flex;align-items:center;gap:14px">
-        <img src="shinpro-profile.jpg" alt="신재균 대표강사 프로필 사진" style="width:78px;height:78px;border-radius:50%;object-fit:cover;object-position:top center;border:2.5px solid #ffd166;flex-shrink:0">
+        <img src="shinpro-profile.jpg" alt="신재균 책임강사 프로필 사진" style="width:78px;height:78px;border-radius:50%;object-fit:cover;object-position:top center;border:2.5px solid #ffd166;flex-shrink:0">
         <div style="min-width:0">
           <div class="hero-top" style="margin-bottom:4px">
-            <span class="brandline">신프로 아카데미 · 파크골프 교육</span>
+            <span class="brandline">신프로 아카데미 · 파크골프교실</span>
           </div>
-          <div class="hero-date" style="font-size:23px;line-height:1.3;word-break:keep-all">신재균 대표강사<br><span style="font-size:17.5px;font-weight:700;color:#ffd166">스.파.클 (스마일 파크골프 클럽) 대표</span></div>
+          <div class="hero-date" style="font-size:23px;line-height:1.3;word-break:keep-all">책임강사 신재균<br><span style="font-size:17.5px;font-weight:700;color:#ffd166">(사)안산시파크골프협회 교육위원장</span></div>
         </div>
       </div>
-      <div class="hero-sum" style="word-break:keep-all;line-height:1.55">입문부터 심판·지도자까지!<br>안산시평생학습관 <span style="white-space:nowrap">스.파.클</span> 회원들과 함께하는 전문 맞춤교육</div>
-      <div class="aca-badges">
-        <span class="aca-badge">지도자 1급 · 강사 1급 · 심판 2급</span>
-        <span class="aca-badge">안산시파크골프협회 교육위원장</span>
-        <span class="aca-badge">🏆 2026 부천시파크골프협회장배 남자 일반부 1위</span>
-        <span class="aca-badge">안산시평생학습관 AI &amp; 스마트폰 활용 / 파크골프 강사</span>
-        <span class="aca-badge">안산시 호수동 · 본오1동 행정복지센터 파크골프 강사</span>
-      </div>
+      <div class="hero-sum" style="word-break:keep-all;line-height:1.55">입문부터 지도자·심판까지<br>안산시평생학습관 <span style="white-space:nowrap">스.파.클</span> 회원들과 함께하는 파크골프교실</div>
       <div style="display:flex;flex-direction:column;gap:9px;margin-top:14px">
-        <a href="tel:01090947247" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-radius:14px;background:linear-gradient(135deg,#ffd166,#f4b942);color:#163020;text-decoration:none;box-shadow:0 4px 14px rgba(255,209,102,.32)">
+        <a class="ap-formbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdPlrO83iHPpA9y57w5D7sqJks_SSC-gGZc-luyufuZW1WiUg/viewform?usp=sharing&ouid=116648725199591765824" target="_blank" rel="noopener">📝 온라인 교육신청서 작성하기 (구글 폼)</a>
+        <a href="tel:01090947247" aria-label="전화 상담 010-9094-7247" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-radius:14px;background:linear-gradient(135deg,#ffd166,#f4b942);color:#163020;text-decoration:none;box-shadow:0 4px 14px rgba(255,209,102,.32)">
           <span style="display:flex;align-items:center;gap:10px;white-space:nowrap">
             <span style="width:34px;height:34px;border-radius:50%;background:rgba(22,48,32,.14);display:inline-flex;align-items:center;justify-content:center;font-size:17px">📞</span>
             <span style="display:flex;flex-direction:column;line-height:1.25">
-              <small style="font-size:14.5px;font-weight:700;opacity:.9">신재균 대표강사 직통</small>
+              <small style="font-size:14.5px;font-weight:700;opacity:.9">전화 상담</small>
               <strong style="font-size:19px;font-weight:900;letter-spacing:.3px">010-9094-7247</strong>
             </span>
           </span>
           <span style="font-size:14.5px;font-weight:800;padding:5px 10px;border-radius:99px;background:#163020;color:#ffd166;white-space:nowrap">전화걸기</span>
         </a>
-        <a href="tel:01027520049" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-radius:14px;background:rgba(255,255,255,.11);border:1.5px solid rgba(255,209,102,.55);color:#fff;text-decoration:none">
+        <a href="sms:01027520049" aria-label="문자 문의 010-2752-0049" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-radius:14px;background:rgba(255,255,255,.11);border:1.5px solid rgba(255,209,102,.55);color:#fff;text-decoration:none">
           <span style="display:flex;align-items:center;gap:10px;white-space:nowrap">
-            <span style="width:34px;height:34px;border-radius:50%;background:rgba(255,209,102,.18);display:inline-flex;align-items:center;justify-content:center;font-size:17px">📞</span>
+            <span style="width:34px;height:34px;border-radius:50%;background:rgba(255,209,102,.18);display:inline-flex;align-items:center;justify-content:center;font-size:17px">💬</span>
             <span style="display:flex;flex-direction:column;line-height:1.25">
-              <small style="font-size:14.5px;font-weight:600;color:#ffd166">신프로 아카데미 교육문의</small>
+              <small style="font-size:14.5px;font-weight:600;color:#ffd166">문자 문의</small>
               <strong style="font-size:19px;font-weight:800;letter-spacing:.3px">010-2752-0049</strong>
             </span>
           </span>
-          <span style="font-size:14.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(255,209,102,.2);color:#ffd166;white-space:nowrap">전화걸기</span>
+          <span style="font-size:14.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(255,209,102,.2);color:#ffd166;white-space:nowrap">문자보내기</span>
         </a>
+        <a class="ap-guidebtn" href="edu.html">📖 통합 교육안내 페이지 보기 (27년 일정표·과정)</a>
       </div>
     </section>
-    <section class="card" style="margin-top:10px">
-      <h2 class="card-title">블로그 · 카페 바로가기</h2>
+  </div>
+  <main id="view"></main>
+  <div id="academyBottomStatic" hidden>
+    <section class="card ap-card" style="margin-top:10px">
+      <h2 class="card-title">📝 온라인 교육신청서 (구글 폼)</h2>
+    <p class="ap-desc">아래 버튼을 누르면 새 창에서 구글 교육신청서가 열립니다. 온라인으로 간편하게 작성해 제출해 주세요.</p>
+    <ul class="ap-items">
+      <li>개인정보 수집·이용 동의</li>
+      <li>성명 / 연락처, 거주지역 / 연령대</li>
+      <li>파크골프 경험, 개인장비 보유현황</li>
+      <li>교육 신청 과정 (입문반 · 지도자 자격증반 · 심판반 · 선수/실력향상반)</li>
+      <li>교육 요일: 매월 화요일 오후 2시</li>
+    </ul>
+    <a class="ap-formbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdPlrO83iHPpA9y57w5D7sqJks_SSC-gGZc-luyufuZW1WiUg/viewform?usp=sharing&ouid=116648725199591765824" target="_blank" rel="noopener">📝 온라인 교육신청서 작성하기 (구글 폼)</a>
+    </section>
+    <section class="card ap-card">
+      <h2 class="card-title">💰 수강료 · 신청금 · 입금 안내</h2>
+    <div class="ap-acct">
+      <div class="ap-acct-row"><span class="ap-acct-k">입금 계좌</span><span class="ap-acct-v"><b>카카오뱅크 3333-38-4110034</b><br>예금주: 신재균</span></div>
+      <div class="ap-acct-row"><span class="ap-acct-k">입금자명</span><span class="ap-acct-v">교육생 성명과 동일하게 입금</span></div>
+      <div class="ap-acct-row"><span class="ap-acct-k">등록 기준</span><span class="ap-acct-v">교육신청서 제출과 신청금 입금이 확인되면 명단에 등록됩니다.</span></div>
+    </div>
+    <ul class="ap-fees">
+      <li><b>입문반</b><span>2개월 8회, 필드 2회 포함 · 월 100,000원 · 신청금 10,000원</span></li>
+      <li><b>지도자 자격증반</b><span>파크골프지도자 1급 · 파크골프강사 1급 · 500,000원 · 신청금 100,000원 (자격증 2종 발급비 포함)</span></li>
+      <li><b>심판반</b><span>심판 2급 자격증 발급비 포함 · 350,000원 · 신청금 50,000원</span></li>
+      <li><b>선수/실력향상반</b><span>250,000원 · 신청금 25,000원 (구글 폼 선택지)</span></li>
+    </ul>
+    <p class="ap-small">※ 스크린사용료와 현장라운딩비용(스크린장 이용료, 파크골프장 입장료, 식대, 간식 등)은 별도이며, 실습장 개별 도착 기준입니다. 선수·지도자·심판반은 기본과정(입문반 2개월) 수료 후 선택 신청할 수 있습니다.</p>
+    </section>
+    <section class="card ap-card">
+      <h2 class="card-title">📥 신청서 양식 다운로드</h2>
+    <p class="ap-desc">온라인 작성이 어려우신 분은 아래 양식을 내려받아 적어 카카오톡이나 문자로 보내 주세요. 스마트폰에서 내려받은 파일을 열어 복사한 뒤 카톡·문자에 붙여넣으시면 됩니다.</p>
+    <a class="ap-dlbtn" href="data:text/plain;charset=utf-8,%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%0A%EC%8B%A0%ED%94%84%EB%A1%9C%20%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8%20%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84%20%EA%B5%90%EC%9C%A1%EC%8B%A0%EC%B2%AD%EC%84%9C%0A%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%0A%E2%80%BB%20%EB%B9%88%EC%B9%B8%EC%97%90%20%EC%A0%81%EC%9D%80%20%EB%92%A4%20%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%86%A1%28010-9094-7247%29%EC%9D%B4%EB%82%98%20%EB%AC%B8%EC%9E%90%28010-2752-0049%29%EB%A1%9C%20%EB%B3%B4%EB%82%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%0A%0A1.%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%88%98%EC%A7%91%C2%B7%EC%9D%B4%EC%9A%A9%20%EB%8F%99%EC%9D%98%20%3A%20%20%E2%96%A1%20%EB%8F%99%EC%9D%98%ED%95%A8%0A2.%20%EC%84%B1%EB%AA%85%20%3A%20%0A%20%20%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20%20%28%EC%98%88%3A%20010-1234-5678%29%0A3.%20%EA%B1%B0%EC%A3%BC%EC%A7%80%EC%97%AD%20%3A%20%20%28%EC%98%88%3A%2000%EC%8B%9C%2000%EB%8F%99%29%0A4.%20%EC%97%B0%EB%A0%B9%EB%8C%80%20%3A%20%20%2850%EB%8C%80%20%2F%2060%EB%8C%80%20%2F%2070%EB%8C%80%20%2F%2080%EB%8C%80%20%2F%20%EA%B8%B0%ED%83%80%29%0A5.%20%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84%20%EA%B2%BD%ED%97%98%20%3A%20%20%28%EC%B2%98%EC%9D%8C%EC%8B%9C%EC%9E%91%20%2F%206%EA%B0%9C%EC%9B%94%20%EB%AF%B8%EB%A7%8C%20%2F%206%EA%B0%9C%EC%9B%94~1%EB%85%84%20%EB%AF%B8%EB%A7%8C%20%2F%201%EB%85%84%20%EC%9D%B4%EC%83%81%29%0A6.%20%EA%B0%9C%EC%9D%B8%EC%9E%A5%EB%B9%84%20%EB%B3%B4%EC%9C%A0%ED%98%84%ED%99%A9%20%3A%20%20%28%EC%9E%88%EC%9D%8C%20%2F%20%EC%97%86%EC%9D%8C%29%0A7.%20%ED%9D%AC%EB%A7%9D%20%EA%B3%BC%EC%A0%95%20%3A%20%20%28%EC%95%84%EB%9E%98%20%EC%A4%91%20%ED%95%98%EB%82%98%EB%A5%BC%20%EA%B3%A8%EB%9D%BC%20%EC%A0%81%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94%29%0A%20%20%20%E2%96%A1%20%EC%9E%85%EB%AC%B8%EB%B0%98%20%282%EA%B0%9C%EC%9B%94%208%ED%9A%8C%2C%20%ED%95%84%EB%93%9C%202%ED%9A%8C%20%ED%8F%AC%ED%95%A8%20%2F%20%EC%9B%94%20100%2C000%EC%9B%90%2C%20%EC%8B%A0%EC%B2%AD%EA%B8%88%2010%2C000%EC%9B%90%29%0A%20%20%20%E2%96%A1%20%EC%A7%80%EB%8F%84%EC%9E%90%20%EC%9E%90%EA%B2%A9%EC%A6%9D%EB%B0%98%20%28%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84%EC%A7%80%EB%8F%84%EC%9E%90%201%EA%B8%89%20%C2%B7%20%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84%EA%B0%95%EC%82%AC%201%EA%B8%89%20%2F%20500%2C000%EC%9B%90%2C%20%EC%8B%A0%EC%B2%AD%EA%B8%88%20100%2C000%EC%9B%90%29%0A%20%20%20%E2%96%A1%20%EC%8B%AC%ED%8C%90%EB%B0%98%20%28%EC%8B%AC%ED%8C%90%202%EA%B8%89%20%EC%9E%90%EA%B2%A9%EC%A6%9D%20%EB%B0%9C%EA%B8%89%EB%B9%84%20%ED%8F%AC%ED%95%A8%20%2F%20350%2C000%EC%9B%90%2C%20%EC%8B%A0%EC%B2%AD%EA%B8%88%2050%2C000%EC%9B%90%29%0A%20%20%20%E2%96%A1%20%EC%84%A0%EC%88%98%2F%EC%8B%A4%EB%A0%A5%ED%96%A5%EC%83%81%EB%B0%98%20%28250%2C000%EC%9B%90%2C%20%EC%8B%A0%EC%B2%AD%EA%B8%88%2025%2C000%EC%9B%90%29%0A8.%20%EA%B5%90%EC%9C%A1%20%EC%9A%94%EC%9D%BC%20%3A%20%EB%A7%A4%EC%9B%94%20%ED%99%94%EC%9A%94%EC%9D%BC%20%EC%98%A4%ED%9B%84%202%EC%8B%9C%0A%0A%5B%EC%9E%85%EA%B8%88%20%EC%95%88%EB%82%B4%5D%0A-%20%EA%B3%84%EC%A2%8C%EB%B2%88%ED%98%B8%3A%20%EC%B9%B4%EC%B9%B4%EC%98%A4%EB%B1%85%ED%81%AC%203333-38-4110034%20%28%EC%98%88%EA%B8%88%EC%A3%BC%3A%20%EC%8B%A0%EC%9E%AC%EA%B7%A0%29%0A-%20%EC%9E%85%EA%B8%88%EC%9E%90%EB%AA%85%EC%9D%80%20%EA%B5%90%EC%9C%A1%EC%83%9D%20%EC%84%B1%EB%AA%85%EA%B3%BC%20%EB%8F%99%EC%9D%BC%ED%95%98%EA%B2%8C%20%EC%9E%85%EA%B8%88%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%0A-%20%EA%B5%90%EC%9C%A1%EC%8B%A0%EC%B2%AD%EC%84%9C%20%EC%A0%9C%EC%B6%9C%EA%B3%BC%20%EC%8B%A0%EC%B2%AD%EA%B8%88%20%EC%9E%85%EA%B8%88%EC%9D%B4%20%ED%99%95%EC%9D%B8%EB%90%98%EB%A9%B4%20%EB%AA%85%EB%8B%A8%EC%97%90%20%EB%93%B1%EB%A1%9D%EB%90%A9%EB%8B%88%EB%8B%A4.%0A-%20%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%82%AC%EC%9A%A9%EB%A3%8C%EC%99%80%20%ED%98%84%EC%9E%A5%EB%9D%BC%EC%9A%B4%EB%94%A9%EB%B9%84%EC%9A%A9%EC%9D%80%20%EC%B6%94%EA%B0%80%20%EB%B0%9C%EC%83%9D%ED%95%A9%EB%8B%88%EB%8B%A4.%0A%0A%5B%EB%AC%B8%EC%9D%98%5D%0A-%20%EC%A0%84%ED%99%94%20%EC%83%81%EB%8B%B4%3A%20010-9094-7247%0A-%20%EB%AC%B8%EC%9E%90%20%EB%AC%B8%EC%9D%98%3A%20010-2752-0049%0A-%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EC%8B%A0%EC%B2%AD%EC%84%9C%28%EA%B5%AC%EA%B8%80%20%ED%8F%BC%29%3A%20https%3A%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLSdPlrO83iHPpA9y57w5D7sqJks_SSC-gGZc-luyufuZW1WiUg%2Fviewform%3Fusp%3Dsharing%26ouid%3D116648725199591765824%0A" download="신프로아카데미_교육신청서_양식.txt">📥 신청서 양식 다운로드</a>
+    <p class="ap-small">※ 스마트폰에서 바로 열 수 있는 TXT 양식입니다. 카카오톡: 010-9094-7247 / 문자: 010-2752-0049</p>
+    </section>
+    <section class="card ap-card">
+      <h2 class="card-title">✍️ 간편 신청서 작성 · 카톡/문자 보내기</h2>
+    <p class="ap-desc">아래 칸에 적으면 신청서가 자동으로 만들어집니다. <b>📋 복사</b>를 눌러 카카오톡에 붙여넣거나 <b>💬 문자 보내기</b>로 바로 문자를 보내세요. 아무것도 적지 않고 기본 양식만 복사·전송해도 됩니다.</p>
+    <div class="ap-form">
+      <label class="ap-field"><span>성명</span><input id="apName" type="text" autocomplete="name" placeholder="홍길동"></label>
+      <label class="ap-field"><span>연락처</span><input id="apPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-1234-5678"></label>
+      <label class="ap-field"><span>거주지역</span><input id="apArea" type="text" placeholder="00시 00동"></label>
+      <label class="ap-field"><span>연령대</span><select id="apAge"><option value="">선택</option><option>50대</option><option>60대</option><option>70대</option><option>80대</option><option>기타</option></select></label>
+      <label class="ap-field"><span>파크골프 경험</span><select id="apExp"><option value="">선택</option><option>처음시작</option><option>6개월 미만</option><option>6개월~1년 미만</option><option>1년 이상</option></select></label>
+      <label class="ap-field"><span>개인장비 보유현황</span><select id="apGear"><option value="">선택</option><option>없음</option><option>있음</option></select></label>
+      <label class="ap-field ap-wide"><span>희망 과정</span><select id="apCourse">
+        <option value="">선택</option>
+        <option value="입문반 (2개월 8회, 필드 2회 포함 / 월 100,000원, 신청금 10,000원)">입문반 · 2개월 8회(필드 2회 포함) / 월 100,000원 (신청금 10,000원)</option>
+        <option value="지도자 자격증반 (파크골프지도자 1급 · 파크골프강사 1급 / 500,000원, 신청금 100,000원)">지도자 자격증반 · 파크골프지도자 1급 · 파크골프강사 1급 / 500,000원 (신청금 100,000원)</option>
+        <option value="심판반 (심판 2급 자격증 발급비 포함 / 350,000원, 신청금 50,000원)">심판반 · 심판 2급 자격증 발급비 포함 / 350,000원 (신청금 50,000원)</option>
+        <option value="선수/실력향상반 (250,000원, 신청금 25,000원)">선수/실력향상반 · 250,000원 (신청금 25,000원)</option>
+      </select></label>
+      <label class="ap-check ap-wide"><input id="apConsent" type="checkbox"> <span>개인정보 수집·이용에 동의합니다.</span></label>
+      <div class="ap-fixed ap-wide">교육 요일: <b>매월 화요일 오후 2시</b> · 교육 장소: 안산시 단원구 원포공원1로 35 제일프라자 401호 휘닉스스크린 파크골프</div>
+    </div>
+    <div class="ap-actions">
+      <button type="button" class="ap-copybtn" id="apCopyBtn">📋 카톡 전송용 신청서 복사</button>
+      <a class="ap-smsbtn" id="apSmsLink" href="sms:01027520049?body=%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%0A%EC%8B%A0%ED%94%84%EB%A1%9C%20%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8%20%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84%20%EA%B5%90%EC%9C%A1%EC%8B%A0%EC%B2%AD%EC%84%9C%0A%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%0A1.%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%88%98%EC%A7%91%C2%B7%EC%9D%B4%EC%9A%A9%20%EB%8F%99%EC%9D%98%3A%20%E2%96%A1%20%EB%8F%99%EC%9D%98%ED%95%A8%0A2.%20%EC%84%B1%EB%AA%85%3A%20%0A%20%20%20%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A3.%20%EA%B1%B0%EC%A3%BC%EC%A7%80%EC%97%AD%3A%20%0A4.%20%EC%97%B0%EB%A0%B9%EB%8C%80%3A%20%0A5.%20%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84%20%EA%B2%BD%ED%97%98%3A%20%0A6.%20%EA%B0%9C%EC%9D%B8%EC%9E%A5%EB%B9%84%20%EB%B3%B4%EC%9C%A0%ED%98%84%ED%99%A9%3A%20%0A7.%20%ED%9D%AC%EB%A7%9D%20%EA%B3%BC%EC%A0%95%3A%20%0A8.%20%EA%B5%90%EC%9C%A1%20%EC%9A%94%EC%9D%BC%3A%20%EB%A7%A4%EC%9B%94%20%ED%99%94%EC%9A%94%EC%9D%BC%20%EC%98%A4%ED%9B%84%202%EC%8B%9C%0A%0A%5B%EC%9E%85%EA%B8%88%20%EC%95%88%EB%82%B4%5D%0A-%20%EA%B3%84%EC%A2%8C%EB%B2%88%ED%98%B8%3A%20%EC%B9%B4%EC%B9%B4%EC%98%A4%EB%B1%85%ED%81%AC%203333-38-4110034%20%28%EC%98%88%EA%B8%88%EC%A3%BC%3A%20%EC%8B%A0%EC%9E%AC%EA%B7%A0%29%0A-%20%EC%9E%85%EA%B8%88%EC%9E%90%EB%AA%85%EC%9D%80%20%EA%B5%90%EC%9C%A1%EC%83%9D%20%EC%84%B1%EB%AA%85%EA%B3%BC%20%EB%8F%99%EC%9D%BC%ED%95%98%EA%B2%8C%20%EC%9E%85%EA%B8%88%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%0A-%20%EA%B5%90%EC%9C%A1%EC%8B%A0%EC%B2%AD%EC%84%9C%20%EC%A0%9C%EC%B6%9C%EA%B3%BC%20%EC%8B%A0%EC%B2%AD%EA%B8%88%20%EC%9E%85%EA%B8%88%EC%9D%B4%20%ED%99%95%EC%9D%B8%EB%90%98%EB%A9%B4%20%EB%AA%85%EB%8B%A8%EC%97%90%20%EB%93%B1%EB%A1%9D%EB%90%A9%EB%8B%88%EB%8B%A4.%0A-%20%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%82%AC%EC%9A%A9%EB%A3%8C%EC%99%80%20%ED%98%84%EC%9E%A5%EB%9D%BC%EC%9A%B4%EB%94%A9%EB%B9%84%EC%9A%A9%EC%9D%80%20%EC%B6%94%EA%B0%80%20%EB%B0%9C%EC%83%9D%ED%95%A9%EB%8B%88%EB%8B%A4.">💬 작성한 신청서 문자 보내기</a>
+    </div>
+    <p class="ap-status" id="apStatus" role="status" aria-live="polite"></p>
+    <p class="ap-small">※ 문자는 010-2752-0049(신프로 아카데미 교육문의)로 열립니다. 문자 앱이 열리면 그대로 보내 주세요.</p>
+    </section>
+    <section class="card ap-card">
+      <h2 class="card-title">바로가기</h2>
       <div class="aca-links">
+        <a class="aca-link" href="edu.html">
+          <div><div>통합 교육안내 페이지</div><small>27년 일정표 · 입문·지도자·심판 과정 안내</small></div>
+          <span>↗</span>
+        </a>
         <a class="aca-link" href="https://blog.naver.com/jgshin7247">
           <div><div>신프로 네이버 블로그</div><small>blog.naver.com/jgshin7247</small></div>
           <span>↗</span>
@@ -507,10 +716,9 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
           <span>↗</span>
         </a>
       </div>
-      <p class="hint">블로그와 카페는 인터넷에 연결되어 있을 때 열립니다.</p>
+      <p class="hint">교육안내 페이지와 블로그·카페는 인터넷에 연결되어 있을 때 열립니다.</p>
     </section>
   </div>
-  <main id="view"></main>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="화면 이동"></nav>
 <div id="sheetRoot"></div>
@@ -2579,6 +2787,8 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
   function renderView(){
     var stBox = $('academyStatic');
     if (stBox) stBox.hidden = (S.tab !== 'academy');
+    var abBox = $('academyBottomStatic');
+    if (abBox) abBox.hidden = (S.tab !== 'academy');
     var v = $('view');
     var node;
     if (S.tab === 'record') node = viewRecord();
@@ -3300,101 +3510,318 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     return frag;
   }
 
-  /* ---------- academy ---------- */
+  /* ---------- academy (v23: 27년 교육안내 기준 · edu.html) ---------- */
   function viewAcademy(){
     var frag = el('div', { class: 'view-academy' });
 
-    var bcard = el('section', { class: 'card', style: 'margin-top:10px' });
-    bcard.appendChild(el('h2', { class: 'card-title', text: '신재균 대표강사 명함' }));
-    bcard.appendChild(el('img', {
-      class: 'aca-poster-main', src: 'shinpro-card.jpg', alt: '신재균 대표강사 명함',
-      onclick: function(){ openImageViewer('shinpro-card.jpg', '신재균 대표강사 명함'); }
-    }));
-    frag.appendChild(bcard);
-
-    var cur = el('section', { class: 'card', style: 'margin-top:10px' });
-    cur.appendChild(el('h2', { class: 'card-title', text: '파크골프, 기초부터 실전까지 (수업내용)' }));
-    cur.appendChild(el('img', {
-      class: 'aca-poster-main', src: 'poster-curriculum.jpg', alt: '신프로 아카데미 파크골프 기초부터 실전까지 수업내용 포스터',
-      onclick: function(){ openImageViewer('poster-curriculum.jpg', '파크골프, 기초부터 실전까지'); }
-    }));
-    frag.appendChild(cur);
-
-    var overview = el('section', { class: 'card', style: 'margin-top:10px' });
-    overview.appendChild(el('h2', { class: 'card-title', text: '회원모집 전체 안내 포스터' }));
-    overview.appendChild(el('img', {
-      class: 'aca-poster-main', src: 'poster-all.jpg', alt: '신프로 아카데미 파크골프교실 회원모집안내 전체 포스터',
-      onclick: function(){ openImageViewer('poster-all.jpg', '신프로 아카데미 회원모집안내'); }
-    }));
-    overview.appendChild(el('p', { class: 'hint', text: '포스터를 누르면 크게 확대해서 볼 수 있어요.' }));
-    frag.appendChild(overview);
-
-    var courses = [
-      {
-        title: '1. 파크골프 입문반 (기본과정)',
-        price: '월 100,000원 (신청금 10,000원)',
-        desc: '1개월 4회(1회 필드수업 포함) · 2개월 8회차 완성',
-        img: 'poster-intro.jpg'
+    function specRow(label, kids){
+      return el('div', null, el('dt', { text: label }), el('dd', null, kids));
+    }
+    function imgBtn(src, alt, title, w, h, lazy){
+      var attrs = lazy
+        ? { src: src, alt: alt, width: String(w), height: String(h), loading: 'lazy', decoding: 'async' }
+        : { src: src, alt: alt, width: String(w), height: String(h), decoding: 'async' };
+      return el('button', {
+        type: 'button', class: 'ed-imgbtn', 'aria-label': title + ' 크게 보기',
+        onclick: function(){ openImageViewer(src, title); }
       },
-      {
-        title: '2. 선수 / 실력향상반',
-        price: '250,000원 (신청금 25,000원)',
-        desc: '1개월 4회(1회 필드수업 포함) · 기본과정(입문반 2개월) 수료 후 선택 신청',
-        img: 'poster-pro.jpg'
-      },
-      {
-        title: '3. 지도자 자격증반',
-        price: '500,000원 (신청금 100,000원)',
-        desc: '1개월 4회 · 지도자 1급·강사 1급 자격증 2종 발급비 포함 · 기본과정 수료 후 신청',
-        img: 'poster-coach.jpg'
-      },
-      {
-        title: '4. 심판반',
-        price: '350,000원 (신청금 50,000원)',
-        desc: '심판 2급 자격증 발급비 포함 · 기본과정(입문반 2개월) 수료 후 신청',
-        img: 'poster-referee.jpg'
-      }
+        el('img', attrs),
+        el('span', { class: 'ed-zoombar', text: '🔍 탭하면 크게 보기' })
+      );
+    }
+
+    var SESSIONS = [
+      ['1강', '1주차', '개강식, 회원소개, 기초이론과 안전수칙, 기본 에티켓, 그립잡기, 준비자세', false],
+      ['2강', '2주차', '기본자세와 거리별 연습', false],
+      ['3강', '3주차', '거리별 반복연습, 자세교정', false],
+      ['4강', '4주차', '스크린 실전연습', false],
+      ['5강', '5주차', '스크린 모의고사', false],
+      ['6강', '6주차', '졸업기념 파크골프대회 실전훈련', true],
+      ['7강', '7주차', '졸업기념 파크골프대회 (18홀 기준)', true],
+      ['8강', '8주차', '졸업기념 파크골프대회 피드백, 시상 및 졸업식', false]
     ];
-    var courseCard = el('section', { class: 'card', style: 'margin-top:10px' });
-    courseCard.appendChild(el('h2', { class: 'card-title', text: '과정별 상세 안내' }));
-    courses.forEach(function(c){
-      var row = el('div', { class: 'aca-course' },
-        el('img', {
-          class: 'aca-thumb', src: c.img, alt: c.title + ' 포스터',
-          onclick: function(){ openImageViewer(c.img, c.title); }
-        }),
-        el('div', { class: 'aca-cinfo' },
-          el('h3', { class: 'aca-ctitle', text: c.title }),
-          el('div', { class: 'aca-cprice', text: c.price }),
-          el('p', { class: 'aca-cdesc', text: c.desc }),
-          el('button', {
-            class: 'btn', style: 'min-height:44px;padding:0 12px;font-size:16px', type: 'button',
-            onclick: function(){ openImageViewer(c.img, c.title); }
-          }, '포스터 크게 보기')
+    function fieldNode(){
+      return [' ', el('span', { class: 'ed-field', text: '(필드)' })];
+    }
+    function sessTable(){
+      var tb = el('tbody');
+      SESSIONS.forEach(function(s){
+        tb.appendChild(el('tr', null,
+          el('td', { class: 'no' }, s[0], el('small', { text: '(' + s[1] + ')' })),
+          el('td', null, s[2], s[3] ? fieldNode() : null)
+        ));
+      });
+      return el('div', { class: 'ed-tablewrap' },
+        el('table', { class: 'ed-sess', 'aria-label': '27년 신프로 아카데미 교육일정표 8회 수업 내용' },
+          el('colgroup', null, el('col', { class: 'ed-c-no' }), el('col')),
+          el('thead', null, el('tr', null,
+            el('th', { scope: 'col', text: '회차' }),
+            el('th', { scope: 'col', text: '교육 내용 (화요일)' })
+          )),
+          tb
         )
       );
-      courseCard.appendChild(row);
-    });
-    courseCard.appendChild(el('p', { class: 'hint', text: '※ 스크린장·구장 입장료·식대·간식 별도 (실습장 개별 도착)' }));
-    frag.appendChild(courseCard);
+    }
+    function sessList(){
+      return el('ul', { class: 'ed-schedlist' }, SESSIONS.map(function(s){
+        return el('li', null,
+          el('span', { class: 'wk', text: s[0] + ' (' + s[1] + ')' }),
+          el('span', { class: 'when' }, s[2], s[3] ? fieldNode() : null)
+        );
+      }));
+    }
 
-    var bio = el('section', { class: 'card', style: 'margin-top:10px' });
-    bio.appendChild(el('h2', { class: 'card-title', text: '신프로 약력 · 경력' }));
-    bio.appendChild(el('ul', { class: 'aca-list' }, [
-      '신프로 아카데미 대표 신재균',
-      '안산시 파크골프협회 교육위원장',
-      '안산시 평생학습관 파크골프 및 AI·스마트폰 강사',
-      '국제파크골프협회 강사',
-      '파크골프 지도자 1급 · 강사 1급 · 심판 2급',
-      '2026년 부천시협회장배 파크골프대회 남자 일반부 1위'
-    ].map(function(t){ return el('li', { text: t }); })));
-    frag.appendChild(bio);
+    /* 27년 교육일정표 */
+    var sch = el('section', { class: 'card', style: 'margin-top:10px' });
+    sch.appendChild(el('h2', { class: 'card-title', text: '27년 신프로 아카데미 교육일정표' }));
+    sch.appendChild(imgBtn('2027-schedule.jpg',
+      '27년 신프로 아카데미 교육일정표. 총 8회 수업(실습과 신프로 동반 라운딩 포함), 수업은 화요일 오후 2시~4시, 교육장소는 안산시 단원구 원포공원1로 35 제일프라자 401호 휘닉스스크린 파크골프. 1강 개강식부터 8강 시상 및 졸업식까지의 8회 일정과 준비물, 안내사항, 수업료 안내가 담긴 포스터입니다.',
+      '27년 신프로 아카데미 교육일정표', 1109, 1418, false));
+    sch.appendChild(el('ul', { class: 'ed-keyfacts' },
+      el('li', { class: 'ed-kf' },
+        el('span', { class: 'ed-kf-ico', 'aria-hidden': 'true', text: '📅' }),
+        el('span', { class: 'ed-kf-body' },
+          el('span', { class: 'ed-kf-label', text: '수업 횟수' }),
+          el('strong', { class: 'ed-kf-value', text: '총 8회 수업' }),
+          el('span', { class: 'ed-kf-sub', text: '실습과 신프로 동반 라운딩 포함' })
+        )
+      ),
+      el('li', { class: 'ed-kf' },
+        el('span', { class: 'ed-kf-ico', 'aria-hidden': 'true', text: '🕑' }),
+        el('span', { class: 'ed-kf-body' },
+          el('span', { class: 'ed-kf-label', text: '수업 시간' }),
+          el('strong', { class: 'ed-kf-value hl', text: '화요일 오후 2시 ~ 4시' })
+        )
+      ),
+      el('li', { class: 'ed-kf' },
+        el('span', { class: 'ed-kf-ico', 'aria-hidden': 'true', text: '📍' }),
+        el('span', { class: 'ed-kf-body' },
+          el('span', { class: 'ed-kf-label', text: '교육 장소' }),
+          el('strong', { class: 'ed-kf-value', style: 'font-size:17.5px' },
+            '안산시 단원구 원포공원1로 35,', el('br'),
+            '제일프라자 401호 ', el('span', { class: 'ed-nw', text: '휘닉스스크린 파크골프' })
+          )
+        )
+      )
+    ));
+    sch.appendChild(el('p', { class: 'ed-notice', text: '※ 수업 및 실습과 라운딩시간은 날씨와 현장여건에 따라 변경될 수 있음을 알려 드립니다.' }));
+    sch.appendChild(el('h3', { class: 'ed-mini', text: '8회 수업 일정' }));
+    sch.appendChild(sessTable());
+    frag.appendChild(sch);
+
+    /* 준비물 · 안내사항 */
+    var prep = el('section', { class: 'card', style: 'margin-top:10px' });
+    prep.appendChild(el('h3', { class: 'ed-mini', style: 'margin-top:0;padding-top:0;border-top:0', text: '준비물' }));
+    prep.appendChild(el('ul', { class: 'ed-chips' },
+      ['편한 복장', '운동화', '장갑', '개인 클럽(파크골프채)', '개인 음료'].map(function(t){ return el('li', { text: t }); })
+    ));
+    prep.appendChild(el('p', { class: 'ed-text muted', text: '개인 클럽이 없으신 분은 신청해 주세요. 없으신 분은 수업을 들으며 천천히 준비하세요.' }));
+    prep.appendChild(el('h3', { class: 'ed-mini', text: '안내사항' }));
+    prep.appendChild(el('ul', { class: 'ed-bullets' },
+      el('li', null, el('strong', { text: '주차:' }), ' 제일프라자 건물 지하주차장 이용 가능(만차 시 주변 유료주차장 이용 가능)'),
+      el('li', { text: '6강·7강은 필드에서 진행하며, 구장명·집결 장소·시간은 별도 안내합니다.' }),
+      el('li', { text: '스크린·필드 이용료는 개별 부담입니다.' }),
+      el('li', { text: '날씨와 현장 사정에 따라 교육 내용이 변경될 수 있습니다.' })
+    ));
+    frag.appendChild(prep);
+
+    /* 수업료 안내 */
+    frag.appendChild(el('div', { class: 'ed-fee' },
+      el('h3', { class: 'ed-mini', style: 'margin-top:0;padding-top:0;border-top:0', text: '수업료 안내' }),
+      el('p', { class: 'ed-fee-line' },
+        '수업료: ',
+        el('strong', { text: '입문과정 1달 4강 10만원, 2달 8강이 정규과정입니다.' })
+      ),
+      el('p', null,
+        el('strong', { text: '수업료 외 ' }),
+        '스크린파크연습장 사용료와 실외 파크골프장 입장료, 식대, 장비, 음료, 주차, 교통 등의 비용은 별도이며, 특히 실외 수업의 경우 현장도착은 본인이 교통편을 확보하여 실외 교육장에 도착하셔야 합니다.'
+      )
+    ));
+
+    /* 교육과정 안내 */
+    frag.appendChild(el('h2', { class: 'ed-sechead', text: '신프로 아카데미 파크골프교실 교육 안내' }));
+
+    /* 책임강사 프로필 */
+    var prof = el('section', { class: 'card ed-profile', style: 'margin-top:10px' });
+    prof.appendChild(el('span', { class: 'ed-kicker', text: '책임강사' }));
+    prof.appendChild(el('p', { class: 'ed-name', text: '신재균' }));
+    prof.appendChild(el('div', { class: 'aca-badges' },
+      el('span', { class: 'aca-badge', text: '(사)안산시파크골프협회 교육위원장' }),
+      el('span', { class: 'aca-badge', text: '호수동 / 본오1동 행정복지센터 파크골프 강사' }),
+      el('span', { class: 'aca-badge', text: '2026 부천시파크골프협회장배 남자 일반부 1위' }),
+      el('span', { class: 'aca-badge', text: '안산시평생학습관 파크골프 · AI & 스마트폰 강사' }),
+      el('span', { class: 'aca-badge', text: '저서 『당신은 내일을 바꾸는 은빛의 디지털 강사』 저자' })
+    ));
+    frag.appendChild(prof);
+
+    /* 수업내용 포스터 */
+    var cur = el('section', { class: 'card', style: 'margin-top:10px' });
+    cur.appendChild(el('h2', { class: 'card-title', text: '파크골프, 기초부터 실전까지 (수업내용)' }));
+    cur.appendChild(imgBtn('poster-curriculum.jpg',
+      '신프로 아카데미 파크골프 기초부터 실전까지 수업내용 포스터',
+      '파크골프, 기초부터 실전까지', 941, 1672, true));
+    frag.appendChild(cur);
+
+    /* 1. 입문과정 */
+    var c1 = el('article', { class: 'card', style: 'margin-top:10px' });
+    c1.appendChild(el('div', { class: 'ed-chead' },
+      el('span', { class: 'ed-cno', 'aria-hidden': 'true', text: '1' }),
+      el('h3', { class: 'ed-ctitle', text: '입문과정' })
+    ));
+    c1.appendChild(el('dl', { class: 'ed-spec' },
+      specRow('대상', '신중년, 시니어, 청소년 등 초보자 누구나'),
+      specRow('내용', '기본이론, 스크린 실습, 신프로 동반 필드 라운딩을 포함한 8회차 체계적 교육'),
+      specRow('기간', el('strong', { class: 'em', text: '2개월, 총 8회 수업 (신프로 동반 필드 라운딩 2회 포함)' })),
+      specRow('수강료', [
+        el('strong', { class: 'ed-price', text: '1달 4회 수업 10만 원' }),
+        '이며, ',
+        el('strong', { class: 'em', text: '2달 8회 수업이 정규과정' }),
+        '입니다.',
+        el('span', { class: 'ed-specnote', text: '포스터 안내: 교육비 100,000원(신청금 10,000원) / 월' })
+      ]),
+      specRow('모집·개강', '매월 홀수달(1, 3, 5, 7, 9, 11월) 첫 주 화요일 개강')
+    ));
+    c1.appendChild(el('h4', { class: 'ed-mini', text: '8회차 수업계획서' }));
+    c1.appendChild(sessList());
+    c1.appendChild(imgBtn('poster-intro.jpg',
+      '신프로 아카데미 파크골프 입문반 회원모집 안내 포스터. 2개월 8회차 완성, 과정명 파크골프 입문반(기본과정), 수업구성 2개월 8회(필드 2회 포함), 교육비 100,000원(신청금 10,000원)/월, 안내사항 스크린장·구장 입장료·식대·간식 별도(실습장 개별 도착), 신청·문의 신프로 아카데미 010-9094-7247 / 010-2752-0049, 책임강사 파크골프 지도자 신재균.',
+      '파크골프 입문반 회원모집 안내', 864, 1152, true));
+    frag.appendChild(c1);
+
+    /* 2. 지도자과정 */
+    var c2 = el('article', { class: 'card', style: 'margin-top:10px' });
+    c2.appendChild(el('div', { class: 'ed-chead' },
+      el('span', { class: 'ed-cno', 'aria-hidden': 'true', text: '2' }),
+      el('h3', { class: 'ed-ctitle', text: '지도자과정' })
+    ));
+    c2.appendChild(el('p', { class: 'ed-csub', text: '파크골프지도자 1급 · 파크골프강사 1급' }));
+    c2.appendChild(el('dl', { class: 'ed-spec' },
+      specRow('대상', '지도자 역량을 갖추고 제2의 인생을 준비하는 분'),
+      specRow('내용', '기본이론·스크린 실습·필드 라운딩 8회차 정규과정을 바탕으로 파크골프지도자 1급 및 파크골프강사 1급 자격 취득을 대비하는 과정'),
+      specRow('기간', el('strong', { class: 'em', text: '2개월, 총 8강 수업' })),
+      specRow('수강료', [
+        el('strong', { class: 'ed-price', text: '50만 원' }),
+        ' ',
+        el('strong', { class: 'em', text: '(자격증 2종 발급비 포함)' })
+      ]),
+      specRow('모집·개강', '매월 홀수달(1, 3, 5, 7, 9, 11월) 첫 주 화요일 개강'),
+      specRow('자격증 발급 기준', '출석률 90% 이상, 18홀 라운딩 66타 이하')
+    ));
+    c2.appendChild(el('h4', { class: 'ed-mini', text: '8회차 수업계획서' }));
+    c2.appendChild(sessList());
+    c2.appendChild(el('div', { class: 'ed-cert' },
+      el('h4', { class: 'ed-mini', text: '민간자격증 등록 정보' }),
+      el('dl', { class: 'ed-spec' },
+        specRow('자격명', '파크골프지도자 1급, 파크골프강사 1급'),
+        specRow('주무부처 / 발급기관', '문화체육관광부 / 한국자격인증교육원')
+      ),
+      el('p', { class: 'ed-fine' },
+        '※ 본 자격은 자격기본법에 따라 등록된 민간자격입니다.', el('br'),
+        '※ 스크린 실습비, 파크골프장 입장료, 식대, 교통비, 보험료 등은 별도 부담입니다.'
+      )
+    ));
+    frag.appendChild(c2);
+
+    /* 3. 심판과정 */
+    var c3 = el('article', { class: 'card', style: 'margin-top:10px' });
+    c3.appendChild(el('div', { class: 'ed-chead' },
+      el('span', { class: 'ed-cno', 'aria-hidden': 'true', text: '3' }),
+      el('h3', { class: 'ed-ctitle', text: '심판과정' })
+    ));
+    c3.appendChild(el('p', { class: 'ed-csub', text: '심판반 · 심판 2급 자격증 발급비 포함' }));
+    c3.appendChild(el('dl', { class: 'ed-spec' },
+      specRow('과정명', ['심판반 ', el('strong', { class: 'em', text: '(심판 2급 자격증 발급비 포함)' })]),
+      specRow('신청 대상', '기본과정(입문반 2개월) 수료 후 선택 신청'),
+      specRow('교육비', [
+        el('strong', { class: 'ed-price', text: '350,000원' }),
+        el('span', { class: 'ed-specnote', text: '신청금 5만 원 / 심판 2급 자격증 발급비 포함' })
+      ]),
+      specRow('안내사항', '스크린장·구장 입장료·식대·간식 별도 (실습장 개별 도착)'),
+      specRow('신청·문의', '신프로 아카데미 010-9094-7247 / 010-2752-0049')
+    ));
+    c3.appendChild(imgBtn('poster-referee.jpg',
+      '신프로 아카데미 심판반 회원모집 안내 포스터. 심판 2급 자격증 발급비 포함. 과정명 심판반, 신청대상 기본과정(입문반 2개월) 수료 후 선택 신청, 교육비 350,000원(신청금 5만원 / 심판 2급 자격증 발급비 포함), 안내사항 스크린장·구장 입장료·식대·간식 별도(실습장 개별 도착), 신청·문의 신프로 아카데미 010-9094-7247 / 010-2752-0049, 책임강사 파크골프 지도자 신재균.',
+      '심판반 회원모집 안내', 864, 1152, true));
+    frag.appendChild(c3);
+
+    /* 동아리 안내 */
+    var club = el('section', { class: 'card', style: 'margin-top:10px' });
+    club.appendChild(el('h2', { class: 'card-title', text: '동아리 안내' }));
+    club.appendChild(el('p', { class: 'ed-text' },
+      '안산시평생학습관 수료생 중심 동아리 ',
+      el('strong', { text: "'스.파.클(스마일파크골프클럽)'" }),
+      ' 회원들과 함께 지속적으로 운동하고 봉사합니다.'
+    ));
+    frag.appendChild(club);
 
     return frag;
   }
 
+  /* ---------- v23: 교육신청서 간편 작성 (복사·문자) ---------- */
+  function bindApplyForm(){
+    var g = function(id){ return document.getElementById(id); };
+    if (!g('apCopyBtn')) return;
+    function aval(id){ var n = g(id); return n && n.value ? String(n.value).trim() : ''; }
+    function applyText(){
+      var c = g('apConsent');
+      return [
+        '══════════════════════════════',
+        '신프로 아카데미 파크골프 교육신청서',
+        '══════════════════════════════',
+        '1. 개인정보 수집·이용 동의: ' + (c && c.checked ? '동의함' : '□ 동의함'),
+        '2. 성명: ' + aval('apName'),
+        '   연락처: ' + aval('apPhone'),
+        '3. 거주지역: ' + aval('apArea'),
+        '4. 연령대: ' + aval('apAge'),
+        '5. 파크골프 경험: ' + aval('apExp'),
+        '6. 개인장비 보유현황: ' + aval('apGear'),
+        '7. 희망 과정: ' + aval('apCourse'),
+        '8. 교육 요일: 매월 화요일 오후 2시',
+        '',
+        '[입금 안내]',
+        '- 계좌번호: 카카오뱅크 3333-38-4110034 (예금주: 신재균)',
+        '- 입금자명은 교육생 성명과 동일하게 입금해 주세요.',
+        '- 교육신청서 제출과 신청금 입금이 확인되면 명단에 등록됩니다.',
+        '- 스크린사용료와 현장라운딩비용은 추가 발생합니다.'
+      ].join('\n');
+    }
+    function syncSms(){
+      var sms = g('apSmsLink');
+      if (sms) sms.setAttribute('href', 'sms:01027520049?body=' + encodeURIComponent(applyText()));
+    }
+    function applyStatus(msg){ var s = g('apStatus'); if (s) s.textContent = msg; }
+    function applyCopyDone(ok, text){
+      if (ok){
+        applyStatus('복사됐어요! 카톡방에 붙여넣기 하세요.');
+        if (typeof toast === 'function') toast('복사됐어요! 카톡방에 붙여넣기 하세요.', 3200);
+      } else {
+        applyStatus('복사가 안 되면 열린 글을 길게 눌러 복사해 주세요.');
+        if (typeof openTextSheet === 'function') openTextSheet(text, false);
+      }
+    }
+    g('apCopyBtn').addEventListener('click', function(){
+      var text = applyText();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(function(){ applyCopyDone(true, text); }, function(){ applyCopyDone(tryLegacyCopy(text), text); });
+          return;
+        }
+      } catch (e) {}
+      applyCopyDone(tryLegacyCopy(text), text);
+    });
+    var ids = ['apName','apPhone','apArea','apAge','apExp','apGear','apCourse','apConsent'];
+    for (var i = 0; i < ids.length; i++){
+      var n = g(ids[i]);
+      if (!n) continue;
+      n.addEventListener('input', syncSms);
+      n.addEventListener('change', syncSms);
+    }
+    syncSms();
+  }
+
   /* ================= init ================= */
   function bindInputs(){
+    bindApplyForm();
     bindCameraCleanup();
     ['fileCamera', 'fileAlbum'].forEach(function(id){
       var inp = $(id);

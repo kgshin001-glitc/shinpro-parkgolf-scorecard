@@ -1,17 +1,20 @@
-const CACHE_NAME = 'shinpro-scorecard-v21';
+const CACHE_NAME = 'shinpro-scorecard-v23';
 const ASSETS = [
   './',
   './index.html',
+  './edu.html',
   './icon-192.png',
   './icon-512.png',
+  './manifest.webmanifest',
   './shinpro-profile.jpg',
-  './shinpro-card.jpg',
   './poster-curriculum.jpg',
-  './poster-all.jpg',
   './poster-intro.jpg',
-  './poster-pro.jpg',
-  './poster-coach.jpg',
-  './poster-referee.jpg'
+  './poster-referee.jpg',
+  './2027-schedule.jpg',
+  './assets/2027-schedule.jpg',
+  './assets/intro-poster.jpg',
+  './assets/referee-poster.jpg',
+  './assets/신프로아카데미_교육신청서_양식.txt'
 ];
 
 self.addEventListener('install', (event) => {
