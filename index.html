@@ -231,6 +231,21 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
 .photo-empty{border:2px dashed var(--line-2);background:var(--card-2);border-radius:15px;padding:18px 14px;text-align:center}
 .photo-empty svg{color:var(--muted)}
 .photo-empty p{margin:8px 0 12px;font-size:16px;color:var(--muted);line-height:1.55}
+/* v19: 여러 9홀 종이 스코어카드 사진 */
+.seg-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.seg-pill{flex:0 0 auto;min-height:48px;padding:0 13px;border-radius:13px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-size:17px;font-weight:700;white-space:nowrap}
+.seg-pill.on{background:var(--deep);border-color:var(--deep);color:var(--on-deep)}
+.next-seg{background:var(--card-2);border:2px solid var(--gold);border-radius:16px;padding:12px 12px 13px;margin-top:10px}
+.next-seg-head{display:flex;align-items:center;gap:7px;font-family:Jua,Pretendard,sans-serif;font-size:19px;color:var(--text);line-height:1.3;word-break:keep-all}
+.next-seg-sub{margin:5px 2px 0;font-size:15.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
+.seg-pick-btns{display:grid;gap:9px;margin-top:9px}
+.seg-pick-btns .btn{width:100%;min-height:56px;font-size:18.5px;padding:0 10px;white-space:normal;line-height:1.25;word-break:keep-all}
+.seg-done{background:var(--card-2);border:1.5px dashed var(--line-2);border-radius:15px;padding:11px 13px;margin-top:10px;font-size:16.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.4;word-break:keep-all}
+.seg-pick-title{font-family:Jua,Pretendard,sans-serif;font-size:21px;text-align:center;line-height:1.3;word-break:keep-all}
+.seg-pick-sub{margin:7px 4px 12px;font-size:16px;color:var(--muted);text-align:center;line-height:1.45;word-break:keep-all}
+.seg-del-row{display:grid;gap:8px;margin-top:8px}
+.seg-del-row .btn{width:100%;padding:6px 10px;white-space:normal;line-height:1.25;word-break:keep-all}
+.seg-del-note{margin:7px 2px 0;font-size:15px;color:var(--muted);line-height:1.45;word-break:keep-all}
 .paper-cols{margin-top:2px}
 .paper-guide{background:var(--card-2);border:2px solid var(--grass);border-radius:15px;padding:12px 14px;margin-top:10px}
 .paper-guide-head{display:flex;align-items:center;gap:6px;font-family:Jua,Pretendard,sans-serif;font-size:19px;color:var(--grass);margin-bottom:8px}
@@ -462,6 +477,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
 
   /* ================= constants ================= */
   var MAX_HOLES = 72;
+  var MAX_SEGMENTS = MAX_HOLES / 9;  /* 9홀씩 8구간: 1~9홀, 10~18홀 … 64~72홀 */
   var HOLE_OPTIONS = [9, 18, 27, 36, 45, 54, 63, 72];
   var MAX_PLAYERS = 999;
   var PLAYER_OPTIONS = [];            /* 인원 제한 없음 */
@@ -492,7 +508,12 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     par: function(h){ return 'par.' + h; },
     score: function(i, h){ return 'score.' + i + '.' + h; },
     date: 'round.date',
-    photo: 'paper.photo',
+    photo: 'paper.photo',                 /* 1구간(1~9홀) 사진 — 예전 저장값 그대로 사용 */
+    photoSeg: function(n){ return n <= 1 ? 'paper.photo' : 'paper.photo.' + n; },
+    photoActiveSeg: 'paper.activeSeg',    /* 지금 화면에서 보고 있는 9홀 구간 */
+    photoLastSeg: 'paper.lastSeg',        /* 마지막으로 올린 9홀 구간 */
+    photoLastRange: 'paper.lastRange',    /* 마지막으로 올린 사진의 홀 범위 예: 10~18 */
+    photoSegCount: 'paper.seg.count',     /* 올라간 9홀 사진 장 수 */
     uiHole: 'ui.hole',
     shareText: 'share.text',
     shareAt: 'share.at'
@@ -858,7 +879,10 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     repeatPar: true,
     scores: {},
     photo: null,
-    photoMem: null,
+    photos: {},
+    photoMem: {},
+    photoSeg: 1,
+    lastSeg: 0,
     roundDate: null,
     hole: 1,
     tab: 'home'
@@ -896,8 +920,17 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     }
     var rd = lsGet(LS.date);
     if (rd && /^\d{4}-\d{2}-\d{2}$/.test(rd)) S.roundDate = rd;
-    var ph = lsGet(LS.photo);
-    if (ph && ph.indexOf('data:') === 0) S.photo = ph;
+    S.photos = {};
+    for (var sn = 1; sn <= MAX_SEGMENTS; sn++){
+      var sph = lsGet(LS.photoSeg(sn));
+      if (sph && sph.indexOf('data:') === 0) S.photos[sn] = sph;
+    }
+    var upSegs = uploadedSegs();
+    var asg = parseInt(lsGet(LS.photoActiveSeg), 10);
+    S.photoSeg = (isFinite(asg) && asg >= 1 && asg <= MAX_SEGMENTS && S.photos[asg]) ? asg : (upSegs.length ? upSegs[0] : 1);
+    var lsg = parseInt(lsGet(LS.photoLastSeg), 10);
+    S.lastSeg = (isFinite(lsg) && lsg >= 1 && lsg <= MAX_SEGMENTS && S.photos[lsg]) ? lsg : (upSegs.length ? upSegs[upSegs.length - 1] : 0);
+    S.photo = S.photos[S.photoSeg] || null;
     var uh = parseInt(lsGet(LS.uiHole), 10);
     if (isFinite(uh)) S.hole = clamp(uh, 1, S.holeCount);
     var tab = ssGet('ui.tab');
@@ -912,7 +945,10 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     S.pars = {};
     S.scores = {};
     S.photo = null;
-    S.photoMem = null;
+    S.photos = {};
+    S.photoMem = {};
+    S.photoSeg = 1;
+    S.lastSeg = 0;
     S.roundDate = todayISO();
     S.hole = 1;
     S.tab = 'home';
@@ -934,7 +970,10 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     S.pars = {};
     S.scores = {};
     S.photo = null;
-    S.photoMem = null;
+    S.photos = {};
+    S.photoMem = {};
+    S.photoSeg = 1;
+    S.lastSeg = 0;
     S.roundDate = todayISO();
     S.hole = keepHole;
     lsSet(LS.started, '1');
@@ -1476,11 +1515,91 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     S.hole = 1;
     lsSet(LS.uiHole, 1);
     lsSet(LS.started, '1');
+    var clearedPhotos = clearAllPhotos(true);
     switchTab('record');
-    toast('새 라운드를 시작합니다');
+    toast('새 라운드를 시작합니다' + (clearedPhotos ? ' · 종이 사진 ' + clearedPhotos + '장도 모두 비웠어요' : ''));
   }
 
   /* ================= photo ================= */
+  /* v19: 9홀씩 이어 올리는 종이 스코어카드 사진 (1~9홀, 10~18홀 … 64~72홀, 최대 8장) */
+  var pendingUploadSeg = 0;
+  function segRange(n){
+    var s = (n - 1) * 9 + 1;
+    return { start: s, end: s + 8 };
+  }
+  function segRangeText(n){ var r = segRange(n); return r.start + '~' + r.end; }
+  function uploadedSegs(){
+    var out = [];
+    for (var n = 1; n <= MAX_SEGMENTS; n++){ if (S.photos[n]) out.push(n); }
+    return out;
+  }
+  function hasAnyPhoto(){ return uploadedSegs().length > 0; }
+  function hasSavedPhoto(){
+    for (var n = 1; n <= MAX_SEGMENTS; n++){
+      var v = lsGet(LS.photoSeg(n));
+      if (v && v.indexOf('data:') === 0) return true;
+    }
+    return false;
+  }
+  function activePhoto(){ return S.photos[S.photoSeg] || null; }
+  function nextSegForUpload(){
+    var up = uploadedSegs();
+    if (!up.length) return 1;
+    var hi = up[up.length - 1];
+    for (var n = 1; n <= hi; n++){ if (!S.photos[n]) return n; }   /* 빠진 9홀 구간이 있으면 먼저 채움 */
+    return hi < MAX_SEGMENTS ? hi + 1 : 0;
+  }
+  function setActiveSeg(n){
+    S.photoSeg = n;
+    S.photo = S.photos[n] || null;
+    lsSet(LS.photoActiveSeg, n);
+  }
+  function syncPhotoMeta(){
+    var up = uploadedSegs();
+    if (up.length) lsSet(LS.photoSegCount, up.length); else lsDel(LS.photoSegCount);
+    if (S.lastSeg && S.photos[S.lastSeg]){
+      lsSet(LS.photoLastSeg, S.lastSeg);
+      lsSet(LS.photoLastRange, segRangeText(S.lastSeg));
+    } else {
+      var hs = up.length ? up[up.length - 1] : 0;
+      S.lastSeg = hs;
+      if (hs){ lsSet(LS.photoLastSeg, hs); lsSet(LS.photoLastRange, segRangeText(hs)); }
+      else { lsDel(LS.photoLastSeg); lsDel(LS.photoLastRange); }
+    }
+  }
+  /* 사진이 올라온 9홀 구간까지 홀 수를 늘리고(9→18→27… 최대 72) 그 구간의 첫 빈 홀로 이동 */
+  function ensureHolesForSegment(n){
+    var r = segRange(n);
+    var grew = false;
+    if (S.holeCount < r.end){
+      S.holeCount = r.end;
+      lsSet(LS.holeCount, r.end);
+      grew = true;
+    }
+    var target = 0;
+    for (var h = r.start; h <= r.end && !target; h++){
+      for (var i = 1; i <= S.playerCount; i++){
+        if (getScore(i, h) === null){ target = h; break; }
+      }
+    }
+    if (!target) target = r.start;
+    S.hole = clamp(target, 1, S.holeCount);
+    lsSet(LS.uiHole, S.hole);
+    return grew;
+  }
+  function openPhotoChooser(seg){
+    var node = el('div', null,
+      el('div', { class: 'seg-pick-title', text: segRangeText(seg) + '홀 사진 바꾸기' }),
+      el('p', { class: 'seg-pick-sub', text: '새 사진을 카메라로 찍거나 앨범에서 고르세요. 다른 9홀 사진은 그대로 남아요.' }),
+      el('div', { class: 'seg-pick-btns' },
+        el('label', { class: 'btn primary', for: 'fileCamera', onclick: function(){ pendingUploadSeg = seg; } }, '📷 카메라로 찍기'),
+        el('label', { class: 'btn', for: 'fileAlbum', onclick: function(){ pendingUploadSeg = seg; } }, '🖼️ 앨범에서 고르기'),
+        el('button', { class: 'btn', type: 'button', onclick: closeSheet }, '닫기')
+      )
+    );
+    openSheet(node, { center: true, light: S.tab === 'paper' });
+  }
+
   function compressImage(file){
     return new Promise(function(resolve, reject){
       var reader = new FileReader();
@@ -1516,15 +1635,20 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     });
   }
 
-  function handlePhotoFile(file){
+  function handlePhotoFile(file, targetSeg){
     if (!file) return;
     if (file.type && file.type.indexOf('image/') !== 0){ toast('사진 파일을 골라 주세요'); return; }
+    var seg = clamp(parseInt(targetSeg, 10) || 1, 1, MAX_SEGMENTS);
     toast('사진을 불러오는 중…', 5000);
     compressImage(file).then(function(dataUrl){
       leaveDemo();
-      S.photo = dataUrl;
-      var saved = lsSet(LS.photo, dataUrl);
-      if (!saved) S.photoMem = dataUrl;
+      S.photos[seg] = dataUrl;
+      S.lastSeg = seg;
+      setActiveSeg(seg);
+      var saved = lsSet(LS.photoSeg(seg), dataUrl);
+      if (!saved) S.photoMem[seg] = dataUrl; else delete S.photoMem[seg];
+      syncPhotoMeta();
+      var grew = ensureHolesForSegment(seg);
       refresh();
       setTimeout(function(){
         var guide = document.querySelector('.paper-guide');
@@ -1533,18 +1657,51 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
           catch (e){ guide.scrollIntoView(); }
         }
       }, 80);
-      toast('사진이 올라갔어요! 아래 안내대로 타수를 적어 주세요' + (saved ? '' : ' (사진이 커서 이번 화면에만 보여요)'), 4500);
+      var r = segRange(seg);
+      toast(r.start + '~' + r.end + '홀 사진이 올라갔어요!' + (grew ? ' ' + r.end + '홀까지 늘렸어요 ·' : '') + ' 아래 안내대로 타수를 적어 주세요' + (saved ? '' : ' (사진이 커서 이번 화면에만 보여요)'), 5000);
     }).catch(function(){
       toast('사진을 읽지 못했어요. 다른 사진으로 해보세요.');
     });
   }
 
   function removePhoto(){
-    S.photo = null;
-    S.photoMem = null;
-    lsDel(LS.photo);
+    var seg = S.photoSeg;
+    if (!S.photos[seg]) return;
+    delete S.photos[seg];
+    delete S.photoMem[seg];
+    lsDel(LS.photoSeg(seg));
+    var remain = uploadedSegs();
+    var next = 0;
+    for (var k = 0; k < remain.length; k++){ if (remain[k] > seg){ next = remain[k]; break; } }
+    if (!next && remain.length) next = remain[remain.length - 1];
+    S.photoSeg = next || 1;
+    S.photo = S.photos[S.photoSeg] || null;
+    if (next) lsSet(LS.photoActiveSeg, next); else lsDel(LS.photoActiveSeg);
+    syncPhotoMeta();
     refresh();
-    toast('사진을 지웠어요');
+    toast(segRangeText(seg) + '홀 사진 한 장을 지웠어요 · 타수는 그대로예요' + (remain.length ? ' · 다른 사진 ' + remain.length + '장은 그대로' : ''), 3200);
+  }
+
+  /* 올린 종이 스코어카드 사진(1~9홀 … 64~72홀)을 전부 지움 — 타수는 건드리지 않음 */
+  function clearAllPhotos(silent){
+    var up = uploadedSegs();
+    for (var n = 1; n <= MAX_SEGMENTS; n++){
+      lsDel(LS.photoSeg(n));
+      delete S.photos[n];
+      delete S.photoMem[n];
+    }
+    S.photo = null;
+    S.photoSeg = 1;
+    S.lastSeg = 0;
+    lsDel(LS.photoActiveSeg);
+    lsDel(LS.photoLastSeg);
+    lsDel(LS.photoLastRange);
+    lsDel(LS.photoSegCount);
+    if (!silent){
+      refresh();
+      toast(up.length ? ('올린 종이 스코어카드 사진 ' + up.length + '장을 모두 지웠어요 · 타수는 그대로예요') : '지울 사진이 없어요', 3200);
+    }
+    return up.length;
   }
 
   function openImageViewer(src, altText){
@@ -1573,7 +1730,9 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     applyZoom(1);
   }
   function openPhotoViewer(){
-    openImageViewer(S.photo, '스코어카드 사진');
+    var p = activePhoto();
+    if (!p) return;
+    openImageViewer(p, '종이 스코어카드 ' + segRangeText(S.photoSeg) + '홀 사진');
   }
 
   /* ================= share text ================= */
@@ -1985,7 +2144,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
       el('button', {
         class: 'btn wide', type: 'button',
         onclick: function(){
-          openConfirm('새 라운드 시작', '저장된 타수를 모두 지우고 새로 시작합니다. 이름과 홀별 파는 그대로 남습니다.', '지우고 시작', startNewRound);
+          openConfirm('새 라운드 시작', '저장된 타수와 올린 종이 스코어카드 사진(1~9홀, 10~18홀 …)을 모두 지우고 새로 시작합니다. 이름과 홀별 파는 그대로 남습니다.', '지우고 시작', startNewRound);
         }
       }, '새 라운드 시작'),
       el('button', {
@@ -2105,7 +2264,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
       el('button', {
         class: 'linkbtn', type: 'button',
         onclick: function(){ switchTab('paper'); }
-      }, iconEl('camera', 15), S.photo ? '스코어카드 사진 보기' : '사진으로 정산')
+      }, iconEl('camera', 15), hasAnyPhoto() ? '스코어카드 사진 보기' : '사진으로 정산')
     ));
     return frag;
   }
@@ -2330,30 +2489,72 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     var cols = el('div', { class: 'paper-cols' });
     var colPhoto = el('div', { class: 'col-photo' });
 
-    if (S.photo){
+    var segs = uploadedSegs();
+    if (segs.length){
+      var curSeg = S.photoSeg;
+      if (!S.photos[curSeg]) curSeg = segs[0];
+      /* 올린 9홀 사진 탭: 1~9홀 사진, 10~18홀 사진 … */
+      var pills = el('div', { class: 'seg-pills', role: 'tablist', 'aria-label': '올린 9홀 사진 고르기' });
+      segs.forEach(function(n){
+        pills.appendChild(el('button', {
+          class: 'seg-pill' + (n === curSeg ? ' on' : ''),
+          type: 'button', role: 'tab', 'aria-selected': n === curSeg ? 'true' : 'false',
+          onclick: function(){ setActiveSeg(n); refresh(); }
+        }, segRangeText(n) + '홀 사진'));
+      });
+      colPhoto.appendChild(pills);
       colPhoto.appendChild(el('div', { class: 'photo-frame' },
-        el('img', { class: 'photo-img', src: S.photo, alt: '종이 스코어카드 사진', onclick: openPhotoViewer })
+        el('img', { class: 'photo-img', src: S.photos[curSeg], alt: '종이 스코어카드 ' + segRangeText(curSeg) + '홀 사진', onclick: openPhotoViewer })
       ));
       colPhoto.appendChild(el('div', { class: 'paper-guide' },
         el('div', { class: 'paper-guide-head', text: '📸 사진이 올라갔어요! 이렇게 하세요' }),
         el('div', { class: 'paper-guide-steps' },
           el('div', { class: 'paper-step' }, el('b', { text: '1' }), el('span', null, '사진을 크게 보려면 \'크게 보기\'를 누르세요. 창을 닫으면 이 화면으로 돌아와요.')),
           el('div', { class: 'paper-step' }, el('b', { text: '2' }), el('span', null, '사진을 보면서 아래 표를 눌러 ', el('strong', { text: '홀별 타수' }), '를 순서대로 적으세요.')),
-          el('div', { class: 'paper-step' }, el('b', { text: '3' }), el('span', null, '다 적으면 ', el('strong', { text: '결과 보기' }), '를 누르면 등수가 자동으로 계산돼요.'))
+          el('div', { class: 'paper-step' }, el('b', { text: '3' }), el('span', null, '다음 9홀 사진을 이어 올렸을 때도 아래 표에 ', el('strong', { text: '이어서' }), ' 타수를 적으면 돼요.')),
+          el('div', { class: 'paper-step' }, el('b', { text: '4' }), el('span', null, '다 적으면 ', el('strong', { text: '결과 보기' }), '를 누르면 등수가 자동으로 계산돼요.'))
         )
       ));
+
+      /* 다음 9홀 사진 이어 올리기 */
+      var nextSeg = nextSegForUpload();
+      if (nextSeg){
+        colPhoto.appendChild(el('div', { class: 'next-seg' },
+          el('div', { class: 'next-seg-head', text: '➕ 다음 9홀 사진 추가 (' + segRangeText(nextSeg) + '홀)' }),
+          el('p', { class: 'next-seg-sub', text: nextSeg < segs[segs.length - 1] ? '빠진 ' + segRangeText(nextSeg) + '홀 사진을 다시 올리면 그 칸에 이어서 적을 수 있어요.' : (segs.length === 1 ? '나머지 9홀이 적힌 종이 카드가 있으면 카메라로 찍거나 앨범에서 골라 이어서 올리세요.' : '한 장 더 올리면 ' + segRangeText(nextSeg) + '홀 칸이 이어서 열려요.') }),
+          el('div', { class: 'seg-pick-btns' },
+            el('label', { class: 'btn primary', for: 'fileCamera', onclick: function(){ pendingUploadSeg = nextSeg; } }, '📷 카메라로 찍기'),
+            el('label', { class: 'btn', for: 'fileAlbum', onclick: function(){ pendingUploadSeg = nextSeg; } }, '🖼️ 앨범에서 고르기')
+          )
+        ));
+      } else {
+        colPhoto.appendChild(el('div', { class: 'seg-done', text: '72홀(8장) 사진이 모두 올라갔어요' }));
+      }
+
       colPhoto.appendChild(el('div', { class: 'btnrow' },
         el('button', { class: 'btn primary wide', type: 'button', onclick: openPhotoViewer }, iconEl('camera', 18), '크게 보기'),
-        el('label', { class: 'btn wide', for: 'fileAlbum' }, iconEl('image', 18), '사진 바꾸기'),
-        el('button', { class: 'btn wide', type: 'button', onclick: removePhoto }, '지우기')
+        el('button', { class: 'btn wide', type: 'button', onclick: function(){ openPhotoChooser(curSeg); } }, iconEl('image', 18), '사진 바꾸기')
       ));
+      var delRow = el('div', { class: 'seg-del-row' },
+        el('button', { class: 'btn', type: 'button', onclick: removePhoto, 'aria-label': segRangeText(curSeg) + '홀 사진 한 장만 지우기' }, '이 사진만 지우기 (' + segRangeText(curSeg) + '홀)')
+      );
+      if (segs.length > 1){
+        delRow.appendChild(el('button', {
+          class: 'btn', type: 'button',
+          onclick: function(){
+            openConfirm('사진 전체 지우기', '올린 종이 스코어카드 사진 ' + segs.length + '장을 모두 지웁니다. 적어 둔 타수는 그대로 남아요.', '전체 지우기', function(){ clearAllPhotos(false); });
+          }
+        }, '사진 전체 지우기 (' + segs.length + '장)'));
+      }
+      colPhoto.appendChild(delRow);
+      colPhoto.appendChild(el('p', { class: 'seg-del-note', text: (segs.length > 1 ? '‘이 사진만 지우기’는 지금 보고 있는 ' + segRangeText(curSeg) + '홀 사진 한 장만 지워요.' : '‘이 사진만 지우기’는 올린 ' + segRangeText(curSeg) + '홀 사진 한 장을 지워요.') + ' 적어 둔 타수는 그대로 남아요.' }));
     } else {
       colPhoto.appendChild(el('div', { class: 'photo-empty' },
         iconEl('camera', 34),
-        el('p', { text: '종이 스코어카드를 사진으로 찍어 올려 두시면, 크게 확대해서 보면서 바로 타수를 옮겨 적으실 수 있어요.' }),
+        el('p', { text: '종이 스코어카드를 사진으로 찍어 올려 두시면, 크게 확대해서 보면서 바로 타수를 옮겨 적으실 수 있어요. 9홀 카드를 먼저 올린 뒤에는 [다음 9홀 사진 추가]로 10~18홀 사진을 이어서 올릴 수 있어요.' }),
         el('div', { class: 'btnrow' },
-          el('label', { class: 'btn primary wide', for: 'fileCamera' }, iconEl('camera', 18), '사진 찍기'),
-          el('label', { class: 'btn wide', for: 'fileAlbum' }, iconEl('image', 18), '앨범에서 고르기')
+          el('label', { class: 'btn primary wide', for: 'fileCamera', onclick: function(){ pendingUploadSeg = 1; } }, iconEl('camera', 18), '사진 찍기'),
+          el('label', { class: 'btn wide', for: 'fileAlbum', onclick: function(){ pendingUploadSeg = 1; } }, iconEl('image', 18), '앨범에서 고르기')
         )
       ));
     }
@@ -2410,7 +2611,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
         S.holeCount + '홀 중 ' + filled + '홀 입력됨'),
       el('button', { class: 'btn primary wide', type: 'button', onclick: function(){ switchTab('result'); } }, '결과 보기', iconEl('chev-right', 18))
     ));
-    frag.appendChild(el('p', { class: 'hint', text: '종이 스코어카드 사진을 띄워 놓고 바로 옆 칸에 이름과 홀별 타수를 적으면 등수(백카운터·나이순)와 다이글·다버디·다파상까지 자동 계산됩니다.' }));
+    frag.appendChild(el('p', { class: 'hint', text: '종이 스코어카드 사진을 띄워 놓고 바로 옆 칸에 이름과 홀별 타수를 적으면 등수(백카운터·나이순)와 다이글·다버디·다파상까지 자동 계산됩니다. 다음 9홀 사진도 이어 올려 한 라운드로 정산할 수 있어요.' }));
     return frag;
   }
 
@@ -2515,7 +2716,10 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
       inp.addEventListener('change', function(){
         var f = inp.files && inp.files[0];
         try { inp.value = ''; } catch (e) {}
-        if (f) handlePhotoFile(f);
+        var seg = pendingUploadSeg || nextSegForUpload() || 1;
+        pendingUploadSeg = 0;
+        closeSheet();
+        if (f) handlePhotoFile(f, seg);
       });
     });
   }
@@ -2523,7 +2727,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
   function boot(){
     loadState();
     var savedAny = false;
-    if (lsGet(LS.holeCount) || lsGet(LS.playerCount) || lsGet(LS.date) || lsGet(LS.photo)) savedAny = true;
+    if (lsGet(LS.holeCount) || lsGet(LS.playerCount) || lsGet(LS.date) || hasSavedPhoto()) savedAny = true;
     if (!savedAny){
       for (var hh = 1; hh <= MAX_HOLES; hh++){
         if (lsGet(LS.par(hh)) !== null){ savedAny = true; break; }
