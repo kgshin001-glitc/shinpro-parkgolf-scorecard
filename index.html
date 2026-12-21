@@ -400,7 +400,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
 .hist-ranks{margin-top:8px;font-size:16px;line-height:1.55;color:var(--text)}
 .hist-del{border:1px solid var(--line-2);background:var(--card-2);color:var(--muted);border-radius:10px;padding:5px 12px;font-size:15px;font-weight:700;min-height:44px}
 
-.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(8px);bottom:calc(86px + env(safe-area-inset-bottom));z-index:90;background:rgba(12,36,24,.96);color:#f6f1e4;font-size:16.5px;padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:88vw;text-align:center;line-height:1.4}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(8px);bottom:calc(86px + env(safe-area-inset-bottom));z-index:90;background:rgba(12,36,24,.97);color:#f6f1e4;font-size:16.5px;padding:11px 16px;border-radius:16px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;width:max-content;max-width:88vw;max-width:min(88vw,360px);text-align:center;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 8px 22px -12px rgba(0,0,0,.6)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 /* ---------- v15: 구장 검색·지역 필터 & 9홀 이어서 치기 ---------- */
 .chips.hole-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
