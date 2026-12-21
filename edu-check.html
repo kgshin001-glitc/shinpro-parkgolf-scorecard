@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>edu 390 test</title></head><body style="margin:0">
+<pre id="out" style="margin:0;padding:8px;font-size:12px;white-space:pre-wrap">pending</pre>
+<iframe id="f" src="edu.html?check=1" style="width:390px;height:844px;border:1px solid #f00;display:block"></iframe>
+<script>
+window.addEventListener('load', function(){
+  var f=document.getElementById('f');
+  function run(){
+    setTimeout(async function(){
+      var w=f.contentWindow, d=f.contentDocument;
+      var res={innerWidth:w.innerWidth, docClientWidth:d.documentElement.clientWidth, docScrollWidth:d.documentElement.scrollWidth, bodyScrollWidth:d.body.scrollWidth};
+      res.imgs=Array.from(d.images).map(function(i){var r=i.getBoundingClientRect();return {src:i.getAttribute('src'),complete:i.complete,nw:i.naturalWidth,nh:i.naturalHeight,disp:Math.round(r.width),h:Math.round(r.height)}});
+      res.overflow=[];
+      d.querySelectorAll('body *').forEach(function(el){
+        if (el.closest('[hidden]')) return;
+        var r=el.getBoundingClientRect();
+        if (r.width>0 && (r.right > w.innerWidth + 0.5 || r.left < -0.5)) res.overflow.push(el.tagName+'.'+(el.className||'')+' L'+Math.round(r.left)+' R'+Math.round(r.right));
+      });
+      res.text={has10myeong:d.body.innerText.indexOf('10명 이상')>=0, hasRegNo:d.body.innerText.indexOf('2024-003963')>=0, hasDeungrokbeonho:d.body.innerText.indexOf('등록번호')>=0, hasJudoja:d.body.innerText.indexOf('파크골프지도자 1급')>=0, hasGangsa:d.body.innerText.indexOf('파크골프강사 1급')>=0, hasSimpan:d.body.innerText.indexOf('심판과정')>=0};
+      res.modal=[];
+      var btns=d.querySelectorAll('[data-zoom]');
+      for (var i=0;i<btns.length;i++){
+        var b=btns[i]; b.click();
+        await new Promise(function(r){setTimeout(r,500)});
+        var m=d.getElementById('zoomModal'), mi=d.getElementById('modalImg'), mb=d.getElementById('modalBody');
+        var rec={button:b.getAttribute('data-src'), hidden:m.hidden, title:d.getElementById('zoomTitle').textContent, src:mi.getAttribute('src'), nw:mi.naturalWidth, w:Math.round(mi.getBoundingClientRect().width), orig:d.getElementById('modalOrig').getAttribute('href'), hiddenAtOpenChecked:true};
+        d.getElementById('zoomToggle').click();
+        await new Promise(function(r){setTimeout(r,300)});
+        rec.zoomed=mb.classList.contains('zoomed'); rec.zoomW=Math.round(mi.getBoundingClientRect().width); rec.zoomScrollW=mb.scrollWidth; rec.zoomClientW=mb.clientWidth;
+        d.getElementById('modalClose').click();
+        await new Promise(function(r){setTimeout(r,200)});
+        rec.closed=m.hidden;
+        res.modal.push(rec);
+      }
+      document.getElementById('out').textContent=JSON.stringify(res,null,1);
+    }, 2200);
+  }
+  if (f.contentDocument && f.contentDocument.readyState==='complete') run(); else f.addEventListener('load', run);
+});
+</script></body></html>
