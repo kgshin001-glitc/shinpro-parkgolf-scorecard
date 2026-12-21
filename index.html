@@ -425,6 +425,23 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
 .course-holes .chip-btn{height:46px;font-size:16.5px;border-radius:12px;color:var(--text)}
 .course-holes .chip-btn.on{background:var(--deep);border-color:var(--deep);color:var(--on-deep)}
 .course-cta{width:100%;margin-top:10px;min-height:56px;font-size:17.5px}
+
+/* ---------- v21: 앱 안에서 바로 카메라로 찍기 ---------- */
+.viewer > .cam-wrap{flex:1 1 auto;min-height:0}
+.cam-wrap{width:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));color:#f6f1e4}
+.cam-head{flex:0 0 auto;text-align:center;padding:2px 2px 8px}
+.cam-title{font-family:Jua,Pretendard,sans-serif;font-size:23px;line-height:1.25;color:#fff}
+.cam-sub{margin-top:4px;font-size:16.5px;color:rgba(246,241,228,.92);line-height:1.35;word-break:keep-all}
+.cam-stage{position:relative;flex:1 1 auto;min-height:180px;background:#000;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cam-video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.cam-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-size:18px;font-weight:700;color:#f6f1e4;background:rgba(7,19,12,.72)}
+.cam-guide{flex:0 0 auto;margin:9px 2px 0;font-size:16.5px;text-align:center;color:rgba(246,241,228,.94);line-height:1.45;word-break:keep-all}
+.cam-actions{flex:0 0 auto;display:flex;flex-direction:column;gap:9px;padding-top:10px}
+.cam-shutter{width:100%;min-height:66px;border:0;border-radius:18px;background:var(--grass);color:#fbfff8;font-size:24px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 24px -12px rgba(0,0,0,.7)}
+.cam-shutter:active{transform:scale(.98)}
+.cam-subrow{display:flex;gap:8px}
+.cam-subrow .btn{flex:1 1 0;min-width:0;min-height:54px;font-size:18px;background:#173424;border-color:#3d6249;color:#f6f1e4;white-space:normal;line-height:1.2;padding:4px 8px}
+.cam-subrow .btn:active{transform:scale(.98)}
 </style>
 </head>
 <body>
@@ -1894,7 +1911,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
       el('div', { class: 'seg-pick-title', text: segRangeText(seg) + '홀 사진 바꾸기' + gtxt }),
       el('p', { class: 'seg-pick-sub', text: '새 사진을 카메라로 찍거나 앨범에서 고르세요. 다른 9홀 사진과 다른 조 사진은 그대로 남아요.' }),
       el('div', { class: 'seg-pick-btns' },
-        el('label', { class: 'btn primary', for: 'fileCamera', onclick: function(){ pendingUploadGroup = g; pendingUploadSeg = seg; } }, '📷 카메라로 찍기'),
+        el('button', { class: 'btn primary', type: 'button', onclick: function(){ openCameraCapture(g, seg); } }, '📷 카메라로 찍기'),
         el('label', { class: 'btn', for: 'fileAlbum', onclick: function(){ pendingUploadGroup = g; pendingUploadSeg = seg; } }, '🖼️ 앨범에서 고르기'),
         el('button', { class: 'btn', type: 'button', onclick: closeSheet }, '닫기')
       )
@@ -1902,59 +1919,254 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     openSheet(node, { center: true, light: S.tab === 'paper' });
   }
 
-  function compressImage(file){
+
+  /* ================= v21: 앱 안에서 바로 카메라로 찍기 ================= */
+  /* Android WebView에서는 <input capture>가 무시되어 앨범이 열리므로,
+     getUserMedia로 앱 안에 카메라 미리보기 창을 띄워 그 자리에서 찍는다.
+     카메라를 열 수 없으면(미지원·권한 거부·카메라 없음) 사진첩/카메라 앱으로 안내한다. */
+  var camStream = null;
+  var camVideo = null;
+  var camModalOpen = false;
+  var camReqId = 0;
+
+  function camTargetText(grp, seg){
+    return (S.groupCount > 1 ? groupLabel(grp) + ' · ' : '') + segRangeText(seg) + '홀 종이 스코어카드';
+  }
+  function stopCameraStream(){
+    if (camStream){
+      try {
+        var tracks = camStream.getTracks ? camStream.getTracks() : [];
+        for (var i = 0; i < tracks.length; i++){ try { tracks[i].stop(); } catch (e) {} }
+      } catch (e) {}
+    }
+    camStream = null;
+    if (camVideo){
+      try { if (typeof camVideo.pause === 'function') camVideo.pause(); } catch (e) {}
+      try { camVideo.srcObject = null; } catch (e) {}
+    }
+    camVideo = null;
+  }
+  function closeCameraModal(keepPending){
+    camReqId++;
+    stopCameraStream();
+    var wasOpen = camModalOpen;
+    camModalOpen = false;
+    if (!keepPending){ pendingUploadGroup = 0; pendingUploadSeg = 0; }
+    if (wasOpen) closeSheet();
+  }
+  function triggerFileInput(id){
+    var inp = $(id);
+    if (inp && typeof inp.click === 'function'){ try { inp.click(); } catch (e) {} }
+  }
+  function openCameraFallbackSheet(grp, seg){
+    var gtxt = S.groupCount > 1 ? (' · ' + groupLabel(grp)) : '';
+    var node = el('div', null,
+      el('div', { class: 'seg-pick-title', text: segRangeText(seg) + '홀 사진 찍기' + gtxt }),
+      el('p', { class: 'seg-pick-sub', text: '이 앱에서는 카메라를 바로 열 수 없어요. 아래 [📷 카메라로 찍기]로 찍거나 [🖼️ 앨범에서 고르기]로 사진을 골라 주세요.' }),
+      el('div', { class: 'seg-pick-btns' },
+        el('label', { class: 'btn primary', for: 'fileCamera', onclick: function(){ pendingUploadGroup = grp; pendingUploadSeg = seg; } }, '📷 카메라로 찍기'),
+        el('label', { class: 'btn', for: 'fileAlbum', onclick: function(){ pendingUploadGroup = grp; pendingUploadSeg = seg; } }, '🖼️ 앨범에서 고르기'),
+        el('button', { class: 'btn', type: 'button', onclick: function(){ pendingUploadGroup = 0; pendingUploadSeg = 0; closeSheet(); } }, '닫기')
+      )
+    );
+    openSheet(node, { center: true, light: S.tab === 'paper' });
+  }
+  /* 카메라를 열 수 없을 때: 안내 토스트 + 파일 선택창(카메라/앨범)을 바로 연다 */
+  function cameraFallback(grp, seg){
+    pendingUploadGroup = grp; pendingUploadSeg = seg;
+    toast('이 앱에서는 바로 카메라를 열 수 없어 사진첩을 엽니다 · 먼저 카메라로 찍고 골라 주세요', 4500);
+    openCameraFallbackSheet(grp, seg);
+    triggerFileInput('fileCamera');
+  }
+  function captureCameraFrame(){
+    var video = camVideo;
+    if (!video) return;
+    var vw = parseInt(video.videoWidth, 10) || 0;
+    var vh = parseInt(video.videoHeight, 10) || 0;
+    if (!vw || !vh){
+      toast('카메라 화면이 아직 준비되지 않았어요 · 잠시 후 다시 눌러 주세요');
+      return;
+    }
+    var maxDim = 1600;
+    var sc = Math.min(1, maxDim / Math.max(vw, vh));
+    var w = Math.max(1, Math.round(vw * sc)), h = Math.max(1, Math.round(vh * sc));
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    var ctx = null;
+    try { ctx = c.getContext('2d'); } catch (e) { ctx = null; }
+    if (!ctx){ toast('사진을 만들지 못했어요. 다시 찍어 주세요.'); return; }
+    try {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(video, 0, 0, w, h);
+    } catch (e) { toast('사진을 만들지 못했어요. 다시 찍어 주세요.'); return; }
+    var dataUrl = null;
+    try { dataUrl = c.toDataURL('image/jpeg', 0.88); } catch (e) { dataUrl = null; }
+    if (!dataUrl || dataUrl.indexOf('data:image') !== 0){
+      toast('사진을 만들지 못했어요. 다시 찍어 주세요.');
+      return;
+    }
+    var grp = pendingUploadGroup || S.activeGroup || 1;
+    var seg = pendingUploadSeg || nextSegForGroup(grp) || 1;
+    closeCameraModal(false);
+    processPhotoDataUrl(dataUrl, grp, seg);
+  }
+  function openCameraCapture(targetGroup, targetSeg){
+    var grp = clamp(parseInt(targetGroup, 10) || S.activeGroup || 1, 1, S.groupCount);
+    var seg = clamp(parseInt(targetSeg, 10) || nextSegForGroup(grp) || 1, 1, MAX_SEGMENTS);
+    pendingUploadGroup = grp; pendingUploadSeg = seg;
+    var md = null;
+    try { md = navigator.mediaDevices; } catch (e) { md = null; }
+    if (!md || typeof md.getUserMedia !== 'function'){
+      cameraFallback(grp, seg);
+      return;
+    }
+    var myId = ++camReqId;
+    var video = el('video', { class: 'cam-video', autoplay: true, playsinline: true, muted: true });
+    try {
+      video.muted = true;
+      video.playsInline = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+      video.setAttribute('autoplay', '');
+    } catch (e) {}
+    var loading = el('div', { class: 'cam-loading', text: '카메라를 여는 중이에요…' });
+    var stage = el('div', { class: 'cam-stage' }, video, loading);
+    var wrap = el('div', { class: 'cam-wrap' },
+      el('div', { class: 'cam-head' },
+        el('div', { class: 'cam-title', text: '📷 종이 스코어카드 찍기' }),
+        el('div', { class: 'cam-sub', text: camTargetText(grp, seg) })
+      ),
+      stage,
+      el('p', { class: 'cam-guide', text: '종이 카드의 글씨가 또렷하게 보이도록 화면에 맞춘 뒤, 아래 초록색 [📸 찰칵 찍기] 버튼을 누르세요.' }),
+      el('div', { class: 'cam-actions' },
+        el('button', { class: 'cam-shutter', type: 'button', onclick: function(){ captureCameraFrame(); } }, '📸 찰칵 찍기'),
+        el('div', { class: 'cam-subrow' },
+          el('button', { class: 'btn cam-album', type: 'button', onclick: function(){ closeCameraModal(true); triggerFileInput('fileAlbum'); } }, '🖼️ 앨범에서 고르기'),
+          el('button', { class: 'btn cam-close', type: 'button', onclick: function(){ closeCameraModal(false); } }, '닫기')
+        )
+      )
+    );
+    openViewer(wrap);
+    camModalOpen = true;
+    camVideo = video;
+
+    var constraints = { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false };
+    var p = null;
+    try { p = md.getUserMedia(constraints); } catch (e) { p = null; }
+    if (!p || typeof p.then !== 'function'){
+      closeCameraModal(true);
+      cameraFallback(grp, seg);
+      return;
+    }
+    p.then(function(stream){
+      if (myId !== camReqId){
+        /* 그사이 창을 닫았으면 카메라도 꺼 버린다 */
+        try {
+          var stale = (stream && stream.getTracks) ? stream.getTracks() : [];
+          for (var i = 0; i < stale.length; i++){ try { stale[i].stop(); } catch (e) {} }
+        } catch (e) {}
+        return;
+      }
+      var vtracks = [];
+      try { vtracks = (stream && stream.getVideoTracks) ? stream.getVideoTracks() : []; } catch (e) { vtracks = []; }
+      if (!stream || !vtracks.length){
+        try {
+          var all = (stream && stream.getTracks) ? stream.getTracks() : [];
+          for (var j = 0; j < all.length; j++){ try { all[j].stop(); } catch (e2) {} }
+        } catch (e2) {}
+        closeCameraModal(true);
+        cameraFallback(grp, seg);
+        return;
+      }
+      camStream = stream;
+      try {
+        if ('srcObject' in video) video.srcObject = stream;
+        else {
+          var U = window.URL || window.webkitURL;
+          if (U && U.createObjectURL) video.src = U.createObjectURL(stream);
+        }
+      } catch (e3) {
+        try {
+          var U2 = window.URL || window.webkitURL;
+          if (U2 && U2.createObjectURL) video.src = U2.createObjectURL(stream);
+        } catch (e4) {}
+      }
+      try {
+        var pr = (typeof video.play === 'function') ? video.play() : null;
+        if (pr && typeof pr.catch === 'function') pr.catch(function(){});
+      } catch (e5) {}
+      if (loading && loading.parentNode) loading.parentNode.removeChild(loading);
+    }, function(){
+      if (myId !== camReqId) return;
+      closeCameraModal(true);
+      cameraFallback(grp, seg);
+    });
+  }
+  function bindCameraCleanup(){
+    if (document.addEventListener){
+      document.addEventListener('visibilitychange', function(){
+        if (document.hidden && camModalOpen) closeCameraModal(false);
+      });
+    }
+    if (window.addEventListener){
+      window.addEventListener('pagehide', function(){
+        if (camModalOpen) closeCameraModal(false);
+      });
+    }
+  }
+
+  function resizeImageDataUrl(dataUrl){
     return new Promise(function(resolve, reject){
-      var reader = new FileReader();
-      reader.onerror = function(){ reject(new Error('read')); };
-      reader.onload = function(){
-        var img = new Image();
-        img.onerror = function(){ reject(new Error('decode')); };
-        img.onload = function(){
-          var attempts = [[1600, 0.82], [1400, 0.72], [1200, 0.62], [1000, 0.52], [840, 0.45]];
-          var best = null;
-          for (var a = 0; a < attempts.length; a++){
-            var maxDim = attempts[a][0], q = attempts[a][1];
-            var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
-            var sc = Math.min(1, maxDim / Math.max(iw, ih));
-            var w = Math.max(1, Math.round(iw * sc)), hh = Math.max(1, Math.round(ih * sc));
-            var c = document.createElement('canvas');
-            c.width = w; c.height = hh;
-            var g = c.getContext('2d');
-            if (!g) continue;
-            g.fillStyle = '#ffffff';
-            g.fillRect(0, 0, w, hh);
-            g.drawImage(img, 0, 0, w, hh);
-            var out = null;
-            try { out = c.toDataURL('image/jpeg', q); } catch (e) { out = null; }
-            if (out){ best = out; if (out.length <= 700000) break; }
-          }
-          if (best) resolve(best);
-          else reject(new Error('encode'));
-        };
-        img.src = reader.result;
+      if (!dataUrl || typeof dataUrl !== 'string' || dataUrl.indexOf('data:') !== 0){ reject(new Error('empty')); return; }
+      var img = new Image();
+      img.onerror = function(){ reject(new Error('decode')); };
+      img.onload = function(){
+        var attempts = [[1600, 0.82], [1400, 0.72], [1200, 0.62], [1000, 0.52], [840, 0.45]];
+        var best = null;
+        for (var a = 0; a < attempts.length; a++){
+          var maxDim = attempts[a][0], q = attempts[a][1];
+          var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+          var sc = Math.min(1, maxDim / Math.max(iw, ih));
+          var w = Math.max(1, Math.round(iw * sc)), hh = Math.max(1, Math.round(ih * sc));
+          var c = document.createElement('canvas');
+          c.width = w; c.height = hh;
+          var g = c.getContext('2d');
+          if (!g) continue;
+          g.fillStyle = '#ffffff';
+          g.fillRect(0, 0, w, hh);
+          g.drawImage(img, 0, 0, w, hh);
+          var out = null;
+          try { out = c.toDataURL('image/jpeg', q); } catch (e) { out = null; }
+          if (out){ best = out; if (out.length <= 700000) break; }
+        }
+        if (best) resolve(best);
+        else reject(new Error('encode'));
       };
-      reader.readAsDataURL(file);
+      img.src = dataUrl;
     });
   }
 
-  function handlePhotoFile(file, targetGroup, targetSeg){
-    if (!file) return;
-    if (file.type && file.type.indexOf('image/') !== 0){ toast('사진 파일을 골라 주세요'); return; }
+  /* 파일 선택(앨범·카메라 앱)과 앱 안 카메라 촬영(canvas) 모두 이 한 곳으로 들어온다.
+     max 1600px로 줄이고 paper.photo / paper.g{g}.photo.{seg}에 저장한 뒤 화면을 다시 그린다. */
+  function processPhotoDataUrl(dataUrl, targetGroup, targetSeg){
+    if (!dataUrl){ toast('사진을 읽지 못했어요. 다른 사진으로 해보세요.'); return; }
     var seg = clamp(parseInt(targetSeg, 10) || 1, 1, MAX_SEGMENTS);
     var grp = clamp(parseInt(targetGroup, 10) || S.activeGroup || 1, 1, S.groupCount);
     var wasDemo = demoMode;
     toast('사진을 불러오는 중…', 5000);
-    compressImage(file).then(function(dataUrl){
+    resizeImageDataUrl(dataUrl).then(function(out){
       leaveDemo();
       if (wasDemo) grp = 1;
       if (grp > S.groupCount) grp = S.groupCount;
       var G = S.groups[grp];
-      G.photos[seg] = dataUrl;
+      G.photos[seg] = out;
       G.lastSeg = seg;
       G.photoSeg = seg;
       S.activeGroup = grp;
-      var saved = lsSet(LS.groupPhoto(grp, seg), dataUrl);
-      if (!saved) G.photoMem[seg] = dataUrl; else delete G.photoMem[seg];
+      var saved = lsSet(LS.groupPhoto(grp, seg), out);
+      if (!saved) G.photoMem[seg] = out; else delete G.photoMem[seg];
       S.lastPhotoGroup = grp;
       S.lastPhotoSeg = seg;
       lsSet(LS.activeGroup, grp);
@@ -1971,10 +2183,19 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
       }, 80);
       var r = segRange(seg);
       var gtxt = S.groupCount > 1 ? (groupLabel(grp) + ' ') : '';
-      toast(gtxt + r.start + '~' + r.end + '홀 사진이 올라갔어요!' + (grew ? ' ' + r.end + '홀까지 늘렸어요 ·' : '') + ' 아래 안내대로 타수를 적어 주세요' + (saved ? '' : ' (사진이 커서 이번 화면에만 보여요)'), 5000);
+      toast(gtxt + r.start + '~' + r.end + '홀 사진이 올라갔어요!' + (grew ? ' ' + r.end + '홀까지 늘렸어요 ·' : '') +  ' 아래 안내대로 타수를 적어 주세요' + (saved ? '' : ' (사진이 커서 이번 화면에만 보여요)'), 5000);
     }).catch(function(){
       toast('사진을 읽지 못했어요. 다른 사진으로 해보세요.');
     });
+  }
+
+  function handlePhotoFile(file, targetGroup, targetSeg){
+    if (!file) return;
+    if (file.type && file.type.indexOf('image/') !== 0){ toast('사진 파일을 골라 주세요'); return; }
+    var reader = new FileReader();
+    reader.onerror = function(){ toast('사진을 읽지 못했어요. 다른 사진으로 해보세요.'); };
+    reader.onload = function(){ processPhotoDataUrl(reader.result, targetGroup, targetSeg); };
+    try { reader.readAsDataURL(file); } catch (e) { toast('사진을 읽지 못했어요. 다른 사진으로 해보세요.'); }
   }
 
   /* 지금 보고 있는 조·9홀 구간 사진 한 장만 삭제 (타수·다른 조·다른 구간은 그대로) */
@@ -2987,7 +3208,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
           el('div', { class: 'next-seg-head', text: '➕ ' + gTxt + '다음 9홀 사진 추가 (' + segRangeText(nextSeg) + '홀)' }),
           el('p', { class: 'next-seg-sub', text: nextSeg < segs[segs.length - 1] ? '빠진 ' + segRangeText(nextSeg) + '홀 사진을 다시 올리면 그 칸에 이어서 적을 수 있어요.' : (segs.length === 1 ? '나머지 9홀이 적힌 종이 카드가 있으면 카메라로 찍거나 앨범에서 골라 이어서 올리세요.' : '한 장 더 올리면 ' + segRangeText(nextSeg) + '홀 칸이 이어서 열려요.') }),
           el('div', { class: 'seg-pick-btns' },
-            el('label', { class: 'btn primary', for: 'fileCamera', onclick: function(){ pendingUploadGroup = grp; pendingUploadSeg = nextSeg; } }, '📷 카메라로 찍기'),
+            el('button', { class: 'btn primary', type: 'button', onclick: function(){ openCameraCapture(grp, nextSeg); } }, '📷 카메라로 찍기'),
             el('label', { class: 'btn', for: 'fileAlbum', onclick: function(){ pendingUploadGroup = grp; pendingUploadSeg = nextSeg; } }, '🖼️ 앨범에서 고르기')
           )
         ));
@@ -3018,7 +3239,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
         iconEl('camera', 34),
         el('p', { text: gTxt + '종이 스코어카드를 사진으로 찍어 올려 두시면, 크게 확대해서 보면서 바로 타수를 옮겨 적으실 수 있어요. 9홀 카드를 먼저 올린 뒤에는 [다음 9홀 사진 추가]로 10~18홀 사진을 이어서 올릴 수 있어요.' }),
         el('div', { class: 'btnrow' },
-          el('label', { class: 'btn primary wide', for: 'fileCamera', onclick: function(){ pendingUploadGroup = grp; pendingUploadSeg = 1; } }, iconEl('camera', 18), '사진 찍기'),
+          el('button', { class: 'btn primary wide', type: 'button', onclick: function(){ openCameraCapture(grp, 1); } }, iconEl('camera', 18), '사진 찍기'),
           el('label', { class: 'btn wide', for: 'fileAlbum', onclick: function(){ pendingUploadGroup = grp; pendingUploadSeg = 1; } }, iconEl('image', 18), '앨범에서 고르기')
         )
       ));
@@ -3174,6 +3395,7 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
 
   /* ================= init ================= */
   function bindInputs(){
+    bindCameraCleanup();
     ['fileCamera', 'fileAlbum'].forEach(function(id){
       var inp = $(id);
       if (!inp) return;
