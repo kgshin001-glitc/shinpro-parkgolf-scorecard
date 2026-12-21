@@ -220,6 +220,13 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
 .photo-empty svg{color:var(--muted)}
 .photo-empty p{margin:8px 0 12px;font-size:16px;color:var(--muted);line-height:1.55}
 .paper-cols{margin-top:2px}
+.paper-guide{background:var(--card-2);border:2px solid var(--grass);border-radius:15px;padding:12px 14px;margin-top:10px}
+.paper-guide-head{display:flex;align-items:center;gap:6px;font-family:Jua,Pretendard,sans-serif;font-size:19px;color:var(--grass);margin-bottom:8px}
+@media (prefers-color-scheme:dark){ .paper-guide-head{color:var(--grass-2)} }
+.paper-guide-steps{display:flex;flex-direction:column;gap:7px}
+.paper-step{display:flex;align-items:flex-start;gap:8px;font-size:15.5px;line-height:1.45;color:var(--text);word-break:keep-all}
+.paper-step b{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--grass);color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;line-height:1;margin-top:1px}
+.paper-step strong{font-weight:800}
 .col-grid .grid-wrap{max-height:48vh}
 @media (min-width:820px){
   html[data-wide] .paper-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
@@ -1503,9 +1510,17 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     compressImage(file).then(function(dataUrl){
       leaveDemo();
       S.photo = dataUrl;
-      if (lsSet(LS.photo, dataUrl)) toast('사진을 저장했어요');
-      else { S.photoMem = dataUrl; toast('사진이 커서 이번 화면에만 보여요'); }
+      var saved = lsSet(LS.photo, dataUrl);
+      if (!saved) S.photoMem = dataUrl;
       refresh();
+      setTimeout(function(){
+        var guide = document.querySelector('.paper-guide');
+        if (guide && guide.scrollIntoView){
+          try { guide.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          catch (e){ guide.scrollIntoView(); }
+        }
+      }, 80);
+      toast('사진이 올라갔어요! 아래 안내대로 타수를 적어 주세요' + (saved ? '' : ' (사진이 커서 이번 화면에만 보여요)'), 4500);
     }).catch(function(){
       toast('사진을 읽지 못했어요. 다른 사진으로 해보세요.');
     });
@@ -2305,6 +2320,14 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
     if (S.photo){
       colPhoto.appendChild(el('div', { class: 'photo-frame' },
         el('img', { class: 'photo-img', src: S.photo, alt: '종이 스코어카드 사진', onclick: openPhotoViewer })
+      ));
+      colPhoto.appendChild(el('div', { class: 'paper-guide' },
+        el('div', { class: 'paper-guide-head', text: '📸 사진이 올라갔어요! 이렇게 하세요' }),
+        el('div', { class: 'paper-guide-steps' },
+          el('div', { class: 'paper-step' }, el('b', { text: '1' }), el('span', null, '사진을 크게 보려면 \'크게 보기\'를 누르세요. 창을 닫으면 이 화면으로 돌아와요.')),
+          el('div', { class: 'paper-step' }, el('b', { text: '2' }), el('span', null, '사진을 보면서 아래 표를 눌러 ', el('strong', { text: '홀별 타수' }), '를 순서대로 적으세요.')),
+          el('div', { class: 'paper-step' }, el('b', { text: '3' }), el('span', null, '다 적으면 ', el('strong', { text: '결과 보기' }), '를 누르면 등수가 자동으로 계산돼요.'))
+        )
       ));
       colPhoto.appendChild(el('div', { class: 'btnrow' },
         el('button', { class: 'btn primary wide', type: 'button', onclick: openPhotoViewer }, iconEl('camera', 18), '크게 보기'),
