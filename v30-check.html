@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v30 edu.html 390px check harness</title>
+<style>
+  html,body{margin:0;background:#2b2b2b}
+  #bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:5px;background:#111;color:#eee;font:12px sans-serif}
+  #bar button{font-size:12px;padding:3px 7px}
+  #frame{display:block;width:390px;height:844px;border:0;background:#fff;margin:0 auto}
+</style></head>
+<body>
+<div id="bar">
+  <span>v30 edu 390px harness</span>
+  <button id="btnChrome">UA: 갤럭시 크롬</button>
+  <button id="btnSamsung">UA: 삼성 인터넷</button>
+  <button id="btnKakao">UA: 카톡 인앱</button>
+  <button id="btnIphone">UA: 아이폰 사파리</button>
+  <button id="btnReload">iframe 새로고침</button>
+</div>
+<iframe id="frame" src="./edu.html?v=30check" title="390px test"></iframe>
+<script>
+(function(){
+  var f = document.getElementById('frame');
+  var UA = {
+    chrome: 'Mozilla/5.0 (Linux; Android 13; SM-S918N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+    samsung: 'Mozilla/5.0 (Linux; Android 13; SM-S918N) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/23.0 Chrome/115.0.0.0 Mobile Safari/537.36',
+    kakao: 'Mozilla/5.0 (Linux; Android 13; SM-S918N) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.0.0 Mobile Safari/537.36 KAKAOTALK 10.4.3',
+    iphone: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
+  };
+  window.setUA = function(name){
+    try {
+      Object.defineProperty(f.contentWindow.navigator, 'userAgent', { get: function(){ return UA[name]; }, configurable: true });
+      return f.contentWindow.navigator.userAgent;
+    } catch (e) { return 'ERR ' + e; }
+  };
+  window.fireBIP = function(){
+    try {
+      var w = f.contentWindow;
+      var ev = new w.Event('beforeinstallprompt');
+      ev.prompt = function(){ w.__promptCalls = (w.__promptCalls || 0) + 1; };
+      ev.userChoice = { then: function(ok){ w.__choiceOk = ok; } };
+      w.dispatchEvent(ev);
+      return 'ok';
+    } catch (e) { return 'ERR ' + e; }
+  };
+  window.clickChoice = function(outcome){ try { f.contentWindow.__choiceOk({ outcome: outcome }); return 'ok'; } catch(e){ return 'ERR ' + e; } };
+  window.clickInstall = function(){ try { var b = f.contentDocument.getElementById('installBtn'); if (!b) return 'no-btn'; b.click(); return 'clicked'; } catch (e) { return 'ERR ' + e; } };
+  window.clickInSheet = function(sel){ try { var n = f.contentDocument.querySelector(sel); if (!n) return 'no-node'; n.click(); return 'clicked'; } catch (e) { return 'ERR ' + e; } };
+  window.scrollToY = function(y){ try { f.contentWindow.scrollTo(0, y); return String(f.contentWindow.scrollY); } catch (e) { return 'ERR ' + e; } };
+  window.state = function(){
+    try {
+      var d = f.contentDocument, w = f.contentWindow;
+      var btn = d.getElementById('installBtn');
+      var bg = d.querySelector('.hero-bg');
+      var inBox = d.querySelector('.hero-in');
+      var hero = d.querySelector('.hero');
+      var sheet = d.querySelector('.install-guide');
+      var kk = d.querySelector('.ig-kakao');
+      var steps = d.querySelectorAll('.ig-step');
+      var br = btn ? btn.getBoundingClientRect() : null;
+      var hr = hero ? hero.getBoundingClientRect() : null;
+      var ir = inBox ? inBox.getBoundingClientRect() : null;
+      return JSON.stringify({
+        ua: w.navigator.userAgent.slice(-34),
+        vw: w.innerWidth, vh: w.innerHeight,
+        scrollW: d.documentElement.scrollWidth, clientW: d.documentElement.clientWidth,
+        heroBg: bg ? { complete: bg.complete, nw: bg.naturalWidth, nh: bg.naturalHeight, w: Math.round(bg.getBoundingClientRect().width), h: Math.round(bg.getBoundingClientRect().height), pos: getComputedStyle(bg).objectPosition, fit: getComputedStyle(bg).objectFit } : null,
+        heroH: hr ? Math.round(hr.height) : null,
+        heroInTop: ir ? Math.round(ir.top) : null,
+        heroInH: ir ? Math.round(ir.height) : null,
+        btn: !!btn,
+        btnHidden: btn ? btn.hidden : null,
+        btnDisplay: btn ? getComputedStyle(btn).display : null,
+        btnRect: br ? { w: Math.round(br.width), h: Math.round(br.height), top: Math.round(br.top) } : null,
+        btnText: btn ? btn.textContent.replace(/\s+/g, ' ').trim() : null,
+        sheet: !!sheet,
+        kakao: !!kk,
+        steps: steps.length,
+        sheetText: sheet ? sheet.textContent.replace(/\s+/g, ' ').slice(0, 600) : null,
+        promptCalls: w.__promptCalls || 0,
+        toast: d.getElementById('toast') ? d.getElementById('toast').textContent : '',
+        manifestHref: d.querySelector('link[rel=manifest]') ? d.querySelector('link[rel=manifest]').getAttribute('href') : null
+      });
+    } catch (e) { return 'ERR ' + e; }
+  };
+  document.getElementById('btnChrome').addEventListener('click', function(){ setUA('chrome'); });
+  document.getElementById('btnSamsung').addEventListener('click', function(){ setUA('samsung'); });
+  document.getElementById('btnKakao').addEventListener('click', function(){ setUA('kakao'); });
+  document.getElementById('btnIphone').addEventListener('click', function(){ setUA('iphone'); });
+  document.getElementById('btnReload').addEventListener('click', function(){ f.contentWindow.location.reload(); });
+})();
+</script>
+</body></html>
