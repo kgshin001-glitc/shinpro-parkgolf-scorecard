@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shinpro-scorecard-v31';
+const CACHE_NAME = 'shinpro-scorecard-v32';
 const ASSETS = [
   './',
   './index.html',
@@ -16,6 +16,7 @@ const ASSETS = [
   './2027-schedule.jpg',
   './assets/2027-schedule.jpg',
   './assets/cover.jpg',
+  './assets/edu-logo-badge.png',
   './assets/intro-poster.jpg',
   './assets/referee-poster.jpg',
   './assets/신프로아카데미_교육신청서_양식.txt'
