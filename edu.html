@@ -192,6 +192,8 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
   font-size:19px;font-weight:700;line-height:1.52;margin-bottom:10px;
 }
 .fee-line strong{font-weight:800;color:#8a3a00}
+.fee-line.fee-acct{background:#f4faf1;border-color:#a9cba9}
+.fee-line.fee-acct strong{color:var(--deep)}
 .fee-card p{font-size:18px;line-height:1.6;font-weight:600;color:#3f3a22}
 .fee-card p strong{font-weight:800;color:#7a2d00}
 
@@ -243,6 +245,8 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
 .spec dd .em{font-weight:800;color:var(--deep)}
 .spec dd a{color:#0f4d28;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .spec-note{display:block;margin-top:2px;font-size:17px;font-weight:600;color:var(--muted);line-height:1.5}
+.acct-line{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line-2);font-size:17px;font-weight:700;line-height:1.5;color:var(--deep);letter-spacing:-.01em;word-break:keep-all}
+.acct-line b{font-weight:800}
 .mini-title{
   display:flex;align-items:center;gap:8px;margin:14px 0 8px;padding-top:13px;
   border-top:2px dashed var(--line);font-size:19px;font-weight:800;color:var(--deep);line-height:1.35;
@@ -381,6 +385,7 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
 .ap-fees li{display:flex;flex-direction:column;gap:1px;padding:9px 11px;border-radius:12px;background:var(--card-2);border:1px solid var(--line)}
 .ap-fees b{font-size:16px;font-weight:800;color:var(--deep);line-height:1.35}
 .ap-fees span{font-size:15px;font-weight:600;color:var(--text);line-height:1.45;word-break:keep-all}
+.ap-fees .ap-fee-note{display:inline-block;margin-top:2px;font-weight:700;color:var(--deep);letter-spacing:.01em;line-height:1.5}
 .ap-dlbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:9px 14px;border-radius:15px;background:var(--card-2);border:2px solid var(--deep);color:var(--deep);text-decoration:none;font-size:18px;font-weight:800;line-height:1.3;text-align:center;word-break:keep-all}
 .ap-dlbtn:active{transform:translateY(1px)}
 .ap-form{display:grid;gap:10px;margin-top:10px}
@@ -410,6 +415,7 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
   .ap-desc strong,.ap-desc b{color:var(--gold-2)}
   .ap-acct-k{color:var(--grass-2)}
   .ap-fees b{color:var(--gold-2)}
+  .ap-fees .ap-fee-note{color:var(--gold-2)}
   .ap-fixed b{color:var(--gold-2)}
   .ap-field > span{color:var(--grass-2)}
   .ap-copybtn{border-color:var(--gold-2);color:var(--gold-2)}
@@ -531,6 +537,7 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
       <div class="fee-card" style="margin-top:12px">
         <h3 class="sub-title">수업료 안내</h3>
         <p class="fee-line">수업료: <strong>입문과정 1달 4강 10만원, 2달 8강이 정규과정입니다.</strong></p>
+        <p class="fee-line fee-acct">입금 계좌: <strong>카카오뱅크 3333-38-4110034 (예금주: 신재균)</strong></p>
         <p><strong>수업료 외</strong> 스크린파크연습장 사용료와 실외 파크골프장 입장료, 식대, 장비, 음료, 주차, 교통 등의 비용은 별도이며, 특히 실외 수업의 경우 현장도착은 본인이 교통편을 확보하여 실외 교육장에 도착하셔야 합니다.</p>
       </div>
 
@@ -569,7 +576,7 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
           <div><dt>대상</dt><dd>신중년, 시니어, 청소년 등 초보자 누구나</dd></div>
           <div><dt>내용</dt><dd>기본이론, 스크린 실습, 신프로 동반 필드 라운딩을 포함한 8회차 체계적 교육</dd></div>
           <div><dt>기간</dt><dd><span class="em">2개월, 총 8회 수업 (신프로 동반 필드 라운딩 2회 포함)</span></dd></div>
-          <div><dt>수강료</dt><dd><span class="price-inline">1달 4회 수업 10만 원</span>이며, <span class="em">2달 8회 수업이 정규과정</span>입니다.</dd></div>
+          <div><dt>수강료</dt><dd><span class="price-inline">1달 4회 수업 10만 원</span>이며, <span class="em">2달 8회 수업이 정규과정</span>입니다.<span class="acct-line">입금 계좌: <b>카카오뱅크 3333-38-4110034</b> (예금주: 신재균)</span></dd></div>
           <div><dt>모집·개강</dt><dd>매월 홀수달(1, 3, 5, 7, 9, 11월) 첫 주 화요일 개강</dd></div>
         </dl>
         <h4 class="mini-title">8회차 수업계획서</h4>
@@ -584,7 +591,7 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
           <li><span class="wk">8강 (8주차)</span><span class="when">졸업기념 파크골프대회 피드백, 시상 및 졸업식</span></li>
         </ul>
         <button type="button" class="sched-img-btn poster-btn" data-zoom data-src="assets/intro-poster.jpg" data-title="파크골프 입문반 회원모집 안내" data-alt="신프로 아카데미 파크골프 입문반 회원모집 안내 포스터 크게 보기" data-w="864" data-h="1152" aria-haspopup="dialog" aria-controls="zoomModal" aria-label="파크골프 입문반 회원모집 안내 포스터 크게 보기">
-          <img src="assets/intro-poster.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="신프로 아카데미 파크골프 입문반 회원모집 안내 포스터. 2개월 8회차 완성, 과정명 파크골프 입문반(기본과정), 수업구성 2개월 8회(필드 2회 포함), 교육비 100,000원(신청금 10,000원)/월, 안내사항 스크린장·구장 입장료·식대·간식 별도(실습장 개별 도착), 신청·문의 신프로 아카데미 010-9094-7247 / 010-2752-0049, 책임강사 파크골프 지도자 신재균.">
+          <img src="assets/intro-poster.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="신프로 아카데미 파크골프 입문반 회원모집 안내 포스터. 2개월 8회차 완성, 과정명 파크골프 입문반(기본과정), 수업구성 2개월 8회(필드 2회 포함), 교육비 100,000원, 안내사항 스크린장·구장 입장료·식대·간식 별도(실습장 개별 도착), 신청·문의 신프로 아카데미 010-9094-7247 / 010-2752-0049, 책임강사 파크골프 지도자 신재균.">
           <span class="zoom-bar">🔍 탭하면 크게 보기</span>
         </button>
       </article>
@@ -600,7 +607,7 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
           <div><dt>대상</dt><dd>지도자 역량을 갖추고 제2의 인생을 준비하는 분</dd></div>
           <div><dt>내용</dt><dd>기본이론·스크린 실습·필드 라운딩 8회차 정규과정을 바탕으로 파크골프지도자 1급 및 파크골프강사 1급 자격 취득을 대비하는 과정</dd></div>
           <div><dt>기간</dt><dd><span class="em">2개월, 총 8강 수업</span></dd></div>
-          <div><dt>수강료</dt><dd><span class="price-inline">50만 원</span> <span class="em">(자격증 2종 발급비 포함)</span></dd></div>
+          <div><dt>수강료</dt><dd><span class="price-inline">50만 원</span> <span class="em">(자격증 2종 발급비 포함)</span><span class="acct-line">입금 계좌: <b>카카오뱅크 3333-38-4110034</b> (예금주: 신재균)</span></dd></div>
           <div><dt>모집·개강</dt><dd>매월 홀수달(1, 3, 5, 7, 9, 11월) 첫 주 화요일 개강</dd></div>
           <div><dt>자격증 발급 기준</dt><dd>출석률 90% 이상, 18홀 라운딩 66타 이하</dd></div>
         </dl>
@@ -636,12 +643,12 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
         <dl class="spec">
           <div><dt>과정명</dt><dd>심판반 <span class="em">(심판 2급 자격증 발급비 포함)</span></dd></div>
           <div><dt>신청 대상</dt><dd>기본과정(입문반 2개월) 수료 후 선택 신청</dd></div>
-          <div><dt>교육비</dt><dd><span class="price-inline">350,000원</span><span class="spec-note">신청금 5만 원 / 심판 2급 자격증 발급비 포함</span></dd></div>
+          <div><dt>교육비</dt><dd><span class="price-inline">350,000원</span><span class="spec-note">(심판 2급 자격증 발급비 포함)</span><span class="acct-line">입금 계좌: <b>카카오뱅크 3333-38-4110034</b> (예금주: 신재균)</span></dd></div>
           <div><dt>안내사항</dt><dd>스크린장·구장 입장료·식대·간식 별도 (실습장 개별 도착)</dd></div>
           <div><dt>신청·문의</dt><dd>신프로 아카데미 <a href="tel:010-9094-7247">010-9094-7247</a> / <a href="sms:010-2752-0049">010-2752-0049</a></dd></div>
         </dl>
         <button type="button" class="sched-img-btn poster-btn" data-zoom data-src="assets/referee-poster.jpg" data-title="심판반 회원모집 안내" data-alt="신프로 아카데미 심판반 회원모집 안내 포스터 크게 보기" data-w="864" data-h="1152" aria-haspopup="dialog" aria-controls="zoomModal" aria-label="심판반 회원모집 안내 포스터 크게 보기">
-          <img src="assets/referee-poster.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="신프로 아카데미 심판반 회원모집 안내 포스터. 심판 2급 자격증 발급비 포함. 과정명 심판반, 신청대상 기본과정(입문반 2개월) 수료 후 선택 신청, 교육비 350,000원(신청금 5만원 / 심판 2급 자격증 발급비 포함), 안내사항 스크린장·구장 입장료·식대·간식 별도(실습장 개별 도착), 신청·문의 신프로 아카데미 010-9094-7247 / 010-2752-0049, 책임강사 파크골프 지도자 신재균.">
+          <img src="assets/referee-poster.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="신프로 아카데미 심판반 회원모집 안내 포스터. 심판 2급 자격증 발급비 포함. 과정명 심판반, 신청대상 기본과정(입문반 2개월) 수료 후 선택 신청, 교육비 350,000원(심판 2급 자격증 발급비 포함), 안내사항 스크린장·구장 입장료·식대·간식 별도(실습장 개별 도착), 신청·문의 신프로 아카데미 010-9094-7247 / 010-2752-0049, 책임강사 파크골프 지도자 신재균.">
           <span class="zoom-bar">🔍 탭하면 크게 보기</span>
         </button>
       </article>
@@ -683,7 +690,7 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
     </div>
     <ul class="ap-fees">
       <li><b>입문반</b><span>2개월 8회, 필드 2회 포함 · 월 100,000원 · 신청금 10,000원</span></li>
-      <li><b>지도자 자격증반</b><span>파크골프지도자 1급 · 파크골프강사 1급 · 500,000원 · 신청금 100,000원 (자격증 2종 발급비 포함)</span></li>
+      <li><b>지도자 자격증반</b><span>파크골프지도자 1급 · 파크골프강사 1급 · 500,000원 · 신청금 100,000원<br><span class="ap-fee-note">(자격증 2종 발급비 포함)</span></span></li>
       <li><b>심판반</b><span>심판 2급 자격증 발급비 포함 · 350,000원 · 신청금 50,000원</span></li>
       <li><b>선수/실력향상반</b><span>250,000원 · 신청금 25,000원 (구글 폼 선택지)</span></li>
     </ul>
