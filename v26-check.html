@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v26 390px check harness</title>
+<style>
+  html,body{margin:0;background:#2b2b2b}
+  #frame{display:block;width:390px;height:844px;border:0;background:#fff;margin:0 auto}
+</style></head>
+<body>
+<iframe id="frame" src="./index.html?v=26check" title="390px test"></iframe>
+<script>
+(function(){
+  var dark = location.search.indexOf('dark') >= 0;
+  var f = document.getElementById('frame');
+  function apply(){
+    if (!dark) return;
+    try {
+      var d = f.contentDocument;
+      if (!d || !d.head || d.getElementById('darkVars')) return;
+      var st = d.createElement('style');
+      st.id = 'darkVars';
+      st.textContent = ':root{--bg:#0a1710;--card:#122a1b;--card-2:#0f2416;--card-3:#1a3524;--deep:#1b4028;--deep-2:#08170e;--on-deep:#f2ecd9;--num:#f0e9d5;--text:#ece5d2;--muted:#b4c8b6;--line:#24402d;--line-2:#325339;--gold:#e0b552;--gold-2:#f0d287;--sel-bg:#ffd84d;--sel-bg-2:#ffc21a;--sel-fg:#0c1f11;--sel-border:#fff6c9;--sel-ring:rgba(255,216,77,.42);--flag:#ff7a55;--grass:#3f9149;--grass-2:#57ad60;--over:#ff8a6b;--under:#79c8e8}';
+      d.head.appendChild(st);
+    } catch (e) {}
+  }
+  f.addEventListener('load', apply);
+  if (f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentDocument.querySelector('.app')) apply();
+})();
+</script>
+</body></html>
