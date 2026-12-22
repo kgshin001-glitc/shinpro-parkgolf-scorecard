@@ -482,6 +482,17 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
 .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(8px);bottom:calc(86px + env(safe-area-inset-bottom));z-index:90;background:rgba(12,36,24,.97);color:#f6f1e4;font-size:16.5px;padding:11px 16px;border-radius:16px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;width:max-content;max-width:88vw;max-width:min(88vw,360px);text-align:center;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 8px 22px -12px rgba(0,0,0,.6)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* ---------- v30: ⛳ 스코어카드 앱 바로 열기 버튼 ---------- */
+.score-app-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:13px 15px;border-radius:18px;text-decoration:none;background:linear-gradient(160deg,#154f30 0%,#0f3d24 55%,#0a2b19 100%);border:2px solid var(--gold);color:#fff;box-shadow:0 2px 0 rgba(15,61,36,.08),0 14px 24px -18px rgba(15,61,36,.75);transition:transform .12s ease}
+.score-app-btn:active{transform:translateY(1px)}
+.score-app-btn .sa-ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(232,196,104,.18);border:1px solid rgba(232,196,104,.55);font-size:25px;line-height:1}
+.score-app-btn .sa-tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;text-align:left}
+.score-app-btn .sa-main{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:#fff;word-break:keep-all}
+.score-app-btn .sa-main .gold{color:var(--gold-2)}
+.score-app-btn .sa-sub{font-size:15.5px;font-weight:600;line-height:1.4;color:#cfe3d2;word-break:keep-all}
+.score-app-btn .sa-go{flex:none;font-size:22px;font-weight:800;color:var(--gold-2);line-height:1}
+@media (prefers-reduced-motion:reduce){ .score-app-btn{transition:none} }
+
 </style>
 </head>
 <body>
@@ -732,6 +743,15 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
         <h3 class="sub-title">동아리 안내</h3>
         <p class="body-text">안산시평생학습관 수료생 중심 동아리 <strong>'스.파.클(스마일파크골프클럽)'</strong> 회원들과 함께 지속적으로 운동하고 봉사합니다.</p>
       </div>
+
+      <a class="score-app-btn" href="./" aria-label="⛳ 스코어카드 앱 바로 열기">
+        <span class="sa-ic" aria-hidden="true">⛳</span>
+        <span class="sa-tx">
+          <span class="sa-main">스코어카드 앱 <span class="gold">바로 열기</span></span>
+          <span class="sa-sub">파크골프 점수 기록 · 순위 · 특별상 자동 계산 · 광고 없이 무료</span>
+        </span>
+        <span class="sa-go" aria-hidden="true">→</span>
+      </a>
     </section>
 
 
