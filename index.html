@@ -537,6 +537,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
 .ed-price{font-size:19px;font-weight:800;color:var(--flag)}
 .ed-specnote{display:block;margin-top:2px;font-size:15px;font-weight:600;color:var(--muted);line-height:1.45;word-break:keep-all}
 .ed-acct{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line-2);font-size:16px;font-weight:700;line-height:1.5;color:var(--deep);letter-spacing:-.01em;word-break:keep-all}
+.acct-num,.acct-holder{white-space:nowrap}
 @media (prefers-color-scheme:dark){ .ed-acct{color:var(--gold-2)} }
 .ed-schedlist{list-style:none;display:grid;gap:6px;margin:0;padding:0}
 .ed-schedlist li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:8px 10px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);font-size:15.5px;line-height:1.45;color:var(--text)}
@@ -3915,7 +3916,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       ),
       el('p', { class: 'ed-fee-line' },
         '입금 계좌: ',
-        el('strong', { text: '카카오뱅크 3333-38-4110034 (예금주: 신재균)' })
+        el('strong', null, '카카오뱅크 ', el('span', { class: 'acct-num' }, '3333-38-4110034'), ' ', el('span', { class: 'acct-holder' }, '(예금주: 신재균)'))
       ),
       el('p', null,
         el('strong', { text: '수업료 외 ' }),
@@ -3962,7 +3963,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
         '이며, ',
         el('strong', { class: 'em', text: '2달 8회 수업이 정규과정' }),
         '입니다.',
-        el('span', { class: 'ed-acct', text: '입금 계좌: 카카오뱅크 3333-38-4110034 (예금주: 신재균)' })
+        el('span', { class: 'ed-acct' }, '입금 계좌: 카카오뱅크 ', el('span', { class: 'acct-num' }, '3333-38-4110034'), ' ', el('span', { class: 'acct-holder' }, '(예금주: 신재균)'))
       ]),
       specRow('모집·개강', '매월 홀수달(1, 3, 5, 7, 9, 11월) 첫 주 화요일 개강')
     ));
@@ -3988,7 +3989,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
         el('strong', { class: 'ed-price', text: '50만 원' }),
         ' ',
         el('strong', { class: 'em', text: '(자격증 2종 발급비 포함)' }),
-        el('span', { class: 'ed-acct', text: '입금 계좌: 카카오뱅크 3333-38-4110034 (예금주: 신재균)' })
+        el('span', { class: 'ed-acct' }, '입금 계좌: 카카오뱅크 ', el('span', { class: 'acct-num' }, '3333-38-4110034'), ' ', el('span', { class: 'acct-holder' }, '(예금주: 신재균)'))
       ]),
       specRow('모집·개강', '매월 홀수달(1, 3, 5, 7, 9, 11월) 첫 주 화요일 개강'),
       specRow('자격증 발급 기준', '출석률 90% 이상, 18홀 라운딩 66타 이하')
@@ -4021,7 +4022,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       specRow('교육비', [
         el('strong', { class: 'ed-price', text: '350,000원' }),
         el('span', { class: 'ed-specnote', text: '(심판 2급 자격증 발급비 포함)' }),
-        el('span', { class: 'ed-acct', text: '입금 계좌: 카카오뱅크 3333-38-4110034 (예금주: 신재균)' })
+        el('span', { class: 'ed-acct' }, '입금 계좌: 카카오뱅크 ', el('span', { class: 'acct-num' }, '3333-38-4110034'), ' ', el('span', { class: 'acct-holder' }, '(예금주: 신재균)'))
       ]),
       specRow('안내사항', '스크린장·구장 입장료·식대·간식 별도 (실습장 개별 도착)'),
       specRow('신청·문의', '신프로 아카데미 010-9094-7247 / 010-2752-0049')
