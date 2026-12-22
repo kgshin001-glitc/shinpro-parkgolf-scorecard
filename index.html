@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f2d1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="신프로 스코어카드">
+<meta name="application-name" content="신프로 스코어카드">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-512.png">
@@ -603,6 +608,32 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
   .ap-dlbtn{border-color:var(--gold-2);color:var(--gold-2)}
   .ap-status{color:var(--grass-2)}
 }
+
+/* ---------- v28: 바탕화면 앱 설치 버튼 · 안내 시트 ---------- */
+.install-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border-radius:18px;border:2px solid #d9a92f;background:linear-gradient(135deg,#ffe08a,#f4b942);color:#1b2a0e;text-align:left;box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
+.install-btn:active{transform:scale(.985)}
+.install-btn .ib-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.install-btn .ib-main{font-family:Jua,Pretendard,sans-serif;font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.2px;word-break:keep-all}
+.install-btn .ib-sub{font-size:14.5px;font-weight:700;line-height:1.35;color:rgba(27,42,14,.82);word-break:keep-all}
+.ig-kakao{margin-top:12px;padding:14px;border-radius:16px;background:#ffe2d3;border:2.5px solid #d9481f;color:#5a1a08}
+.ig-kakao-big{font-family:Jua,Pretendard,sans-serif;font-size:21px;line-height:1.35;word-break:keep-all}
+.ig-kakao-line{margin-top:6px;font-size:19px;font-weight:800;line-height:1.5;word-break:keep-all}
+@media (prefers-color-scheme:dark){
+  .ig-kakao{background:#3a1a10;border-color:#ff8a66;color:#ffe9de}
+}
+.ig-steps{display:grid;gap:8px;margin-top:12px}
+.ig-step{padding:11px 12px;border-radius:14px;background:var(--card-2);border:1.5px solid var(--line)}
+.ig-step.mine{border-color:var(--grass);box-shadow:0 0 0 2px rgba(47,122,60,.22)}
+.ig-step-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.ig-dev{font-size:16.5px;font-weight:800;color:var(--grass);line-height:1.3}
+@media (prefers-color-scheme:dark){ .ig-dev{color:var(--grass-2)} }
+.ig-mine-tag{flex:0 0 auto;font-size:13.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--grass);color:#fbfff8;white-space:nowrap}
+.ig-line{font-size:18px;font-weight:700;line-height:1.55;color:var(--text);word-break:keep-all}
+.ig-actions{display:grid;gap:8px;margin-top:12px}
+.ig-copybtn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 12px;border-radius:15px;border:2px solid var(--deep);background:var(--card-2);color:var(--deep);font-size:18.5px;font-weight:900;word-break:keep-all}
+@media (prefers-color-scheme:dark){ .ig-copybtn{border-color:var(--gold-2);color:var(--gold-2)} }
+.ig-closebtn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 12px;border-radius:15px;border:0;background:var(--grass);color:#fbfff8;font-size:20px;font-weight:900}
+.ig-copybtn:active,.ig-closebtn:active{transform:translateY(1px)}
 
 </style>
 </head>
@@ -1578,6 +1609,141 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       )
     );
     openSheet(node, { center: true });
+  }
+
+  /* ================= v28: 바탕화면 앱 설치 ================= */
+  var deferredPrompt = null;
+  var installInstalledFlag = false;
+  var INSTALL_URL = 'https://kgshin001-glitc.github.io/shinpro-parkgolf-scorecard/';
+  function isStandaloneApp(){
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    } catch (e) {}
+    return !!(window.navigator && window.navigator.standalone === true);
+  }
+  function installButtonVisible(){
+    return !installInstalledFlag && !isStandaloneApp();
+  }
+  function installEnv(){
+    var ua = '';
+    try { ua = String((window.navigator && window.navigator.userAgent) || ''); } catch (e) {}
+    var kakao = /KAKAOTALK/i.test(ua);
+    var android = /Android/i.test(ua);
+    var iphone = /iPhone|iPad|iPod/i.test(ua);
+    var samsung = /SamsungBrowser/i.test(ua);
+    return { ua: ua, kakao: kakao, android: android, iphone: iphone, samsung: samsung };
+  }
+  function installMine(env){
+    if (env.iphone) return 'iphone';
+    if (env.android) return env.samsung ? 'samsung' : 'chrome';
+    return '';
+  }
+  function installStepData(){
+    return [
+      { id: 'samsung', dev: '갤럭시 · 삼성 인터넷', line: '아래 [≡] 줄 3개 → [현재 페이지 추가] → [홈 화면]' },
+      { id: 'chrome', dev: '갤럭시 · 크롬', line: '오른쪽 위 [⋮] → [홈 화면에 추가] (또는 [앱 설치])' },
+      { id: 'iphone', dev: '아이폰 · 사파리', line: '아래 공유 [□↑] → [홈 화면에 추가]' }
+    ];
+  }
+  function installGuideText(env){
+    var lines = [];
+    lines.push('📲 신프로 스코어카드 — 내 폰 바탕화면에 앱 깔기');
+    lines.push('');
+    if (env.kakao){
+      lines.push('※ 지금 카카오톡 안에서 열려 있어 바로 깔리지 않아요.');
+      lines.push('   화면 오른쪽 아래(또는 위) [⋮] → [다른 브라우저로 열기]를 먼저 눌러 주세요.');
+      lines.push('');
+    }
+    installStepData().forEach(function(s){
+      lines.push('· ' + s.dev + ': ' + s.line);
+    });
+    lines.push('');
+    lines.push('주소: ' + INSTALL_URL);
+    return lines.join('\n');
+  }
+  function openInstallGuide(){
+    var env = installEnv();
+    var mine = installMine(env);
+    var stepsData = installStepData();
+    if (mine){
+      stepsData.sort(function(a, b){ return (a.id === mine ? 0 : 1) - (b.id === mine ? 0 : 1); });
+    }
+    function copyInstallText(){
+      var text = installGuideText(env);
+      function done(ok){
+        if (ok) toast('설치 방법을 복사했어요 · 카톡에 붙여넣어 보내세요', 2800);
+        else toast('복사가 안 되면 화면의 안내를 그대로 따라 해 주세요', 2800);
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(tryLegacyCopy(text)); });
+          return;
+        }
+      } catch (e) {}
+      done(tryLegacyCopy(text));
+    }
+    var steps = el('div', { class: 'ig-steps' });
+    stepsData.forEach(function(s){
+      var isMine = s.id === mine;
+      steps.appendChild(el('div', { class: 'ig-step' + (isMine ? ' mine' : '') },
+        el('div', { class: 'ig-step-top' },
+          el('span', { class: 'ig-dev', text: s.dev }),
+          isMine ? el('span', { class: 'ig-mine-tag', text: '지금 쓰는 브라우저' }) : null
+        ),
+        el('div', { class: 'ig-line', text: s.line })
+      ));
+    });
+    var node = el('div', { class: 'install-guide' },
+      el('div', { class: 'kp-head' },
+        el('div', null,
+          el('div', { class: 'kp-title', text: '📲 내 폰 바탕화면에 앱 깔기' }),
+          el('div', { class: 'kp-sub', text: '한 번 깔아 두면 바탕화면 아이콘으로 앱처럼 바로 열려요' })
+        ),
+        el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
+      ),
+      env.kakao ? el('div', { class: 'ig-kakao' },
+        el('div', { class: 'ig-kakao-big', text: '지금 카카오톡 안에서 열려 있어 바로 깔리지 않아요.' }),
+        el('div', { class: 'ig-kakao-line', text: '화면 오른쪽 아래(또는 위) [⋮] → [다른 브라우저로 열기]를 먼저 눌러 주세요.' })
+      ) : null,
+      steps,
+      el('div', { class: 'ig-actions' },
+        el('button', { class: 'ig-copybtn', type: 'button', text: '📋 설치 방법 복사', onclick: copyInstallText }),
+        el('button', { class: 'ig-closebtn', type: 'button', text: '닫기', onclick: closeSheet })
+      )
+    );
+    openSheet(node);
+  }
+  function doInstall(){
+    if (deferredPrompt && typeof deferredPrompt.prompt === 'function'){
+      var dp = deferredPrompt;
+      deferredPrompt = null;
+      try {
+        dp.prompt();
+        if (dp.userChoice && typeof dp.userChoice.then === 'function'){
+          dp.userChoice.then(function(res){
+            if (res && res.outcome === 'accepted'){
+              installInstalledFlag = true;
+              toast('바탕화면에 앱을 깔았어요!', 3000);
+              if (S.tab === 'home') refresh();
+            }
+          }, function(){});
+        }
+        return;
+      } catch (e) {}
+    }
+    openInstallGuide();
+  }
+  if (typeof window !== 'undefined' && window.addEventListener){
+    window.addEventListener('beforeinstallprompt', function(e){
+      try { e.preventDefault(); } catch (err) {}
+      deferredPrompt = e;
+    });
+    window.addEventListener('appinstalled', function(){
+      deferredPrompt = null;
+      installInstalledFlag = true;
+      try { toast('바탕화면에 앱을 깔았어요!', 3000); } catch (err) {}
+      if (typeof S !== 'undefined' && S && S.tab === 'home') refresh();
+    });
   }
 
   /* ================= 이름 수정 ================= */
@@ -2937,6 +3103,19 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       }
     }, iconEl('pencil', 20), ctaLabel));
     frag.appendChild(hero);
+
+    if (installButtonVisible()){
+      frag.appendChild(el('button', {
+        class: 'install-btn', type: 'button', id: 'installBtn',
+        'aria-label': '📲 내 폰 바탕화면에 앱 깔기',
+        onclick: doInstall
+      },
+        el('span', { class: 'ib-text' },
+          el('span', { class: 'ib-main', text: '📲 내 폰 바탕화면에 앱 깔기' }),
+          el('span', { class: 'ib-sub', text: '홈 화면에 아이콘을 두면 앱처럼 바로 열려요' })
+        )
+      ));
+    }
 
     var histCount = loadHistory().length;
     var curCourseObj = currentCourse();
