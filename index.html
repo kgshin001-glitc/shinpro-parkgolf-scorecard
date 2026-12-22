@@ -142,7 +142,12 @@ h1,h2,h3{margin:0}
 .pname-btn:active{background:var(--card-3)}
 .pname-line{display:flex;align-items:center;gap:7px;min-width:0}
 .pname-line .pname{flex:0 1 auto;min-width:0}
-.pedit{flex:0 0 auto;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--card-3);color:var(--muted)}
+/* v26: 기록 탭 행 어디를 눌러도 큰 숫자판 · 이름 수정은 옆의 ✏️ 버튼으로만 */
+.prow{cursor:pointer}
+.pedit-btn{flex:0 0 auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:48px;min-height:52px;padding:2px 0;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card-3);color:var(--text);line-height:1}
+.pedit-btn .pedit-ico{font-size:17px;line-height:1}
+.pedit-btn .pedit-lbl{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+.pedit-btn:active{background:var(--card);border-color:var(--grass)}
 .scorebox{border:0;padding:0}
 .scorebox:active{transform:scale(.96)}
 .hole-foot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:11px;padding:0 2px;font-size:15px;color:var(--muted)}
@@ -305,14 +310,15 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
 /* ---------- sheet ---------- */
 .sheet-backdrop{position:fixed;inset:0;z-index:70;background:rgba(6,20,12,.55);display:flex;align-items:flex-end;justify-content:center}
 .sheet-backdrop.light{background:rgba(6,20,12,.26)}
-.sheet-panel{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.35);animation:sheetUp .16s ease-out}
+.sheet-panel{width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--card);border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.35);animation:sheetUp .16s ease-out}
 @keyframes sheetUp{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
 .sheet-panel.center{border-radius:20px;max-width:400px;margin:0 16px;align-self:center}
 .sheet-backdrop.center{align-items:center}
 .kp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .kp-title{font-family:Jua,Pretendard,sans-serif;font-size:20px;line-height:1.25}
 .kp-sub{font-size:15px;color:var(--muted);margin-top:3px}
-.kp-close{border:1px solid var(--line);background:var(--card-2);border-radius:10px;padding:7px 11px;font-size:16px;color:var(--muted);min-height:44px}
+.kp-close{border:1.5px solid var(--line-2);background:var(--card-2);border-radius:10px;padding:7px 12px;font-size:16.5px;font-weight:700;color:var(--text);min-height:46px;min-width:56px;flex:0 0 auto}
+.kp-close:active{background:var(--card-3)}
 .kp-namebox{flex:1 1 auto;min-width:0}
 .kp-btns{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .kp-edit{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--grass);background:none;color:var(--grass);border-radius:10px;padding:7px 10px;font-size:15.5px;font-weight:700;min-height:44px;white-space:nowrap}
@@ -323,8 +329,10 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
 .name-edit-box{margin-top:10px}
 .name-edit-inp{width:100%;height:58px;font-size:23px;font-weight:700;text-align:center}
 .name-actions{display:flex;gap:8px;margin-top:14px}
-.name-actions .btn{flex:1;padding:0 10px}
+.name-actions .btn{flex:1;padding:0 10px;min-height:54px}
+.name-actions .btn.ghost{background:var(--card-2);color:var(--text)}
 .name-actions .btn.primary{flex:1.7}
+.name-key-hint{margin:7px 0 0;font-size:14.5px;color:var(--muted);text-align:center;line-height:1.4;word-break:keep-all}
 .kp-num{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:64px;font-weight:700;line-height:1;text-align:center;padding:8px 0 6px;color:var(--num);letter-spacing:-1.5px}
 .kp-num.existing{color:var(--muted)}
 .kp-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
@@ -1479,11 +1487,37 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
   }
 
   /* ================= sheets ================= */
-  function closeSheet(){
-    var root = $('sheetRoot');
-    clear(root);
-    sheetApi = null;
+  /* v26: 안드로이드 뒤로가기 → 앱 종료가 아니라 열린 시트가 닫히게 (가벼운 history 연동) */
+  var sheetHistPushed = false;
+  var sheetHistSelfBack = false;
+  var sheetHistSeq = 0;
+  function sheetPushHistory(){
+    if (sheetHistPushed) return;
+    try {
+      if (typeof history === 'undefined' || !history || !history.pushState) return;
+      var tok = 'sheet-' + (++sheetHistSeq);
+      history.pushState({ shinproSheet: tok }, '');
+      sheetHistPushed = true;
+    } catch (e) {}
   }
+  function dismissSheet(fromPop){
+    var api = sheetApi;
+    var hadHist = sheetHistPushed;
+    sheetApi = null;
+    sheetHistPushed = false;
+    if (api && typeof api.onClose === 'function'){
+      try { api.onClose(); } catch (e) {}
+    }
+    clear($('sheetRoot'));
+    if (hadHist && !fromPop){
+      sheetHistSelfBack = true;
+      try {
+        if (typeof history !== 'undefined' && history && history.back) history.back();
+        else sheetHistSelfBack = false;
+      } catch (e) { sheetHistSelfBack = false; }
+    }
+  }
+  function closeSheet(){ dismissSheet(false); }
   function openSheet(node, opts){
     var root = $('sheetRoot');
     var backdrop = el('div', { class: 'sheet-backdrop' + (opts && opts.center ? ' center' : '') + (opts && opts.light ? ' light' : '') });
@@ -1492,15 +1526,23 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     backdrop.addEventListener('click', function(e){ if (e.target === backdrop) closeSheet(); });
     clear(root);
     root.appendChild(backdrop);
-    sheetApi = { close: closeSheet };
+    sheetApi = { close: closeSheet, onClose: opts && opts.onClose };
+    sheetPushHistory();
     return sheetApi;
   }
-  function openViewer(node){
+  function openViewer(node, opts){
     var root = $('sheetRoot');
     var wrap = el('div', { class: 'viewer' }, node);
     clear(root);
     root.appendChild(wrap);
-    sheetApi = { close: closeSheet };
+    sheetApi = { close: closeSheet, onClose: opts && opts.onClose };
+    sheetPushHistory();
+  }
+  if (typeof window !== 'undefined' && window.addEventListener){
+    window.addEventListener('popstate', function(){
+      if (sheetHistSelfBack){ sheetHistSelfBack = false; return; }
+      if (sheetApi || sheetHistPushed) dismissSheet(true);
+    });
   }
   function openConfirm(title, body, okLabel, onOk){
     var node = el('div', null,
@@ -1545,6 +1587,10 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     input.addEventListener('keydown', function(e){
       if (e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); save(); }
     });
+    /* v26: 열자마자 자동으로 키보드를 올리지 않는다 — 입력칸을 직접 탭할 때만 열려 닫기/취소가 가리지 않게 */
+    input.addEventListener('focus', function(){
+      try { if (input.value) input.setSelectionRange(0, input.value.length); } catch (e) {}
+    });
 
     var node = el('div', null,
       el('div', { class: 'kp-head' },
@@ -1560,7 +1606,8 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       ) : null,
       el('div', { class: 'name-edit-box' },
         el('label', { class: 'field-label', 'for': 'nameEditInput', text: i + '번 참가자 이름' }),
-        input
+        input,
+        el('p', { class: 'name-key-hint', text: '이름 입력칸을 누르면 키보드가 열려요.' })
       ),
       el('div', { class: 'name-actions' },
         el('button', { class: 'btn ghost', type: 'button', text: '취소', onclick: closeSheet }),
@@ -1568,12 +1615,6 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       )
     );
     openSheet(node, { center: true });
-    setTimeout(function(){
-      try {
-        input.focus();
-        if (!wasDemo && input.value) input.setSelectionRange(0, input.value.length);
-      } catch (e) {}
-    }, 90);
   }
 
   /* ================= keypad ================= */
@@ -2258,7 +2299,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
         )
       )
     );
-    openViewer(wrap);
+    openViewer(wrap, { onClose: function(){ if (camModalOpen) closeCameraModal(false); } });
     camModalOpen = true;
     camVideo = video;
 
@@ -3031,26 +3072,36 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       var idx = it.idx;
       var sc = getScore(idx, hole);
       var t = playerTotals(idx);
-      list.appendChild(el('div', { class: 'prow', style: '--pc:' + pcolor(idx) },
+      /* v26: 행 어디를 눌러도 타수 큰 숫자판 · 이름 수정은 옆의 ✏️ 버튼으로만 */
+      list.appendChild(el('div', { class: 'prow', style: '--pc:' + pcolor(idx),
+        onclick: function(){ openKeypadFor(idx, hole); }
+      },
         el('button', {
           class: 'pname-btn', type: 'button',
-          'aria-label': playerName(idx) + ' 이름 수정',
-          onclick: function(){ openNameEditor(idx); }
+          'aria-label': playerName(idx) + ' ' + hole + '번 홀 타수 적기',
+          onclick: function(e){ if (e && e.stopPropagation) e.stopPropagation(); openKeypadFor(idx, hole); }
         },
           el('span', { class: 'pdot' }),
           el('span', { class: 'pmain' },
             el('span', { class: 'pname-line' },
-              el('span', { class: 'pname', text: playerName(idx) }),
-              el('span', { class: 'pedit' }, iconEl('pencil', 13))
+              el('span', { class: 'pname', text: playerName(idx) })
             ),
             el('span', { class: 'pmeta', text: t.entered ? ('합계 ' + t.total + '타 · ' + fmtDiff(t.diff)) : '기록 없음' })
           )
         ),
         el('button', {
+          class: 'pedit-btn', type: 'button',
+          'aria-label': playerName(idx) + ' 이름 수정',
+          onclick: function(e){ if (e && e.stopPropagation) e.stopPropagation(); openNameEditor(idx); }
+        },
+          el('span', { class: 'pedit-ico', 'aria-hidden': 'true', text: '✏️' }),
+          el('span', { class: 'pedit-lbl', text: '이름' })
+        ),
+        el('button', {
           class: 'scorebox' + (sc === null ? ' empty' : ''),
           type: 'button',
           'aria-label': playerName(idx) + ' ' + hole + '번 홀 타수 적기',
-          onclick: function(){ openKeypadFor(idx, hole); }
+          onclick: function(e){ if (e && e.stopPropagation) e.stopPropagation(); openKeypadFor(idx, hole); }
         }, sc === null ? '–' : String(sc))
       ));
     });
@@ -3091,7 +3142,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     }
 
     frag.appendChild(el('div', { class: 'rec-foot' },
-      el('span', { class: 'hint', text: '이름을 누르면 이름 수정 · 타수 칸을 누르면 큰 숫자판' }),
+      el('span', { class: 'hint', text: '✏️을 누르면 이름 수정 · 행을 누르면 큰 숫자판' }),
       el('button', {
         class: 'linkbtn', type: 'button',
         onclick: function(){ switchTab('paper'); }
