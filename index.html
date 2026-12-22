@@ -685,7 +685,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
           </span>
           <span style="font-size:14.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(255,209,102,.2);color:#ffd166;white-space:nowrap">문자보내기</span>
         </a>
-        <a class="ap-guidebtn" href="edu.html">📖 통합 교육안내 페이지 보기 (27년 일정표·과정)</a>
+        <a class="ap-guidebtn" href="edu.html">📖 통합 교육안내 페이지 보기 (27년 교육 일정표·과정)</a>
       </div>
     </section>
   </div>
@@ -755,7 +755,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       <h2 class="card-title">바로가기</h2>
       <div class="aca-links">
         <a class="aca-link" href="edu.html">
-          <div><div>통합 교육안내 페이지</div><small>27년 일정표 · 입문·지도자·심판 과정 안내</small></div>
+          <div><div>통합 교육안내 페이지</div><small>27년 교육 일정표 · 입문·지도자·심판 과정 안내</small></div>
           <span>↗</span>
         </a>
         <a class="aca-link" href="https://blog.naver.com/jgshin7247">
@@ -3897,10 +3897,10 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     prep.appendChild(el('ul', { class: 'ed-chips' },
       ['편한 복장', '운동화', '장갑', '개인 클럽(파크골프채)', '개인 음료'].map(function(t){ return el('li', { text: t }); })
     ));
-    prep.appendChild(el('p', { class: 'ed-text muted', text: '개인 클럽이 없으신 분은 신청해 주세요. 없으신 분은 수업을 들으며 천천히 준비하세요.' }));
+    prep.appendChild(el('p', { class: 'ed-text muted', text: '파크클럽(채) 없으신 분들은 성급하게 구매하지 마시고, 시타용 클럽(채)로 먼저 연습하시고 구매하시는 방법이 있습니다.' }));
     prep.appendChild(el('h3', { class: 'ed-mini', text: '안내사항' }));
     prep.appendChild(el('ul', { class: 'ed-bullets' },
-      el('li', null, el('strong', { text: '주차:' }), ' 제일프라자 건물 지하주차장 이용 가능(만차 시 주변 유료주차장 이용 가능)'),
+      el('li', null, el('strong', { text: '주차:' }), ' 제일프라자 건물 지하주차장 이용 가능', el('br'), '(만차 시 주변 유료주차장 이용 가능)'),
       el('li', { text: '6강·7강은 필드에서 진행하며, 구장명·집결 장소·시간은 별도 안내합니다.' }),
       el('li', { text: '스크린·필드 이용료는 개별 부담입니다.' }),
       el('li', { text: '날씨와 현장 사정에 따라 교육 내용이 변경될 수 있습니다.' })
@@ -3912,7 +3912,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       el('h3', { class: 'ed-mini', style: 'margin-top:0;padding-top:0;border-top:0', text: '수업료 안내' }),
       el('p', { class: 'ed-fee-line' },
         '수업료: ',
-        el('strong', { text: '입문과정 1달 4강 10만원, 2달 8강(필드 2회 포함)이 정규과정입니다.' })
+        el('strong', { text: '입문과정 1달 4회 수업 10만 원, 2달 8회 수업(필드 2회 포함)이 정규과정입니다.' })
       ),
       el('p', { class: 'ed-fee-line' },
         '입금 계좌: ',
@@ -3984,7 +3984,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     c2.appendChild(el('dl', { class: 'ed-spec' },
       specRow('대상', '지도자 역량을 갖추고 제2의 인생을 준비하는 분'),
       specRow('내용', '기본이론·스크린 실습·필드 라운딩 8회차 정규과정을 바탕으로 파크골프지도자 1급 및 파크골프강사 1급 자격 취득을 대비하는 과정'),
-      specRow('기간', el('strong', { class: 'em', text: '2개월, 총 8강 수업' })),
+      specRow('기간', el('strong', { class: 'em', text: '2개월, 총 8회 수업' })),
       specRow('수강료', [
         el('strong', { class: 'ed-price', text: '50만 원' }),
         ' ',
