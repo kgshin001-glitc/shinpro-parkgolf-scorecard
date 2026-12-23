@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v39 scorecard verification harness</title>
+<style>
+  html,body{margin:0;background:#2b2b2b}
+  #bar{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;padding:5px;background:#111;color:#eee;font:12px sans-serif}
+  #bar button{font-size:12px;padding:3px 6px}
+  #frame{display:block;width:390px;height:844px;border:0;background:#fff;margin:0 auto}
+  #out{color:#eee;font:11px monospace;white-space:pre-wrap;padding:4px 8px;max-height:220px;overflow:auto}
+</style></head>
+<body>
+<div id="bar">
+  <span>v39</span>
+  <button onclick="seed(27,[])">0 사진없음 27홀</button>
+  <button onclick="seed(27,[1])">1 A코스 1장 27홀</button>
+  <button onclick="seed(18,[1])">1b A코스 1장 18홀</button>
+  <button onclick="seed(27,[1,2])">2 A·B 2장 27홀</button>
+  <button onclick="seed(9,[])">3 9홀 사진없음</button>
+  <button onclick="clickSeg(2)">B 슬롯 누르기</button>
+  <button onclick="openMove()">옮기기 시트</button>
+  <button onclick="moveTo(2)">옮기기→B</button>
+  <button onclick="moveTo(3)">옮기기→C</button>
+  <button onclick="simUpload()">사진 업로드</button>
+  <button onclick="prepCam()">카메라 스텁</button>
+  <button onclick="clickCameraBtn()">사진 찍기 버튼</button>
+  <button onclick="closeViewer()">카메라 닫기</button>
+  <button onclick="closeSheet()">시트 닫기</button>
+  <button onclick="scrollTop()">맨 위로</button>
+  <button onclick="scrollToSel('.photo-badge')">배지 보이게</button>
+  <button onclick="scrollToSel('.move-course-btn')">옮기기 보이게</button>
+  <button onclick="document.getElementById('out').textContent=JSON.stringify(state(),null,1)">상태</button>
+</div>
+<iframe id="frame" title="390px test"></iframe>
+<div id="out">ready</div>
+<script>
+(function(){
+  var f = document.getElementById('frame');
+  var q = {};
+  location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function(_, k, v){ q[k] = decodeURIComponent(v); });
+  var PAGE = q.page || './index.html';
+  var TAG = q.v || '39check';
+  function W(){ return f.contentWindow; }
+  function D(){ return f.contentDocument; }
+  function out(t){ document.getElementById('out').textContent = typeof t === 'string' ? t : JSON.stringify(t, null, 1); }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  window.out = out;
+  function clearAll(){
+    try {
+      var ls = W().localStorage;
+      var keys = [];
+      for (var i = 0; i < ls.length; i++) keys.push(ls.key(i));
+      keys.forEach(function(k){ ls.removeItem(k); });
+    } catch (e) {}
+    try { W().sessionStorage.removeItem('ui.tab'); } catch (e) {}
+  }
+  function mkPhoto(txt){
+    var c = document.createElement('canvas'); c.width = 600; c.height = 380;
+    var x = c.getContext('2d');
+    x.fillStyle = '#fffbe8'; x.fillRect(0, 0, 600, 380);
+    x.strokeStyle = '#2f7a3c'; x.lineWidth = 10; x.strokeRect(8, 8, 584, 364);
+    x.fillStyle = '#123322'; x.textAlign = 'center';
+    x.font = 'bold 48px sans-serif'; x.fillText(txt, 300, 150);
+    x.font = 'bold 30px sans-serif'; x.fillText('신프로 아카데미 종이 스코어카드', 300, 215);
+    x.font = '24px sans-serif'; x.fillText('(v39 확인용 테스트 사진)', 300, 265);
+    return c.toDataURL('image/jpeg', 0.72);
+  }
+  var LETTERS = 'ABCDEFGH';
+  function reload(){
+    try { f.contentWindow.location.href = PAGE + '?v=' + TAG + '&r=' + Date.now(); } catch (e) { out('reload ERR ' + e); }
+  }
+  window.reload = reload;
+  window.seed = function(holeCount, photoSegs, activeSeg){
+    clearAll();
+    var ls = W().localStorage;
+    ls.setItem('round.started', '1');
+    ls.setItem('round.date', todayISO());
+    ls.setItem('cfg.holeCount', String(holeCount));
+    ls.setItem('cfg.playerCount', '4');
+    ls.setItem('cfg.repeatPar', '0');
+    ['진무섭', '박주경', '신재균', '오순익'].forEach(function(n, i){ ls.setItem('player.' + (i + 1) + '.name', n); });
+    (photoSegs || []).forEach(function(n){
+      var key = n <= 1 ? 'paper.photo' : 'paper.photo.' + n;
+      ls.setItem(key, mkPhoto(LETTERS.charAt(n - 1) + '코스 카드'));
+    });
+    ls.setItem('paper.groupCount', '1');
+    ls.setItem('paper.activeGroup', '1');
+    if (activeSeg) ls.setItem('paper.activeSeg', String(activeSeg));
+    ls.setItem('ui.hole', '1');
+    try { W().sessionStorage.setItem('ui.tab', 'paper'); } catch (e) {}
+    reload();
+    return 'seeded ' + holeCount + ' holes photos=' + JSON.stringify(photoSegs || []);
+  };
+  window.clickSeg = function(n){
+    try {
+      var node = D().querySelector('.course-slot[data-seg="' + n + '"]');
+      if (!node) return 'no slot ' + n;
+      node.click(); return 'clicked slot ' + n;
+    } catch (e) { return 'ERR ' + e; }
+  };
+  window.clickIn = function(sel){
+    try { var n = D().querySelector(sel); if (!n) return 'no-node ' + sel; n.click(); return 'clicked ' + sel; } catch (e) { return 'ERR ' + e; }
+  };
+  window.openMove = function(){ return clickIn('.move-course-btn'); };
+  window.moveTo = function(n){ return clickIn('.move-opt[data-to="' + n + '"]'); };
+  window.closeSheet = function(){ return clickIn('.move-cancel') || clickIn('.sheet-backdrop'); };
+  window.closeViewer = function(){ return clickIn('.cam-close'); };
+  window.clickCameraBtn = function(){ return clickIn('.slot-empty .seg-pick-btns .btn.primary'); };
+  window.prepCam = function(){
+    try {
+      var md = W().navigator.mediaDevices;
+      Object.defineProperty(md, 'getUserMedia', { configurable: true, value: function(){ return new W().Promise(function(){}); } });
+      return 'cam stubbed';
+    } catch (e) { return 'ERR ' + e; }
+  };
+  window.scrollTop = function(){ try { W().scrollTo(0, 0); return 'top'; } catch (e) { return 'ERR ' + e; } };
+  window.scrollToSel = function(sel){
+    try {
+      var n = D().querySelector(sel);
+      if (!n) return 'no node ' + sel;
+      n.scrollIntoView({ block: 'center' });
+      return 'scrolled ' + Math.round(W().scrollY) + ' y=' + Math.round(n.getBoundingClientRect().top);
+    } catch (e) { return 'ERR ' + e; }
+  };
+  window.simUpload = function(){
+    try {
+      var d = D(), w = W();
+      var lbl = d.querySelector('.col-photo label[for="fileAlbum"]');
+      if (!lbl) return 'no album label';
+      lbl.addEventListener('click', function(e){ e.preventDefault(); }, { once: true });
+      lbl.click();
+      var c = document.createElement('canvas'); c.width = 600; c.height = 380;
+      var x = c.getContext('2d');
+      x.fillStyle = '#fffbe8'; x.fillRect(0, 0, 600, 380);
+      x.strokeStyle = '#b8860b'; x.lineWidth = 10; x.strokeRect(8, 8, 584, 364);
+      x.fillStyle = '#123322'; x.textAlign = 'center';
+      x.font = 'bold 46px sans-serif'; x.fillText('업로드 테스트 사진', 300, 170);
+      x.font = '26px sans-serif'; x.fillText('v39 업로드 확인', 300, 230);
+      c.toBlob(function(blob){
+        var file = new w.File([blob], 'v39-test.jpg', { type: 'image/jpeg' });
+        var dt = new w.DataTransfer(); dt.items.add(file);
+        var inp = d.getElementById('fileAlbum');
+        inp.files = dt.files;
+        inp.dispatchEvent(new w.Event('change', { bubbles: true }));
+        out('upload dispatched ' + blob.size + ' bytes');
+      }, 'image/jpeg', 0.75);
+      return 'label clicked (prevented)';
+    } catch (e) { return 'ERR ' + e; }
+  };
+  window.state = function(){
+    try {
+      var d = D(), w = W();
+      var badge = d.querySelector('.photo-badge');
+      var slots = [].map.call(d.querySelectorAll('.course-slot'), function(n){
+        var r = n.getBoundingClientRect();
+        return { seg: n.getAttribute('data-seg'), cls: n.className, main: (n.querySelector('.cs-main') || {}).textContent, sub: (n.querySelector('.cs-sub') || {}).textContent, w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top) };
+      });
+      var btnTexts = [].map.call(d.querySelectorAll('.col-photo .btn'), function(n){ return (n.textContent || '').replace(/\s+/g, ' ').trim(); });
+      var tips = [].map.call(d.querySelectorAll('.slot-tip'), function(n){ return n.textContent; });
+      var img = d.querySelector('.photo-img');
+      var sheetT = d.querySelector('.seg-pick-title');
+      var sheetS = d.querySelector('.seg-pick-sub');
+      var opts = [].map.call(d.querySelectorAll('.move-opt'), function(n){ var r = n.getBoundingClientRect(); return { to: n.getAttribute('data-to'), cls: n.className, main: (n.querySelector('.mo-main') || {}).textContent, sub: (n.querySelector('.mo-sub') || {}).textContent, h: Math.round(r.height), w: Math.round(r.width) }; });
+      var toastEl = d.querySelector('#toast');
+      var ls = w.localStorage;
+      var photoKeys = {};
+      for (var i = 0; i < ls.length; i++){
+        var k = ls.key(i);
+        if (k.indexOf('paper.') === 0 && k.indexOf('.photo') >= 0) photoKeys[k] = (ls.getItem(k) || '').length;
+      }
+      return {
+        badgeMain: badge ? (badge.querySelector('.pb-main') || {}).textContent : null,
+        badgeSub: badge ? (badge.querySelector('.pb-sub') || {}).textContent : null,
+        badgeCls: badge ? badge.className : null,
+        badgeRect: badge ? (function(){ var r = badge.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top) }; })() : null,
+        slots: slots,
+        tip: tips.join(' | '),
+        guide: !!d.querySelector('.paper-guide-head'),
+        paperStaticVisible: (function(){ var ps = d.getElementById('paperStatic'); return ps ? !ps.hidden : null; })(),
+        photo: img ? { len: img.src.length, prefix: img.src.slice(0, 30) } : null,
+        emptyMain: (d.querySelector('.slot-empty .se-main') || {}).textContent || null,
+        emptySub: (d.querySelector('.slot-empty .se-sub') || {}).textContent || null,
+        btns: btnTexts,
+        moveBtn: !!d.querySelector('.move-course-btn'),
+        sheetTitle: sheetT ? sheetT.textContent : null,
+        sheetSub: sheetS ? sheetS.textContent : null,
+        moveOpts: opts,
+        camTitle: (d.querySelector('.cam-title') || {}).textContent || null,
+        camBadge: (d.querySelector('.cam-badge') || {}).textContent || null,
+        camOpen: !!d.querySelector('.cam-wrap'),
+        toast: toastEl ? toastEl.textContent : null,
+        toastShow: toastEl ? toastEl.classList.contains('show') : false,
+        photoKeys: photoKeys,
+        activeSegLS: ls.getItem('paper.activeSeg'),
+        holeCountLS: ls.getItem('cfg.holeCount'),
+        lastGroup: ls.getItem('paper.lastGroup'),
+        lastSeg: ls.getItem('paper.lastSeg'),
+        lastRange: ls.getItem('paper.lastRange'),
+        scrollY: Math.round(w.pageYOffset || 0)
+      };
+    } catch (e) { return { ERR: String(e) }; }
+  };
+  f.src = PAGE + '?v=' + TAG;
+})();
+</script>
+</body></html>
