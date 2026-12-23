@@ -2070,7 +2070,9 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     lsSet(LS.started, '1');
     var clearedPhotos = clearAllPhotos(true);
     resetGroupsForNewRound();
+    var alreadyRecord = (S.tab === 'record');
     switchTab('record');
+    if (alreadyRecord){ refresh(); window.scrollTo(0, 0); }
     toast('새 라운드를 시작합니다' + (clearedPhotos ? ' · 종이 사진 ' + clearedPhotos + '장도 모두 비웠어요' : ''), 3200);
   }
   /* ================= v38: 남은 홀 예전 타수 비우기 · 예전 날짜 타수 배너 ================= */
