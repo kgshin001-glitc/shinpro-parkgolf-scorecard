@@ -266,6 +266,45 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
 .paper-step{display:flex;align-items:flex-start;gap:8px;font-size:15.5px;line-height:1.45;color:var(--text);word-break:keep-all}
 .paper-step b{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--grass);color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;line-height:1;margin-top:1px}
 .paper-step strong{font-weight:800}
+/* ---------- v39: 코스별 사진 슬롯 · 지금 찍을 카드 배지 · 다른 코스로 옮기기 ---------- */
+.photo-badge{background:linear-gradient(180deg,#2f7a3c,#216029);color:#fff;border:2px solid #1a4a27;border-radius:16px;padding:9px 12px 10px;text-align:center;margin-bottom:9px;box-shadow:0 6px 16px -10px rgba(0,0,0,.55)}
+.photo-badge.is-empty{background:var(--card-2);color:var(--text);border:2px dashed var(--gold);box-shadow:none}
+.photo-badge .pb-main{display:block;font-family:Jua,Pretendard,sans-serif;font-size:22px;line-height:1.25;word-break:keep-all}
+.photo-badge .pb-sub{display:block;margin-top:3px;font-size:14.5px;font-weight:700;opacity:.92;line-height:1.3;word-break:keep-all}
+.photo-badge.is-empty .pb-sub{color:var(--muted);opacity:1}
+.course-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:7px;margin-bottom:9px}
+.course-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:5px 4px;border-radius:14px;border:2px solid var(--line-2);background:var(--card-2);color:var(--text);line-height:1.15;word-break:keep-all}
+.course-slot .cs-main{font-size:18px;font-weight:800;white-space:nowrap}
+.course-slot .cs-sub{font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.course-slot.has{border-color:var(--grass);background:rgba(47,122,60,.10);color:var(--grass)}
+.course-slot.has .cs-sub{color:var(--grass)}
+@media (prefers-color-scheme:dark){
+  .course-slot.has{border-color:var(--grass-2);color:var(--grass-2)}
+  .course-slot.has .cs-sub{color:var(--grass-2)}
+}
+.course-slot.empty{border-style:dashed;border-color:var(--gold);background:var(--card-2);color:var(--text)}
+.course-slot.empty .cs-sub{color:var(--muted)}
+.course-slot.on{border-style:solid;border-color:var(--sel-border);background:linear-gradient(180deg,var(--sel-bg),var(--sel-bg-2));color:var(--sel-fg);box-shadow:0 0 0 2px var(--sel-ring),0 2px 8px rgba(0,0,0,.28)}
+.course-slot.on .cs-sub{color:var(--sel-fg);opacity:.85}
+.course-slot:active{transform:scale(.98)}
+.slot-tip{margin:0 2px 9px;font-size:15.5px;font-weight:700;color:var(--gold);line-height:1.4;word-break:keep-all;text-align:center}
+@media (prefers-color-scheme:dark){ .slot-tip{color:var(--gold-2)} }
+.slot-empty .se-main{margin:6px 0 4px;font-family:Jua,Pretendard,sans-serif;font-size:20px;font-weight:400;color:var(--text);line-height:1.3;word-break:keep-all}
+.slot-empty .se-sub{margin:0 2px 2px;font-size:15.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.slot-empty .seg-pick-btns{margin-top:10px;text-align:left}
+.slot-empty .pe-hint{margin:9px 2px 0;font-size:15px;color:var(--muted);line-height:1.5;word-break:keep-all;text-align:center}
+.move-course-btn{width:100%;border:1.5px solid var(--gold);background:var(--card-2);color:var(--gold);font-weight:800;min-height:54px;font-size:18px}
+.move-course-btn:active{transform:scale(.99);background:var(--card-3)}
+@media (prefers-color-scheme:dark){ .move-course-btn{color:var(--gold-2);border-color:var(--gold-2)} }
+.move-list{display:grid;gap:8px;margin-top:10px}
+.move-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:62px;padding:9px 13px;border-radius:15px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);text-align:left;line-height:1.25;word-break:keep-all}
+.move-opt:active{transform:scale(.99);background:var(--card-3)}
+.move-opt .mo-main{font-size:18.5px;font-weight:800}
+.move-opt .mo-sub{font-size:14.5px;font-weight:600;color:var(--muted)}
+.move-opt.swap{border-color:var(--gold);background:rgba(232,196,104,.18)}
+.move-opt.move{border-color:var(--grass);background:rgba(47,122,60,.10)}
+.move-cancel{width:100%;margin-top:10px;min-height:52px;font-size:17.5px;font-weight:700}
+.cam-badge{display:inline-block;margin-top:6px;padding:5px 15px 6px;border-radius:14px;background:linear-gradient(180deg,var(--sel-bg),var(--sel-bg-2));color:var(--sel-fg);font-family:Jua,Pretendard,sans-serif;font-size:25px;line-height:1.2;letter-spacing:-.2px;box-shadow:0 0 0 3px rgba(255,216,77,.28);word-break:keep-all}
 .col-grid .grid-wrap{max-height:48vh}
 @media (min-width:820px){
   html[data-wide] .paper-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
@@ -2465,6 +2504,94 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     return hi < MAX_SEGMENTS ? hi + 1 : 0;
   }
   function nextSegForUpload(){ return nextSegForGroup(S.activeGroup); }
+  /* v39: 화면에 보여 줄 코스 슬롯 수 — 현재 홀 수(9홀마다 1코스)와 사진이 있는 마지막 코스 중 큰 값 */
+  function courseSlotCountForGroup(g){
+    var need = Math.max(1, Math.ceil(S.holeCount / 9));
+    var up = uploadedSegsFor(g);
+    var hi = up.length ? up[up.length - 1] : 0;
+    return Math.min(MAX_SEGMENTS, Math.max(need, hi, 1));
+  }
+  /* v39: 잘못 올린 사진을 다른 코스로 옮기기(빈 코스) / 맞바꾸기(사진 있는 코스) */
+  function movePhotoToSeg(fromSeg, toSeg){
+    var g = S.activeGroup;
+    var G = S.groups[g];
+    fromSeg = parseInt(fromSeg, 10); toSeg = parseInt(toSeg, 10);
+    if (!G || !(fromSeg >= 1 && fromSeg <= MAX_SEGMENTS) || !(toSeg >= 1 && toSeg <= MAX_SEGMENTS) || fromSeg === toSeg) return;
+    var src = G.photos[fromSeg];
+    if (!src) return;
+    var dst = G.photos[toSeg] || null;
+    var fromCourse = courseLabel(segRange(fromSeg).start);
+    var toCourse = courseLabel(segRange(toSeg).start);
+    if (dst){
+      /* 두 코스 사진 맞바꾸기 */
+      G.photos[fromSeg] = dst; G.photos[toSeg] = src;
+      var a = lsSet(LS.groupPhoto(g, fromSeg), dst);
+      var b = lsSet(LS.groupPhoto(g, toSeg), src);
+      if (a) delete G.photoMem[fromSeg]; else G.photoMem[fromSeg] = dst;
+      if (b) delete G.photoMem[toSeg]; else G.photoMem[toSeg] = src;
+    } else {
+      /* 빈 코스로 옮기기 */
+      G.photos[toSeg] = src;
+      var ok = lsSet(LS.groupPhoto(g, toSeg), src);
+      if (ok) delete G.photoMem[toSeg]; else G.photoMem[toSeg] = src;
+      delete G.photos[fromSeg]; delete G.photoMem[fromSeg];
+      lsDel(LS.groupPhoto(g, fromSeg));
+      var r = segRange(toSeg);
+      if (S.holeCount < r.end){ S.holeCount = r.end; lsSet(LS.holeCount, S.holeCount); }
+    }
+    var after = uploadedSegsFor(g);
+    G.photoSeg = toSeg;
+    G.lastSeg = after.length ? after[after.length - 1] : 0;
+    lsSet(LS.activeSeg, toSeg);
+    if (S.lastPhotoGroup === g){
+      if (dst){
+        if (S.lastPhotoSeg === fromSeg) S.lastPhotoSeg = toSeg;
+        else if (S.lastPhotoSeg === toSeg) S.lastPhotoSeg = fromSeg;
+      } else if (S.lastPhotoSeg === fromSeg) S.lastPhotoSeg = toSeg;
+      if (!S.groups[g].photos[S.lastPhotoSeg]) findLastPhoto();
+    }
+    lsSet(LS.lastAction, 'movePhoto');
+    syncPhotoMeta();
+    refresh();
+    toast(dst
+      ? (groupLabel(g) + ' ' + fromCourse + ' ↔ ' + toCourse + ' 사진을 맞바꿨어요 · 다시 찍지 않아도 돼요')
+      : (groupLabel(g) + ' ' + fromCourse + ' 사진을 ' + toCourse + '로 옮겼어요 · 다시 찍지 않아도 돼요'), 3600);
+  }
+  function openMoveCourseSheet(fromSeg){
+    var g = S.activeGroup;
+    var G = S.groups[g];
+    if (!G || !G.photos[fromSeg]) return;
+    fromSeg = parseInt(fromSeg, 10);
+    var slotCount = courseSlotCountForGroup(g);
+    var fromCourse = courseLabel(segRange(fromSeg).start);
+    var fromLabel = segLabel(fromSeg);
+    var list = el('div', { class: 'move-list' });
+    var count = 0;
+    for (var n = 1; n <= slotCount; n++){
+      if (n === fromSeg) continue;
+      count++;
+      (function(tn){
+        var has = !!G.photos[tn];
+        var toCourse = courseLabel(segRange(tn).start);
+        list.appendChild(el('button', {
+          class: 'move-opt ' + (has ? 'swap' : 'move'), type: 'button', 'data-to': String(tn),
+          'aria-label': toCourse + ' ' + segLabel(tn) + (has ? ' 사진 있음 · 맞바꾸기' : ' 비어 있음 · 옮기기'),
+          onclick: function(){ closeSheet(); movePhotoToSeg(fromSeg, tn); }
+        },
+          el('span', { class: 'mo-main', text: (has ? '🔄 ' : '➡️ ') + segLabel(tn) }),
+          el('span', { class: 'mo-sub', text: has ? '사진 있음 · 두 코스 사진을 맞바꿔요' : '비어 있음 · 이 코스로 옮겨요' })
+        ));
+      })(n);
+    }
+    if (!count) list.appendChild(el('p', { class: 'seg-pick-sub', text: '옮길 수 있는 다른 코스가 없어요. 홀 수를 늘리면 옮길 코스가 생겨요.' }));
+    var node = el('div', null,
+      el('div', { class: 'seg-pick-title', text: '🔄 ' + groupLabel(g) + ' ' + fromCourse + ' 사진 옮기기' }),
+      el('p', { class: 'seg-pick-sub', text: fromLabel + '에 올린 사진을 어느 코스로 옮길까요? 사진이 있는 코스를 고르면 두 코스 사진을 맞바꿔요.' }),
+      list,
+      el('button', { class: 'btn wide move-cancel', type: 'button', onclick: closeSheet }, '닫기')
+    );
+    openSheet(node, { center: true, light: S.tab === 'paper' });
+  }
   function setActiveGroup(g){
     g = clamp(parseInt(g, 10) || 1, 1, S.groupCount);
     S.activeGroup = g;
@@ -2541,7 +2668,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
   var camReqId = 0;
 
   function camTargetText(grp, seg){
-    return (S.groupCount > 1 ? groupLabel(grp) + ' · ' : '') + segLabel(seg) + ' 종이 스코어카드';
+    return groupLabel(grp) + ' · ' + segLabel(seg);
   }
   function stopCameraStream(){
     if (camStream){
@@ -2646,8 +2773,8 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     var stage = el('div', { class: 'cam-stage' }, video, loading);
     var wrap = el('div', { class: 'cam-wrap' },
       el('div', { class: 'cam-head' },
-        el('div', { class: 'cam-title', text: '📷 종이 스코어카드 찍기' }),
-        el('div', { class: 'cam-sub', text: camTargetText(grp, seg) })
+        el('div', { class: 'cam-title', text: '📷 지금 찍을 카드' }),
+        el('div', { class: 'cam-badge', text: camTargetText(grp, seg) })
       ),
       stage,
       el('p', { class: 'cam-guide', text: '종이 카드의 글씨가 또렷하게 보이도록 화면에 맞춘 뒤, 아래 초록색 [📸 찰칵 찍기] 버튼을 누르세요.' }),
@@ -2793,8 +2920,15 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
         }
       }, 80);
       var r = segRange(seg);
-      var gtxt = S.groupCount > 1 ? (groupLabel(grp) + ' ') : '';
-      toast(gtxt + segLabel(seg) + ' 사진이 올라갔어요!' + (grew ? ' ' + holeCode(r.end) + ' 홀까지 늘렸어요 ·' : '') +  ' 아래 안내대로 타수를 적어 주세요' + (saved ? '' : ' (사진이 커서 이번 화면에만 보여요)'), 5000);
+      var needAfter = Math.max(1, Math.ceil(S.holeCount / 9));
+      var nseg = nextSegForGroup(grp);
+      var uploadMsg = groupLabel(grp) + ' ' + courseLabel(r.start) + ' 저장 완료! ';
+      if (nseg && nseg <= needAfter) uploadMsg += '다음은 ' + segLabel(nseg) + '를 찍으세요';
+      else uploadMsg += S.holeCount + '홀 사진이 모두 올라갔어요';
+      if (grew) uploadMsg += ' (' + holeCode(r.end) + '홀까지 늘렸어요)';
+      if (!$('fileCamera')) uploadMsg += ' · \'📸 사진 읽어서 자동 입력\'을 눌러 주세요';
+      if (!saved) uploadMsg += ' (사진이 커서 이번 화면에만 보여요)';
+      toast(uploadMsg, 5600);
     }).catch(function(){
       toast('사진을 읽지 못했어요. 다른 사진으로 해보세요.');
     });
@@ -3824,25 +3958,52 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
 
     var cols = el('div', { class: 'paper-cols' });
     var colPhoto = el('div', { class: 'col-photo' });
+    var isMini = !$('fileCamera');
 
+    /* v39: 코스별 사진 슬롯(항상 표시) · 지금 보고 찍을 카드 배지 */
     var segs = uploadedSegsFor(grp);
-    if (segs.length){
-      var curSeg = G.photoSeg;
-      if (!G.photos[curSeg]) curSeg = segs[0];
-      /* 올린 9홀 사진 탭: 1~9홀 사진, 10~18홀 사진 … */
-      var pills = el('div', { class: 'seg-pills', role: 'tablist', 'aria-label': gTxt + '올린 코스 사진 고르기' });
-      segs.forEach(function(n){
-        pills.appendChild(el('button', {
-          class: 'seg-pill' + (n === curSeg ? ' on' : ''),
-          type: 'button', role: 'tab', 'aria-selected': n === curSeg ? 'true' : 'false',
+    var slotCount = courseSlotCountForGroup(grp);
+    var selSeg = parseInt(G.photoSeg, 10);
+    if (!(selSeg >= 1 && selSeg <= MAX_SEGMENTS)) selSeg = 1;
+    if (selSeg > slotCount) selSeg = segs.length ? segs[0] : 1;
+    if (G.photoSeg !== selSeg){ G.photoSeg = selSeg; lsSet(LS.activeSeg, selSeg); }
+    var curPhoto = G.photos[selSeg] || null;
+    var selLabel = segLabel(selSeg);
+    var selCourse = courseLabel(segRange(selSeg).start);
+    var cardBadge = groupLabel(grp) + ' · ' + selLabel;
+
+    colPhoto.appendChild(el('div', { class: 'photo-badge' + (curPhoto ? '' : ' is-empty') },
+      el('div', { class: 'pb-main', text: cardBadge }),
+      el('div', { class: 'pb-sub', text: curPhoto ? '이 코스 사진이 올라가 있어요' : '아직 사진이 없어요 · 아래에서 찍어 주세요' })
+    ));
+
+    var slotRow = el('div', { class: 'course-slots', role: 'tablist', 'aria-label': groupLabel(grp) + ' 코스 사진 슬롯' });
+    for (var sl = 1; sl <= slotCount; sl++){
+      (function(n){
+        var has = !!G.photos[n];
+        var on = n === selSeg;
+        var r = segRange(n);
+        var cLbl = courseLabel(r.start);
+        var cSub = '(' + holeCode(r.start) + '~' + holeCode(r.end) + ')';
+        slotRow.appendChild(el('button', {
+          class: 'course-slot ' + (has ? 'has' : 'empty') + (on ? ' on' : ''),
+          type: 'button', role: 'tab', 'aria-selected': on ? 'true' : 'false',
+          'data-seg': String(n),
+          'aria-label': cLbl + ' ' + cSub + (has ? ' 사진 있음 · 누르면 보기' : ' 사진 없음 · 누르면 이 코스 찍기'),
           onclick: function(){ setActiveSeg(n); refresh(); }
-        }, segLabel(n)));
-      });
-      colPhoto.appendChild(pills);
-      colPhoto.appendChild(el('div', { class: 'photo-frame' },
-        el('img', { class: 'photo-img', src: G.photos[curSeg], alt: '종이 스코어카드 ' + gTxt + segLabel(curSeg) + ' 사진', onclick: openPhotoViewer })
-      ));
-      colPhoto.appendChild(el('div', { class: 'paper-guide' },
+        },
+          el('span', { class: 'cs-main', text: (has ? '✓ ' : '📷 ') + cLbl }),
+          el('span', { class: 'cs-sub', text: cSub })
+        ));
+      })(sl);
+    }
+    colPhoto.appendChild(slotRow);
+
+    var nextNeeded = 0;
+    for (var sn = 1; sn <= slotCount; sn++){ if (!G.photos[sn]){ nextNeeded = sn; break; } }
+
+    function paperGuideNode(){
+      return el('div', { class: 'paper-guide' },
         el('div', { class: 'paper-guide-head', text: '📸 사진이 올라갔어요! 이렇게 하세요' }),
         el('div', { class: 'paper-guide-steps' },
           el('div', { class: 'paper-step' }, el('b', { text: '1' }), el('span', null, '사진을 크게 보려면 \'크게 보기\'를 누르세요. 창을 닫으면 이 화면으로 돌아와요.')),
@@ -3850,29 +4011,39 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
           el('div', { class: 'paper-step' }, el('b', { text: '3' }), el('span', null, '다른 조는 위 ', el('strong', { text: '➕ 다음 조 추가' }), '로 조를 만들고 그 조 사진을 올려 똑같이 적으면 한 대회로 합쳐져요.')),
           el('div', { class: 'paper-step' }, el('b', { text: '4' }), el('span', null, '다 적으면 ', el('strong', { text: '전체 대회 순위 보기' }), '를 눌러 모든 조의 등수를 확인하세요.'))
         )
+      );
+    }
+
+    if (curPhoto){
+      colPhoto.appendChild(el('div', { class: 'photo-frame' },
+        el('img', { class: 'photo-img', src: curPhoto, alt: '종이 스코어카드 ' + groupLabel(grp) + ' ' + selLabel + ' 사진', onclick: openPhotoViewer })
       ));
-      /* 다음 9홀 사진 이어 올리기 */
-      var nextSeg = nextSegForGroup(grp);
-      if (nextSeg){
-        colPhoto.appendChild(el('div', { class: 'next-seg' },
-          el('div', { class: 'next-seg-head', text: '➕ ' + gTxt + '다음 코스 사진 추가 · ' + segLabel(nextSeg) }),
-          el('p', { class: 'next-seg-sub', text: nextSeg < segs[segs.length - 1] ? '빠진 ' + segLabel(nextSeg) + ' 사진을 다시 올리면 그 칸에 이어서 적을 수 있어요.' : (segs.length === 1 ? '나머지 코스가 적힌 종이 카드가 있으면 카메라로 찍거나 앨범에서 골라 이어서 올리세요.' : '한 장 더 올리면 ' + segLabel(nextSeg) + ' 칸이 이어서 열려요.') }),
-          el('div', { class: 'seg-pick-btns' },
-            el('button', { class: 'btn primary', type: 'button', onclick: function(){ openCameraCapture(grp, nextSeg); } }, '📷 카메라로 찍기'),
-            el('label', { class: 'btn', for: 'fileAlbum', onclick: function(){ pendingUploadGroup = grp; pendingUploadSeg = nextSeg; } }, '🖼️ 앨범에서 고르기')
-          )
-        ));
-      } else {
-        colPhoto.appendChild(el('div', { class: 'seg-done', text: '72홀(8장) 사진이 모두 올라갔어요' }));
+      if (nextNeeded){
+        colPhoto.appendChild(el('p', { class: 'slot-tip', text: '다음 차례는 ' + segLabel(nextNeeded) + ' · 위 📷 빈 칸을 누르면 바로 찍어요' }));
+      } else if (slotCount >= MAX_SEGMENTS){
+        colPhoto.appendChild(el('div', { class: 'seg-done', text: '72홀(8코스) 사진이 모두 올라갔어요' }));
       }
+      var actionSlot = el('div', { class: 'paper-action-slot', id: 'paperActionSlot' });
+      if (isMini){
+        var psBoxIn = $('paperStatic');
+        if (psBoxIn){ psBoxIn.hidden = false; actionSlot.appendChild(psBoxIn); }
+      } else {
+        actionSlot.appendChild(paperGuideNode());
+      }
+      colPhoto.appendChild(actionSlot);
 
       colPhoto.appendChild(el('div', { class: 'btnrow' },
         el('button', { class: 'btn primary wide', type: 'button', onclick: openPhotoViewer }, iconEl('camera', 18), '크게 보기'),
-        el('button', { class: 'btn wide', type: 'button', onclick: function(){ openPhotoChooser(curSeg); } }, iconEl('image', 18), '사진 바꾸기')
+        el('button', { class: 'btn wide', type: 'button', onclick: function(){ openPhotoChooser(selSeg); } }, iconEl('image', 18), '사진 바꾸기')
       ));
+      if (slotCount >= 2){
+        colPhoto.appendChild(el('div', { class: 'btnrow' },
+          el('button', { class: 'btn wide move-course-btn', type: 'button', onclick: function(){ openMoveCourseSheet(selSeg); } }, '🔄 다른 코스로 옮기기')
+        ));
+      }
       var totalPh = totalPhotoCount();
       var delRow = el('div', { class: 'seg-del-row' },
-        el('button', { class: 'btn', type: 'button', onclick: removePhoto, 'aria-label': gTxt + segLabel(curSeg) + ' 사진 한 장만 지우기' }, '이 사진만 지우기 · ' + gTxt + segLabel(curSeg))
+        el('button', { class: 'btn', type: 'button', onclick: removePhoto, 'aria-label': groupLabel(grp) + ' ' + selLabel + ' 사진 한 장만 지우기' }, '이 사진만 지우기 · ' + groupLabel(grp) + ' ' + selLabel)
       );
       if (totalPh > 1){
         delRow.appendChild(el('button', {
@@ -3883,16 +4054,31 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
         }, '사진 전체 지우기 (' + totalPh + '장)'));
       }
       colPhoto.appendChild(delRow);
-      colPhoto.appendChild(el('p', { class: 'seg-del-note', text: '‘이 사진만 지우기’는 지금 보고 있는 ' + gTxt + segLabel(curSeg) + ' 사진 한 장만 지워요. 적어 둔 타수는 그대로 남아요.' }));
+      colPhoto.appendChild(el('p', { class: 'seg-del-note', text: '‘이 사진만 지우기’는 지금 보고 있는 ' + groupLabel(grp) + ' ' + selLabel + ' 사진 한 장만 지워요. 적어 둔 타수는 그대로 남아요.' }));
     } else {
-      colPhoto.appendChild(el('div', { class: 'photo-empty' },
-        iconEl('camera', 34),
-        el('p', { text: gTxt + '종이 스코어카드를 사진으로 찍어 올려 두시면, 크게 확대해서 보면서 바로 타수를 옮겨 적으실 수 있어요. A코스 카드를 먼저 올린 뒤에는 [다음 코스 사진 추가]로 B코스 (B1~B9) 사진을 이어서 올릴 수 있어요.' }),
-        el('div', { class: 'btnrow' },
-          el('button', { class: 'btn primary wide', type: 'button', onclick: function(){ openCameraCapture(grp, 1); } }, iconEl('camera', 18), '사진 찍기'),
-          el('label', { class: 'btn wide', for: 'fileAlbum', onclick: function(){ pendingUploadGroup = grp; pendingUploadSeg = 1; } }, iconEl('image', 18), '앨범에서 고르기')
+      var firstEver = !segs.length;
+      var emptyCard = el('div', { class: 'photo-empty slot-empty' },
+        iconEl(isMini ? 'image' : 'camera', 34),
+        el('p', { class: 'se-main', text: (isMini ? '🖼️ ' : '📷 ') + cardBadge + ' 사진이 아직 없어요' }),
+        el('p', { class: 'se-sub', text: firstEver
+          ? '종이 스코어카드를 사진으로 ' + (isMini ? '올리면' : '찍어 올리면') + ' 크게 보면서 바로 타수를 옮겨 적을 수 있어요. A코스부터 차례대로 찍지 않아도 위 코스 칸을 눌러 원하는 코스부터 찍을 수 있어요.'
+          : selCourse + ' 카드가 적힌 종이를 ' + (isMini ? '골라 주세요.' : '찍거나 앨범에서 골라 주세요.') }),
+        el('div', { class: 'seg-pick-btns' },
+          isMini ? null : el('button', { class: 'btn primary', type: 'button', onclick: function(){ openCameraCapture(grp, selSeg); } }, '📷 ' + selCourse + ' 사진 찍기'),
+          el('label', { class: 'btn' + (isMini ? ' primary' : ''), for: 'fileAlbum', onclick: function(){ pendingUploadGroup = grp; pendingUploadSeg = selSeg; } }, '🖼️ 앨범에서 고르기')
         )
-      ));
+      );
+      if (isMini) emptyCard.appendChild(el('p', { class: 'pe-hint', text: '폰 기본 카메라로 먼저 찍은 뒤 \'앨범에서 고르기\'로 골라 주세요. 또는 이 채팅창 카메라로 찍어 똘똘아에게 보내 주세요.' }));
+      colPhoto.appendChild(emptyCard);
+      if (isMini && segs.length){
+        var psBoxEmpty = $('paperStatic');
+        if (psBoxEmpty){
+          var actionSlotE = el('div', { class: 'paper-action-slot', id: 'paperActionSlot' });
+          psBoxEmpty.hidden = false;
+          actionSlotE.appendChild(psBoxEmpty);
+          colPhoto.appendChild(actionSlotE);
+        }
+      }
     }
     cols.appendChild(colPhoto);
 
