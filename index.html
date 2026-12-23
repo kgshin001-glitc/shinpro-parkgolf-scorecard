@@ -2575,7 +2575,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
         var toCourse = courseLabel(segRange(tn).start);
         list.appendChild(el('button', {
           class: 'move-opt ' + (has ? 'swap' : 'move'), type: 'button', 'data-to': String(tn),
-          'aria-label': toCourse + ' ' + segLabel(tn) + (has ? ' 사진 있음 · 맞바꾸기' : ' 비어 있음 · 옮기기'),
+          'aria-label': segLabel(tn) + (has ? ' 사진 있음 · 맞바꾸기' : ' 비어 있음 · 옮기기'),
           onclick: function(){ closeSheet(); movePhotoToSeg(fromSeg, tn); }
         },
           el('span', { class: 'mo-main', text: (has ? '🔄 ' : '➡️ ') + segLabel(tn) }),
