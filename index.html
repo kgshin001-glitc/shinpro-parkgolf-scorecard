@@ -7,12 +7,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="신프로 스코어카드">
-<meta name="application-name" content="신프로 스코어카드">
+<meta name="apple-mobile-web-app-title" content="I♥파크골프">
+<meta name="application-name" content="아이러브 파크골프">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>신프로 스코어카드</title>
+<title>아이러브 파크골프</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -55,10 +55,13 @@ h1,h2,h3{margin:0}
 
 /* ---------- header ---------- */
 .top{display:flex;align-items:center;gap:10px;padding:10px 0 8px}
-.brand-mark{flex:0 0 auto;width:42px;height:42px;border-radius:14px;background:var(--deep);color:var(--on-deep);display:grid;place-items:center;box-shadow:var(--shadow)}
+.brand-mark{flex:0 0 auto;width:42px;height:42px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);overflow:hidden;box-sizing:border-box;border:1px solid var(--line)}
+img.brand-mark{display:block;object-fit:cover;padding:0}
 .brand-text{min-width:0}
 .brand-text h1{font-family:Jua,Pretendard,sans-serif;font-size:clamp(19px,5vw,23px);line-height:1.2;letter-spacing:-.3px;font-weight:400;word-break:keep-all}
 .tagline{margin:3px 0 0;font-size:14.5px;color:var(--muted);letter-spacing:-.1px;line-height:1.35;word-break:keep-all}
+.tagline .tg-by,.tagline .tg-rest{white-space:nowrap}
+@media (max-width:440px){ .tagline .tg-by{display:block} .tagline .tg-sep{display:none} }
 
 /* ---------- generic ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
@@ -972,10 +975,10 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand-mark" id="brandMark" aria-hidden="true"></div>
+    <img class="brand-mark" id="brandMark" src="icon-192.png" alt="아이러브 파크골프 로고" width="42" height="42">
     <div class="brand-text">
-      <h1>신프로 아카데미 파크골프 스코어카드</h1>
-      <p class="tagline">9~72홀 · 인원 제한 없음 · 상담 <a class="tel-a" href="tel:01090947247">010-9094-7247</a></p>
+      <h1>아이러브 파크골프</h1>
+      <p class="tagline"><span class="tg-by">by 신프로 아카데미</span><span class="tg-sep"> · </span><span class="tg-rest">인원 제한 없음 · <a class="tel-a" href="tel:01090947247">010-9094-7247</a></span></p>
     </div>
   </header>
   <div id="academyStatic" hidden>
@@ -2818,7 +2821,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
   }
   function installGuideText(env){
     var lines = [];
-    lines.push('📲 신프로 스코어카드 — 내 폰 바탕화면에 앱 깔기');
+    lines.push('📲 아이러브 파크골프 — 내 폰 바탕화면에 앱 깔기');
     lines.push('');
     if (env.kakao){
       lines.push('※ 지금 카카오톡 안에서 열려 있어 바로 깔리지 않아요.');
@@ -4284,7 +4287,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     g.fillText('신프로 아카데미', 286, 178);
     g.fillStyle = gold2;
     g.font = '400 31px Pretendard, sans-serif';
-    g.fillText('파크골프 스코어카드', 288, 228);
+    g.fillText('아이러브 파크골프', 288, 228);
     g.fillStyle = 'rgba(246,241,228,.72)';
     g.font = '400 26px Pretendard, sans-serif';
     g.fillText(fmtDateDots(roundDateISO()) + ' · ' + S.holeCount + '홀 · ' + (S.groupCount > 1 ? S.groupCount + '개 조 ' : '') + S.playerCount + '명 · 파 ' + totalPar(), 288, 288);
@@ -4370,7 +4373,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     g.fillText('총타수가 같으면 백카운터(마지막 9홀부터) → 연장자 순으로 순위를 정합니다', W / 2, H - 120);
     g.fillStyle = gold;
     g.font = '400 27px Pretendard, sans-serif';
-    g.fillText('신프로 아카데미 · 파크골프 스코어카드', W / 2, H - 70);
+    g.fillText('신프로 아카데미 · 아이러브 파크골프', W / 2, H - 70);
     g.textAlign = 'left';
 
     try { return c.toDataURL('image/png'); } catch (e) { return null; }
@@ -4399,7 +4402,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
   /* ================= views ================= */
   function renderHeader(){
     var bm = $('brandMark');
-    if (!bm.firstChild) bm.appendChild(iconEl('flag', 24));
+    if (bm && bm.tagName !== 'IMG' && !bm.firstChild) bm.appendChild(iconEl('flag', 24));
   }
 
   function switchTab(id){
@@ -4972,7 +4975,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
         onclick: function(){
           var txt = resultText();
           if (navigator.share) {
-            navigator.share({ title: '신프로 아카데미 파크골프 스코어카드', text: txt }).catch(function(){});
+            navigator.share({ title: '아이러브 파크골프', text: txt }).catch(function(){});
           } else {
             doCopyResult();
           }
@@ -5724,7 +5727,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     return ta ? String(ta.value || '').replace(/\s+$/, '') : '';
   }
   function feedbackMessage(){
-    var lines = ['[신프로 스코어카드 건의 · 수정요청]'];
+    var lines = ['[아이러브 파크골프 건의 · 수정요청]'];
     if (feedbackKind) lines.push('구분: ' + feedbackKind);
     var t = feedbackText();
     if (t) lines.push('내용: ' + t);
@@ -5803,7 +5806,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
   }
   function shareFeedbackPhoto(){
     if (!feedbackPhoto) return;
-    var payload = { title: '[신프로 스코어카드 수정요청]', text: feedbackMessage(), files: [feedbackPhoto] };
+    var payload = { title: '[아이러브 파크골프 수정요청]', text: feedbackMessage(), files: [feedbackPhoto] };
     try {
       navigator.share(payload).then(function(){
         toast('공유 창을 열었어요 · 카톡이나 문자로 보내 주세요', 2600);
