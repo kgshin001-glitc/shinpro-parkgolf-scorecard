@@ -698,6 +698,34 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
 .ig-closebtn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 12px;border-radius:15px;border:0;background:var(--grass);color:#fbfff8;font-size:20px;font-weight:900}
 .ig-copybtn:active,.ig-closebtn:active{transform:translateY(1px)}
 
+/* ---------- v43: 파트너 · 지역 안내 (입점·협찬 배너) ---------- */
+.partner-sec{margin-top:16px}
+.partner-title{font-family:Jua,Pretendard,sans-serif;font-size:19.5px;font-weight:400;line-height:1.25;color:var(--text);margin:0 2px 9px;word-break:keep-all}
+.partner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.partner-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;width:100%;min-width:0;min-height:106px;padding:13px 12px;border-radius:16px;border:1.5px solid var(--line-2);background:var(--card);color:var(--text);font-family:inherit;text-align:left;text-decoration:none;box-shadow:var(--shadow);word-break:keep-all}
+.partner-card:active{transform:scale(.98);border-color:var(--grass)}
+.partner-card .pc-title{font-family:Jua,Pretendard,sans-serif;font-size:18px;font-weight:400;line-height:1.3;color:var(--text)}
+.partner-card .pc-emoji{display:block;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:24px;line-height:1;margin-bottom:3px}
+.partner-card .pc-sub{margin-top:auto;font-size:15px;font-weight:800;line-height:1.3;color:var(--grass)}
+.partner-card .pc-sub.link{color:var(--muted);font-weight:700;font-size:14.5px}
+.partner-card.ad{border-color:#d9a92f;background:linear-gradient(180deg,#fff7dc 0%,#f6df9a 100%);box-shadow:0 2px 0 rgba(0,0,0,.07),0 10px 18px -12px rgba(120,84,0,.5)}
+.partner-card.ad .pc-title{color:#3a2a05}
+.partner-card.ad .pc-sub{color:#7a5200}
+@media (prefers-color-scheme:dark){
+  .partner-card.ad{border-color:#d9a92f;background:linear-gradient(180deg,#3e3212 0%,#2b230c 100%)}
+  .partner-card.ad .pc-title{color:#ffe9a8}
+  .partner-card.ad .pc-sub{color:#f2cf70}
+}
+.partner-sheet .kp-sub{word-break:keep-all}
+.partner-sheet-line{margin:12px 0 0;padding:12px 13px;border-radius:14px;background:var(--card-2);border:1.5px solid var(--line);font-size:16.5px;font-weight:700;line-height:1.55;color:var(--text);word-break:keep-all}
+.partner-sheet-btns{display:grid;gap:9px;margin-top:12px}
+.partner-call,.partner-sms{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:60px;padding:10px 12px;border-radius:16px;text-decoration:none;font-size:18.5px;font-weight:900;letter-spacing:-.01em;line-height:1.25;text-align:center;word-break:keep-all}
+.partner-call{border:2px solid #fff3c4;background:linear-gradient(135deg,#ffd166,#f4b942);color:#163020;box-shadow:0 2px 0 rgba(0,0,0,.14),0 10px 18px -12px rgba(0,0,0,.45)}
+.partner-sms{border:2px solid var(--deep);background:var(--deep);color:var(--on-deep)}
+.partner-call:active,.partner-sms:active{transform:translateY(1px)}
+.partner-closebtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:10px;padding:8px 12px;border-radius:15px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;font-size:18.5px;font-weight:800}
+.partner-closebtn:active{transform:translateY(1px);background:var(--card-3)}
+
 </style>
 </head>
 <body>
@@ -827,6 +855,24 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       </div>
       <p class="hint">교육안내 페이지와 블로그·카페는 인터넷에 연결되어 있을 때 열립니다.</p>
     </section>
+  </div>
+  <div id="partnerRoot"></div>
+  <div id="partnerSheetHost" hidden>
+    <div id="partnerSheetBody" class="partner-sheet">
+      <div class="kp-head">
+        <div class="kp-namebox">
+          <div class="kp-title" id="partnerSheetTitle">📢 광고 · 협찬 문의</div>
+          <div class="kp-sub" id="partnerSheetSub">파트너 · 지역 안내</div>
+        </div>
+        <button class="kp-close" type="button" data-partner-close>닫기</button>
+      </div>
+      <p class="partner-sheet-line">스크린 파크골프장 · 파크골프 용품·채 · 구장 근처 맛집처럼 파크골프를 즐기는 분들에게 도움이 되는 업체라면 어디든 입점·광고·협찬을 받고 있어요.</p>
+      <div class="partner-sheet-btns">
+        <a class="partner-call" href="tel:010-9094-7247" aria-label="전화 문의 010-9094-7247">📞 전화 문의 010-9094-7247</a>
+        <a class="partner-sms" href="sms:010-2752-0049" aria-label="문자 문의 010-2752-0049">💬 문자 문의 010-2752-0049</a>
+      </div>
+      <button class="partner-closebtn" type="button" data-partner-close>닫기</button>
+    </div>
   </div>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="화면 이동"></nav>
@@ -4451,6 +4497,79 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     syncSms();
   }
 
+  /* ================= v43: 파트너 · 지역 안내 (입점·협찬 배너) ================= */
+  /* 업체가 들어오면 그 칸의 name(상호) · desc(한 줄 설명) · link(주소)만 바꾸면 카드가 바로 바뀝니다.
+     · name이 비어 있으면 title이, desc가 비어 있으면 '입점 · 협찬 모집중'이 보여요.
+     · link가 있으면 카드를 누를 때 새 창에서 그 주소가 열리고, 없으면 광고·협찬 문의 시트가 열려요. */
+  var PARTNER_SLOTS = [
+    { id: 'screen', emoji: '🏟️', title: '스크린 파크골프장', name: '', desc: '입점 · 협찬 모집중', link: '' },
+    { id: 'gear',   emoji: '⛳', title: '파크골프 용품 · 채', name: '', desc: '입점 · 협찬 모집중', link: '' },
+    { id: 'food',   emoji: '🍽️', title: '구장 근처 맛집', name: '', desc: '입점 · 협찬 모집중', link: '' },
+    { id: 'ad',     emoji: '📢', title: '광고 · 협찬 접수중', name: '', desc: '전화·문자로 바로 문의', link: '', accent: true, contact: true }
+  ];
+  var PARTNER_OPEN_STATUS = '입점 · 협찬 모집중';
+  var partnerSheetBodyNode = null;
+
+  function partnerSheetBody(){
+    if (!partnerSheetBodyNode) partnerSheetBodyNode = $('partnerSheetBody');
+    return partnerSheetBodyNode;
+  }
+
+  function openPartnerSheet(slot){
+    var body = partnerSheetBody();
+    if (!body) return;
+    var sub = body.querySelector('#partnerSheetSub');
+    if (sub) sub.textContent = (slot && !slot.contact)
+      ? (slot.emoji + ' ' + (slot.name || slot.title) + ' 자리 · 입점·협찬 문의')
+      : '스크린 파크골프장 · 용품 · 맛집 · 광고 자리';
+    openSheet(body);
+  }
+
+  function partnerCardEl(slot){
+    var hasLink = !!slot.link && !slot.contact;
+    var title = slot.name || slot.title;
+    var sub = slot.desc || PARTNER_OPEN_STATUS;
+    var attrs = {
+      class: 'partner-card' + (slot.accent ? ' ad' : ''),
+      'data-partner': slot.id,
+      'aria-label': (slot.emoji ? slot.emoji + ' ' : '') + title + ' · ' + sub + (hasLink ? ' · 새 창에서 열기' : ' · 광고·협찬 문의 안내 열기')
+    };
+    var kids = [
+      el('span', { class: 'pc-title' },
+        el('span', { class: 'pc-emoji', 'aria-hidden': 'true', text: slot.emoji }), ' ',
+        el('span', { class: 'pc-txt', text: title })),
+      el('span', { class: 'pc-sub' + (hasLink && slot.desc ? ' link' : ''), text: sub })
+    ];
+    if (hasLink){
+      attrs.href = slot.link; attrs.target = '_blank'; attrs.rel = 'noopener';
+      return el('a', attrs, kids);
+    }
+    attrs.type = 'button';
+    attrs.onclick = function(){ openPartnerSheet(slot); };
+    return el('button', attrs, kids);
+  }
+
+  function renderPartners(){
+    var root = $('partnerRoot');
+    if (!root) return;
+    clear(root);
+    var grid = el('div', { class: 'partner-grid' });
+    PARTNER_SLOTS.forEach(function(slot){ grid.appendChild(partnerCardEl(slot)); });
+    root.appendChild(el('section', { class: 'partner-sec', 'aria-labelledby': 'partnerTitle' },
+      el('h2', { class: 'partner-title', id: 'partnerTitle', text: '🤝 파트너 · 지역 안내' }),
+      grid
+    ));
+    var body = partnerSheetBody();
+    if (body){
+      var closes = body.querySelectorAll('[data-partner-close]');
+      for (var i = 0; i < closes.length; i++){
+        if (closes[i].getAttribute('data-bound')) continue;
+        closes[i].setAttribute('data-bound', '1');
+        closes[i].addEventListener('click', closeSheet);
+      }
+    }
+  }
+
   /* ================= init ================= */
   function bindInputs(){
     bindApplyForm();
@@ -4493,6 +4612,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       S.tab = hasAny ? 'record' : 'home';
     }
     bindInputs();
+    renderPartners();
     render();
   }
 
