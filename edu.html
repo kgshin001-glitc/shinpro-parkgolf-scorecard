@@ -462,7 +462,9 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
 .install-btn .ib-sub{font-size:14.5px;font-weight:700;line-height:1.35;color:rgba(27,42,14,.82);word-break:keep-all}
 .ig-kakao{margin-top:12px;padding:14px;border-radius:16px;background:#ffe2d3;border:2.5px solid #d9481f;color:#5a1a08}
 .ig-kakao-big{font-family:Jua,Pretendard,sans-serif;font-size:21px;line-height:1.35;word-break:keep-all}
-.ig-kakao-line{margin-top:6px;font-size:19px;font-weight:800;line-height:1.5;word-break:keep-all}
+.ig-kakao-line{margin-top:8px;font-size:18px;font-weight:800;line-height:1.5;word-break:keep-all}
+.ig-chromebtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:66px;margin-top:12px;padding:12px 14px;border-radius:16px;background:#1a73e8;border:2.5px solid #0b57d0;color:#fff;font-family:Jua,Pretendard,sans-serif;font-size:23px;font-weight:800;line-height:1.25;letter-spacing:-.2px;text-align:center;text-decoration:none;word-break:keep-all;box-shadow:0 3px 0 #0b57d0,0 12px 20px -12px rgba(0,0,0,.45)}
+.ig-chromebtn:active{transform:translateY(2px);box-shadow:0 1px 0 #0b57d0}
 .ig-steps{display:grid;gap:8px;margin-top:12px}
 .ig-step{padding:11px 12px;border-radius:14px;background:var(--card-2);border:1.5px solid var(--line)}
 .ig-step.mine{border-color:var(--grass);box-shadow:0 0 0 2px rgba(47,122,60,.22)}
@@ -1225,7 +1227,7 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
       steps.appendChild(el('div', { class: 'ig-step' + (isMine ? ' mine' : '') },
         el('div', { class: 'ig-step-top' },
           el('span', { class: 'ig-dev', text: s.dev }),
-          isMine ? el('span', { class: 'ig-mine-tag', text: '지금 쓰는 브라우저' }) : null
+          isMine ? el('span', { class: 'ig-mine-tag', text: env.kakao ? (mine === 'iphone' ? '사파리로 열어서 진행' : '크롬으로 열어서 진행') : '지금 쓰는 브라우저' }) : null
         ),
         el('div', { class: 'ig-line', text: s.line })
       ));
@@ -1240,7 +1242,14 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
       ),
       env.kakao ? el('div', { class: 'ig-kakao' },
         el('div', { class: 'ig-kakao-big', text: '지금 카카오톡 안에서 열려 있어 바로 깔리지 않아요.' }),
-        el('div', { class: 'ig-kakao-line', text: '화면 오른쪽 아래(또는 위) [⋮] → [다른 브라우저로 열기]를 먼저 눌러 주세요.' })
+        (env.kakao && env.android) ? el('a', {
+          class: 'ig-chromebtn',
+          href: 'intent://kgshin001-glitc.github.io/shinpro-parkgolf-scorecard/edu.html#Intent;scheme=https;package=com.android.chrome;end',
+          text: '🌐 크롬으로 바로 열기'
+        }) : null,
+        el('div', { class: 'ig-kakao-line', text: (env.kakao && env.android)
+          ? '위 버튼이 안 되면 화면 오른쪽 아래(또는 위) [⋮] → [다른 브라우저로 열기]를 눌러 주세요.'
+          : '화면 오른쪽 아래(또는 위) [⋮] → [다른 브라우저로 열기]를 먼저 눌러 주세요.' })
       ) : null,
       steps,
       el('div', { class: 'ig-actions' },

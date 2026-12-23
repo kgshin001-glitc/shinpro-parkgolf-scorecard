@@ -4,7 +4,7 @@
   "short_name": "신프로 교육안내",
   "description": "신프로 아카데미 파크골프교실 교육 안내 · 27년 교육일정표(8회 수업) · 입문·지도자·심판 과정 · 온라인 교육신청서",
   "start_url": "./edu.html",
-  "scope": "./",
+  "scope": "./edu.html",
   "display": "standalone",
   "background_color": "#0f3d24",
   "theme_color": "#0f3d24",
