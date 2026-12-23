@@ -947,6 +947,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
 .ft-btn .ft-state{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:clamp(12.5px,3.6vw,14.5px);font-weight:700;padding:1px 4px;border-radius:99px;background:var(--card-3);color:var(--muted);line-height:1.3}
 .ft-btn.on{background:linear-gradient(180deg,var(--sel-bg),var(--sel-bg-2));border-color:var(--sel-border);color:var(--sel-fg);box-shadow:0 0 0 2px var(--sel-ring)}
 .ft-btn.on .ft-state{background:#0f2417;color:#ffd84d}
+.toast.above-footer{bottom:calc(184px + env(safe-area-inset-bottom))}
 .toast.top{top:calc(10px + env(safe-area-inset-top));bottom:auto;transform:translateX(-50%) translateY(-8px)}
 .toast.top.show{transform:translateX(-50%) translateY(0)}
 /* 5) 종이 카드 정산: 📷 사진 보면서 입력(고정 미리보기) */
@@ -1849,6 +1850,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     if (!t) return;
     var kp = !!document.querySelector('.kp-grid');
     t.classList.toggle('top', kp);
+    t.classList.toggle('above-footer', !kp && !!document.querySelector('.cd-footer'));   /* 구장 상세 하단 고정 바 위로 */
   }
   function hasWakeLock(){ return !!(typeof navigator !== 'undefined' && navigator.wakeLock && navigator.wakeLock.request); }
   function hasSpeech(){ return !!(window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined'); }
