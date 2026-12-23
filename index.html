@@ -827,6 +827,74 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
 .cd-cta{width:100%;min-height:62px;margin-top:12px;font-size:19px;font-weight:900;border-radius:16px}
 .cd-foot{margin:10px 2px 0;font-size:13.5px;line-height:1.45;color:var(--muted);word-break:keep-all}
 
+/* ---------- v46: 구장 날씨 · 내 거주지 기준 판정 ---------- */
+.home-bar{margin-top:10px;padding:12px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.home-bar-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.home-bar-title{font-family:Jua,Pretendard,sans-serif;font-size:18px;line-height:1.3;color:var(--text);flex:0 0 auto}
+.home-bar-sub{font-size:14.5px;color:var(--muted);line-height:1.4;word-break:keep-all}
+.home-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.home-chip{flex:0 0 auto;min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-size:16.5px;font-weight:700;white-space:nowrap}
+.home-chip.on{background:linear-gradient(180deg,var(--sel-bg),var(--sel-bg-2));border-color:var(--sel-border);color:var(--sel-fg);font-weight:800;box-shadow:0 0 0 2px var(--sel-ring),0 2px 8px rgba(0,0,0,.28)}
+.course-sheet .home-bar{margin-top:10px;box-shadow:none;background:var(--card-2)}
+.course-sheet .home-bar-title{font-size:17px}
+.course-sheet .home-chip{min-height:44px;font-size:15.5px;padding:0 10px}
+.home-judge{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px;padding:6px 9px;border-radius:11px;border:1.5px solid var(--line-2);background:var(--card-3);line-height:1.35;word-break:keep-all}
+.home-judge .hj-k{flex:0 0 auto;font-size:13px;font-weight:800;padding:2px 6px;border-radius:99px;background:var(--deep);color:var(--gold-2)}
+.home-judge .hj-v{font-size:15px;font-weight:800;color:var(--text)}
+.home-judge.hj-good{border-color:var(--grass);background:rgba(47,122,60,.10)}
+.home-judge.hj-caution{border-color:#b8860b;background:rgba(224,181,82,.20)}
+.home-judge.hj-call{border-color:var(--line-2);background:var(--card-3)}
+.home-judge.hj-limit{border-color:var(--flag);background:rgba(207,74,38,.12)}
+@media (prefers-color-scheme:dark){
+  .home-judge.hj-good{background:rgba(63,145,73,.18)}
+  .home-judge.hj-caution{background:rgba(224,181,82,.14)}
+  .home-judge.hj-limit{background:rgba(255,122,85,.14)}
+}
+.cd-judge{margin-top:8px;padding:9px 11px;border-radius:13px;border:1.5px solid var(--line-2);background:var(--card-2);word-break:keep-all}
+.cd-judge-k{font-size:14px;font-weight:800;color:var(--muted);line-height:1.3}
+.cd-judge-v{font-size:17.5px;font-weight:900;color:var(--text);line-height:1.35;margin-top:2px}
+.cd-judge-d{margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.cd-judge.hj-good{border-color:var(--grass);background:rgba(47,122,60,.10)}
+.cd-judge.hj-caution{border-color:#b8860b;background:rgba(224,181,82,.20)}
+.cd-judge.hj-call{border-color:var(--line-2);background:var(--card-2)}
+.cd-judge.hj-limit{border-color:var(--flag);background:rgba(207,74,38,.12)}
+@media (prefers-color-scheme:dark){
+  .cd-judge.hj-good{background:rgba(63,145,73,.18)}
+  .cd-judge.hj-caution{background:rgba(224,181,82,.14)}
+  .cd-judge.hj-limit{background:rgba(255,122,85,.14)}
+}
+.cd-judge.hint{border-style:dashed;font-size:15px;font-weight:700;line-height:1.45;color:var(--muted)}
+.cd-maprow.three{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr)}
+.cd-maprow.three .cd-map-btn{font-size:clamp(13.5px,3.85vw,15.5px);padding:6px 3px;letter-spacing:-.3px}
+.cd-map-btn.cd-wx-btn{border-color:var(--gold);background:var(--card);color:var(--text)}
+.wx-card{border:1.5px solid var(--line);border-radius:16px;background:var(--card-2);padding:12px}
+.wx-loading{font-size:16px;color:var(--muted);text-align:center;padding:8px 0;line-height:1.5}
+.wx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wx-badge{display:inline-flex;align-items:center;padding:7px 11px;border-radius:12px;font-size:17px;font-weight:900;line-height:1.25;word-break:keep-all}
+.wx-badge.good{background:rgba(47,122,60,.14);color:#1f5a2a;border:1.5px solid var(--grass)}
+.wx-badge.caution{background:rgba(224,181,82,.25);color:#6a4b00;border:1.5px solid #b8860b}
+.wx-badge.bad{background:rgba(207,74,38,.14);color:var(--flag);border:1.5px solid rgba(207,74,38,.55)}
+@media (prefers-color-scheme:dark){
+  .wx-badge.good{color:#9fe0a8}
+  .wx-badge.caution{color:#f0d287}
+  .wx-badge.bad{color:#ff9a7d}
+}
+.wx-cond{font-size:16.5px;font-weight:800;color:var(--text)}
+.wx-why{margin-top:5px;font-size:14.5px;color:var(--muted);line-height:1.4;word-break:keep-all}
+.wx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}
+.wx-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 9px;min-width:0}
+.wx-k{display:block;font-size:13.5px;font-weight:800;color:var(--muted);line-height:1.25}
+.wx-v{display:block;margin-top:1px;font-size:18px;font-weight:900;color:var(--text);line-height:1.3;word-break:keep-all}
+.wx-item.pm .wx-v{font-size:16px}
+.wx-vs{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.3;word-break:keep-all}
+.wx-gear{margin-top:9px;padding:10px 11px;border-radius:12px;background:var(--deep);color:var(--on-deep)}
+.wx-gear-k{font-size:15px;font-weight:900;color:var(--gold-2);line-height:1.3}
+.wx-gear-v{margin-top:3px;font-size:16px;line-height:1.5;word-break:keep-all}
+.wx-foot{margin-top:8px;font-size:13px;line-height:1.4;color:var(--muted);word-break:keep-all}
+.wx-fail{font-size:16px;line-height:1.5;color:var(--text);word-break:keep-all}
+.wx-fail-btn{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:9px;padding:6px 10px;border-radius:14px;border:1.5px solid var(--gold);background:var(--card);color:var(--text);font-size:17px;font-weight:800;text-decoration:none;white-space:nowrap}
+.wx-fail-btn:active{transform:scale(.985);background:var(--card-3)}
+
 </style>
 </head>
 <body>
@@ -1135,7 +1203,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
   }
   /* v45: 1단계 25개 구장(안산 · 대부도·선재도 · 시흥 · 부천 · 화성 · 인천 주요) — 2026-12-24 조사 기준.
      공식 자료로 확인되지 않은 값은 화면에서 '미확인 (구장 전화 확인 권장)'으로 표시한다. */
-  var COURSES = [{"id":"ansan-singil","region":"ansan","name":"신길공원 파크골프장","search":"신길공원 파크골프장","district":"단원구","addr":"경기도 안산시 단원구 중앙대로 114 (신길공원 내, 신길동 1748)","operator":"안산도시공사","holes":18,"roundHoles":18,"comp":"A코스 9홀 + B코스 9홀 (부지 11,098㎡, 2024년 준공)","phone":"031-481-4998","phoneAlt":"","feeShort":"관내 1,000원·관외 2,000원/팀","badge":"","badgeKind":"","badgeNote":"","access":"개인회원 누구나 이용 가능. 팀 단위(최대 4인) 대관. 관내(안산시 주민등록 주소지, 안산시 소재 기업체 재직자·사업자)와 관외 구분. 감면 대상은 결제 시 자격 증빙 필요.","resMethod":"안산도시공사 통합대관 사이트(service.ansanuc.net) 온라인 추첨 신청 후 당첨 시 결제. 1·2차 추첨 후 잔여석은 실시간 선착순 예약, 당일 잔여석에 한해 현장 결제 가능.","resOpen":"1차(관내) 추첨 신청 매월 1일 10:00~3일 23:59 / 2차(관내·관외) 추첨 신청 매월 8일 10:00~10일 23:59 / 잔여석 실시간 예약 매월 14일 10:00~이용일 전날 23:59","resLimit":"팀대표 1명이 최대 4인까지 결제. 추첨 당첨 후 결제기간 내 미결제 시 자동 취소. 1차 탈락자는 2차에 별도 재신청 필요.","resNotes":"2026년부터 개인별 추첨에서 팀대표(4인 1팀) 추첨·결제 방식으로 변경(안산도시공사 공식블로그 2026-02-20).","hours":"매년 4월~12월 운영(동절기 휴장). 1부 08:00~11:00, 2부 11:15~14:15, 3부 14:30~17:30 (부별 15분 휴게, 부별 정원 72명).","hoursDetail":"2026년 9월 1일부터 1부 08:00~11:00 / 2부 11:15~14:15 / 3부 14:30~17:30 적용. 하절기(7~8월)에는 1부 07:30 시작 등 별도 시간표 운영.","closed":"매월 첫째 주 화요일(시설점검), 추석 연휴, 동절기(1~3월). 기상·잔디 관리에 따른 임시 휴장 가능.","roundLimit":"1개 회차 3시간. 1팀 최대 4명.","fee":"연습사용료 1회 1팀(최대 4인) 기준: 관내 1,000원 / 관외 2,000원 (평일·주말·공휴일 동일). 장비 대여 1,000원(1회).","feeDetail":"2025-09-19 「안산시 체육시설 관리운영 조례」 개정 반영. 행사 전용 사용(체육경기·행사): 주간 평일 25,000원·주말 40,000원 / 야간 평일 40,000원·주말 60,000원.","nonresident":"관외 이용 가능(2차 추첨부터 신청). 관외 연습사용료 2,000원.","discounts":"50%: 장애인·활동보조인 1명, 수급자, 보훈대상자 / 40%: 어린이, 노인(65세 이상 결제 시) / 30%: 청소년, 군인. 감면은 하나만 적용, 장비 대여료는 감면 제외.","hole":{"status":"미공개","note":"공식 안내도/홀별 파·거리 표 없음. 미확인 (구장 전화 확인 권장)"},"aliases":["신길파크골프장","안산신길파크골프장","신길공원파크골프장"],"unconfirmed":["홀별 파·거리(공식 미공개)","하절기(7~8월) 시간표 상세","2027년 운영 종료일·개장일(공식 공지 미확인)"]},{"id":"ansan-neongan-disabled","region":"ansan","name":"안산시 장애인 전용 파크골프장 (능안운동장)","search":"능안운동장 파크골프장","district":"단원구","addr":"경기도 안산시 단원구 능안로 39-26 (능안운동장 내 장애인론볼경기장 옆, 목내동)","operator":"안산시장애인체육회","holes":9,"roundHoles":9,"comp":"9홀 (약 2,700㎡, 2022-09-21 개장)","phone":"031-481-8713","phoneAlt":"","feeShort":"무료(관내 장애인)","badge":"장애인 전용","badgeKind":"limit","badgeNote":"안산시 관내 장애인 전용 구장이에요(보호자 1인 포함 무료). 일반 시민 이용 대상은 아니에요.","access":"안산시 관내 장애인 전용(보호자 1인 포함 무료 이용). 안산시장애인체육회 홈페이지 접수 또는 전화 사전 예약, 선착순 예약제. 휠체어 장애인 무료 차량운행 서비스 제공.","resMethod":"안산시장애인체육회 홈페이지 온라인 접수 또는 전화(031-481-8713) 사전 예약","resOpen":"미확인 (구장 전화 확인 권장)","resLimit":"선착순 예약제","resNotes":"일반 시민 이용 대상 아님.","hours":"미확인 (구장 전화 확인 권장) — 비공식 집계로 4~12월 09:30~17:00, 토·일 휴무, 12~3월 잔디 생육 휴장 안내가 있으나 공식 공지 미확인.","hoursDetail":"미확인","closed":"주말·공휴일 휴관(2022년 개장 보도 기준). 겨울철 휴장 여부 공식 확인 필요.","roundLimit":"미확인","fee":"무료(안산시 관내 장애인, 보호자 1인 포함)","feeDetail":"","nonresident":"안산시 관외 장애인 이용 여부 미확인","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장). 비공식 집계에 9홀·파33·총 560m·파3 4개/파4 4개/파5 1개 안내가 있으나 공식 근거 미확인."},"aliases":["안산시장애인 파크골프장","능안운동장 파크골프장"],"unconfirmed":["현행 운영시간·휴장일","온라인 예약 오픈 시점","관외 장애인 이용 가능 여부","홀별 파·거리"]},{"id":"daebudo-resort","region":"daebudo","name":"대부도파크골프리조트","search":"대부도파크골프리조트","district":"안산시 단원구 대부도","addr":"경기도 안산시 단원구 선감동 683-61","operator":"주식회사 대부도파크골프리조트(민간)","holes":64,"roundHoles":36,"comp":"홈페이지 명칭 '64홀의 대부도파크골프리조트'(공용코스 36홀 + 펜션시티 관련 18홀 + 공용 이벤트 코스 10홀 등으로 소개). 예약 화면의 1회 이용(3시간 15분)은 36홀 기준으로 안내됨.","phone":"1644-3655","phoneAlt":"","feeShort":"1인 15,000원","badge":"","badgeKind":"","badgeNote":"","access":"민간 유료 구장으로 거주지 제한 없음(누구나 이용 가능). 예약자 이름·휴대전화번호·이용 인원 입력 후 결제.","resMethod":"공식 홈페이지(dparkgolf.com) 실시간 예약 또는 전화(1644-3655) 예약. 신용카드·무통장입금·회원권·적립금 결제.","resOpen":"날짜별 1부·2부·3부 잔여석 실시간 공개(예약 달력). 정확한 오픈 시점 규칙은 공식 안내 미확인","resLimit":"회차별 정원 180명. 평일 이용일 4일 전까지, 주말 이용일 7일 전까지 취소 가능. 이후 30% 위약금, 당일 100% 위약금.","resNotes":"출발 20분 전 스타트 지점 대기 안내가 있음(비공식 정리 인용).","hours":"현재(2026-12) 3부제: 1부 07:45~11:00 / 2부 11:00~14:15 / 3부 14:15~17:15. 회차별 정원 180명. 월별로 시간이 바뀔 수 있음.","hoursDetail":"1회 약 3시간 라운딩 + 15분 교대 시간.","closed":"공식 정기 휴장일 미확인(예약 달력에 월요일 포함 운영 회차 표시됨). 기상·시설 사정에 따른 임시 제한 가능.","roundLimit":"회차당 3시간 15분(라운딩 약 3시간).","fee":"일반 이용 1인 15,000원(2026-12 예약 화면). 거주지·요일 구분 없음(공식 안내 기준).","feeDetail":"카드 결제 시 2%, 무통장입금 시 3% 적립금. 적립금은 10,000원 이상부터 결제금액 최대 90% 사용 가능. 단체 전체 대관·대회는 별도 협의.","nonresident":"거주지 제한 없음(민간 구장).","discounts":"공식 감면 안내 미확인","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장). 홈페이지에 홀별 파·거리 표기 확인되지 않음."},"aliases":["대부도 파크골프장","대부파크골프리조트"],"unconfirmed":["정기 휴장일","예약 오픈 규칙(며칠 전 몇 시)","홀별 파·거리","64홀 중 일반 예약 시 실제 이용 가능 코스 범위(36홀 기준으로 안내됨)"]},{"id":"daebudo-badahyanggi","region":"daebudo","name":"대부바다향기테마파크 파크골프 코스","search":"대부바다향기테마파크","district":"안산시 단원구 대부도","addr":"경기도 안산시 단원구 대부황금로 1480-7 일대 (대부바다향기테마파크 내, 대부북동)","operator":"공식 운영 주체 미확인(지역 동호인 자율 이용·협회 밴드 공지 성격으로 보도됨)","holes":18,"roundHoles":18,"comp":"A·B코스 각 9홀, 총 18홀로 소개되나 지자체 공식 시설 등록 없음","phone":"1899-1720","phoneAlt":"대부도관광안내소","feeShort":"미확인","badge":"비공식 코스 주의","badgeKind":"warn","badgeNote":"지자체 공식 파크골프장으로 등록되지 않은 자율 이용 코스예요. 안산시 공약사업 자료에 “대부도 테마파크 내 잔디공원은 체육시설 목적으로 사용 불가함”이라고 명시되어 있어요. 요금·운영·예약은 공식 확인 전까지 단정하지 않았어요.","access":"지자체 공식 파크골프장으로 등록된 시설이 아님. 안산시 공약사업 자료에 '대부도 테마파크 내 잔디공원은 체육시설 목적으로 사용 불가함'이라고 명시. 현장 자율 이용 형태로 보도됨. 외지인 이용 조건 공식 미확인.","resMethod":"공식 예약 체계 미확인(현장 이용 중심으로 소개됨)","resOpen":"미확인 (구장 전화 확인 권장)","resLimit":"미확인","resNotes":"공식 구장이 아니므로 앱에서 예약 안내를 단정하지 말 것.","hours":"미확인 (구장 전화 확인 권장) — 테마파크는 연중 상시 개방으로 안내되나 파크골프 코스 운영시간은 공식 자료 없음.","hoursDetail":"미확인","closed":"미확인","roundLimit":"미확인","fee":"미확인 (구장 전화 확인 권장). 다수 민간 자료는 무료로 소개하나 공식 근거 없음.","feeDetail":"","nonresident":"미확인 (구장 전화 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장). 민간 사이트에 A/B코스 홀별 거리·파 표가 있으나 공식 근거 아님."},"aliases":["대부도파크골프장","대부바다향기테마파크 파크골프장"],"unconfirmed":["공식 시설명·운영 주체","운영시간·휴장일","요금","예약 방법","외지인 이용 가능 여부","홀별 파·거리"]},{"id":"seonjaedo","region":"daebudo","name":"선재도 파크골프장","search":"선재도 파크골프장","district":"인천시 옹진군 영흥면 선재도","addr":"인천광역시 옹진군 영흥면 선재리 일원","operator":"주식회사 대형디앤씨(민간투자) — 옹진군과 2026-03-11 지역상생발전 업무협약","holes":36,"roundHoles":36,"comp":"36홀 규모로 조성(2026년 하반기 준공 목표). 현재 운영 중 코스 구성·홀 수 공식 확인 필요.","phone":"","phoneAlt":"","feeShort":"미확인","badge":"","badgeKind":"","badgeNote":"","access":"민간 투자 시설로 완공 후 지역 주민과 관광객 모두 이용 가능한 생활체육 공간으로 활용 예정(옹진군 보도자료). 현재 운영 조건·요금 공식 미확인.","resMethod":"미확인 (구장 전화 확인 권장)","resOpen":"미확인 (구장 전화 확인 권장)","resLimit":"미확인","resNotes":"민간 시설이므로 공공 구장 예약 체계와 별개일 것으로 추정되나 확인 필요.","hours":"미확인 (구장 전화 확인 권장)","hoursDetail":"미확인","closed":"미확인","roundLimit":"미확인","fee":"미확인 (구장 전화 확인 권장)","feeDetail":"","nonresident":"미확인 (구장 전화 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["선재도 파크골프장(36홀, 조성 중/운영)"],"unconfirmed":["현재 운영 여부·개장일","운영시간·휴장일","요금","예약 방법","연락처","홀별 파·거리"]},{"id":"siheung-huimang","region":"siheung","name":"희망공원 파크골프장","search":"희망공원 파크골프장","district":"정왕동","addr":"경기도 시흥시 군자천로131번길 64 (정왕동 1358)","operator":"시흥도시공사","holes":18,"roundHoles":18,"comp":"A코스 9홀 + B코스 9홀, 휴게실","phone":"031-8084-0145","phoneAlt":"031-8084-0146","feeShort":"평일 관내 3,000·관외 4,500 / 주말 4,000·6,000","badge":"","badgeKind":"","badgeNote":"","access":"만 19세 이상. 시흥시민·관외 모두 이용 가능(요금 차등). 시흥도시공사 통합예약 서비스(sportsapp.shsi.or.kr) 회원가입자만 접수 가능. 1개조 3~4명 구성 원칙, 신분증 지참, 등산화·구두·장화 착용 입장 불가, 경기 중 금연·금주, 라운딩 중 교육 금지.","resMethod":"시흥도시공사 통합예약 서비스 회원가입 후 회차별 현장 선착순 접수(부별 80명). 카드결제만 가능.","resOpen":"회차별 현장 선착순(온라인 사전 날짜·타석 예약 아님). 접수 시작 시각 공식 미확인.","resLimit":"각 부별 선착순 80명","resNotes":"시흥시 공지(2026-08-26)는 '별도 사전예약 없음'으로 안내하나, 시흥도시공사 안내는 회원가입 후 회차별 현장 접수 방식.","hours":"평일 08:00~21:30 / 주말·공휴일 08:00~18:00. 1부 08:00~11:00, 2부 11:30~14:30, 3부 15:00~18:00, 4부 18:30~21:30(평일만). 하절기(7/1~8/31): 1부 06:00~09:00, 2부 09:30~12:30, 3부 미운영, 4부 18:30~21:30(평일만).","hoursDetail":"2026-09-01부터 정상 운영시간표 적용(시흥도시공사).","closed":"매주 월요일","roundLimit":"1개 회차 3시간","fee":"성인(만 19세 이상) 1인 기준: 평일 관내 3,000원 / 관외 4,500원, 주말·공휴일 관내 4,000원 / 관외 6,000원. 카드결제만 가능(현금 불가).","feeDetail":"","nonresident":"관외 이용 가능(요금 별도).","discounts":"공식 안내 외 추가 감면 미확인","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["희망공원파크골프장"],"unconfirmed":["현장 접수 시작 시각","홀별 파·거리","감면 기준"]},{"id":"siheung-janghyeon","region":"siheung","name":"장현파크골프장","search":"장현파크골프장","district":"장현동(연성동)","addr":"경기도 시흥시 장현동 702-1 (연성 체육공원 1호)","operator":"시흥시 위탁(지체장애인연맹) — 시흥시 체육진흥과 관리","holes":9,"roundHoles":9,"comp":"9홀","phone":"031-310-3159","phoneAlt":"","feeShort":"무료","badge":"","badgeKind":"","badgeNote":"","access":"무료. 사전 예약 없이 운영시간 내 현장 이용. 레슨·강사 연계 없음, 골프채 대여·판매 없음(개인 장비 지참).","resMethod":"현장 이용(사전예약 없음)","resOpen":"해당 없음","resLimit":"공식 정원·대기 방식 미확인","resNotes":"시흥시 체육진흥과 2026-08-26 '파크골프장 관련 추가 공지' 기준.","hours":"06:00~18:00 (시흥시 2026-08-22 공지 기준). 폭염특보 발효 시 12:00~16:00 미운영.","hoursDetail":"계절별 별도 시간표 공식 미확인.","closed":"매주 월요일","roundLimit":"미확인","fee":"무료","feeDetail":"","nonresident":"관외 주민 이용 조건·요금 공식 안내 미확인(구장/시흥시 체육진흥과 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["연성동 장현파크골프장","체육공원 1호 파크골프장"],"unconfirmed":["관외 주민 이용 가능 여부","정원·현장 입장 절차","동절기 운영시간","홀별 파·거리"]},{"id":"siheung-dani","region":"siheung","name":"다니파크골프장","search":"다니파크골프장","district":"조남동(목감동)","addr":"경기도 시흥시 마산로 43 (조남동 689, 다니체육공원 내)","operator":"시흥시 직영(체육진흥과)","holes":9,"roundHoles":9,"comp":"9홀","phone":"031-310-3159","phoneAlt":"","feeShort":"무료","badge":"","badgeKind":"","badgeNote":"","access":"무료. 사전 예약 없이 현장 이용. 골프채 대여·판매 없음, 레슨 없음.","resMethod":"현장 이용(사전예약 없음)","resOpen":"해당 없음","resLimit":"공식 정원·대기 방식 미확인","resNotes":"시흥시 2026-08-26 추가 공지 기준.","hours":"09:00~18:00 (시흥시 2026-08-22 공지 기준). 폭염특보 발효 시 12:00~16:00 미운영.","hoursDetail":"계절별 별도 시간표 공식 미확인.","closed":"매주 월요일","roundLimit":"미확인","fee":"무료","feeDetail":"","nonresident":"관외 주민 이용 조건 공식 안내 미확인(확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["다니체육공원 파크골프장","다니파크골프장(목감동)"],"unconfirmed":["관외 주민 이용 가능 여부","정원·현장 입장 절차","동절기 운영시간","홀별 파·거리"]},{"id":"siheung-eungye","region":"siheung","name":"은계파크골프장","search":"은계파크골프장","district":"은행동","addr":"경기도 시흥시 은행동 670 (은계 수변공원 3호)","operator":"시흥시(2026-10-02 시흥시체육회 수탁자 선정)","holes":9,"roundHoles":9,"comp":"9홀, 대지면적 8,711㎡ (2026년 준공), 관리동·화장실","phone":"031-310-3159","phoneAlt":"","feeShort":"무료","badge":"","badgeKind":"","badgeNote":"","access":"무료. 사전 예약 없이 현장 이용. 골프채 대여·판매 없음, 레슨 없음.","resMethod":"현장 이용(사전예약 없음)","resOpen":"해당 없음","resLimit":"공식 정원·대기 방식 미확인","resNotes":"수탁자 변경(시흥시체육회) 이후 운영시간·이용 방식 변경 여부 확인 필요.","hours":"09:00~18:00 (시흥시 2026-08-22 공지 기준). 폭염특보 발효 시 12:00~16:00 미운영.","hoursDetail":"계절별 별도 시간표 공식 미확인.","closed":"매주 월요일","roundLimit":"미확인","fee":"무료","feeDetail":"","nonresident":"관외 주민 이용 조건 공식 안내 미확인(확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["은계 수변공원3호 파크골프장"],"unconfirmed":["수탁자 선정 이후 최신 운영시간","관외 주민 이용 가능 여부","홀별 파·거리"]},{"id":"bucheon-sangdong","region":"bucheon","name":"상동영상문화단지 임시 파크골프장","search":"상동영상문화단지","district":"원미구 상동","addr":"경기도 부천시 원미구 길주로 1 (상동 영상문화단지 내, 상동 529-39 일대)","operator":"부천시(체육진흥과) — 부천시파크골프협회·동호인 주도 조성(2026-03-05 개장)","holes":18,"roundHoles":18,"comp":"18홀 (A·B코스 각 9홀, 부지 약 33,200㎡)","phone":"032-625-2504","phoneAlt":"032-625-2501","feeShort":"무료","badge":"","badgeKind":"","badgeNote":"","access":"임시 시설(상동 영상문화단지 복합개발 착공 전까지 2~3년 단기 운영). 무료·현장 이용으로 안내되나 공식 출입 자격(협회 회원 중심 여부) 미확인. 지역 언론 보도에는 '부천시파크골프협회 등록·클럽 가입 회원 수시 이용'으로 소개됨.","resMethod":"현장 이용(공식 온라인 예약 페이지 미확인)","resOpen":"해당 없음(공식 미확인)","resLimit":"미확인","resNotes":"부천시 공공서비스예약(reserv.bucheon.go.kr)에 파크골프장 전용 예약 항목이 확인되지 않음.","hours":"미확인 (구장 전화 확인 권장). 민간 집계에는 9~6월 07:30~16:30 / 7~8월 06:30~20:00, 월요일 휴장 안내가 있으나 공식 공지 미확인.","hoursDetail":"미확인","closed":"미확인(민간 집계상 매주 월요일)","roundLimit":"미확인","fee":"무료(부천시·민간 집계 공통)","feeDetail":"","nonresident":"미확인 (구장 전화 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["상동파크골프장","영상문화단지 임시 파크골프장"],"unconfirmed":["운영시간·휴장일","출입 자격(일반 시민 개방 여부, 협회 회원 전용 여부)","관외 주민 이용 가능 여부","홀별 파·거리"]},{"id":"bucheon-kkachiul","region":"bucheon","name":"까치울정수장 파크골프장","search":"까치울정수장","district":"오정구 작동","addr":"경기도 부천시 오정구 작동 산 60-8 (까치울정수장 내, 길주로 691)","operator":"부천시 체육진흥과","holes":9,"roundHoles":9,"comp":"9홀 (약 4,500㎡)","phone":"032-625-2504","phoneAlt":"032-625-2481","feeShort":"무료","badge":"","badgeKind":"","badgeNote":"","access":"임시 시설·무료. 2026년 4월 개장. 세부 출입 자격 공식 미확인.","resMethod":"현장 이용(공식 온라인 예약 미확인)","resOpen":"해당 없음","resLimit":"미확인","resNotes":"","hours":"미확인 (구장 전화 확인 권장). 민간 집계에는 9~6월 10:00~17:00 / 7~8월 09:30~17:30 안내.","hoursDetail":"미확인","closed":"미확인","roundLimit":"미확인","fee":"무료(민간 집계)","feeDetail":"","nonresident":"미확인 (구장 전화 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["까치울임시파크골프장"],"unconfirmed":["운영시간·휴장일","출입 자격","관외 주민 이용 가능 여부","홀별 파·거리"]},{"id":"bucheon-jonghap","region":"bucheon","name":"부천종합운동장 임시 파크골프장","search":"부천종합운동장","district":"원미구 춘의동","addr":"경기도 부천시 원미구 소사로 482 (춘의동, 부천종합운동장 내 구 야구장 부지)","operator":"부천도시공사(관리·운영) — 보도 기준","holes":9,"roundHoles":9,"comp":"9홀 (면적 약 5,760~5,970㎡)","phone":"032-625-2504","phoneAlt":"032-625-2481","feeShort":"무료","badge":"장애인 전용","badgeKind":"limit","badgeNote":"지역 언론 보도에 장애인 전용으로 사용된다고 언급된 임시 구장이에요. 일반 개인 이용 가능 여부는 부천시에 확인이 필요해요.","access":"임시 시설·무료. 지역 언론 보도에 '장애인 전용 파크골프장으로 사용' 언급이 있어 일반 개인 이용 가능 여부 공식 확인 필요. 단체 예약 배정 시간대 존재 가능.","resMethod":"미확인 (구장 전화 확인 권장)","resOpen":"미확인","resLimit":"미확인","resNotes":"부천시 공공서비스예약에 파크골프장 전용 예약 항목 미확인.","hours":"미확인 (구장 전화 확인 권장) — 과거 부천시의회 답변에 09:00~18:00 무료 운영 기록.","hoursDetail":"미확인","closed":"미확인","roundLimit":"미확인","fee":"무료(과거 공식 답변·민간 집계)","feeDetail":"","nonresident":"미확인 (구장 전화 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["부천종합운동장 파크골프장","종합운동장 내 임시 파크골프장"],"unconfirmed":["출입 자격(장애인 전용 여부, 일반 개인 이용 가능 여부)","운영시간·휴장일","예약 방법","홀별 파·거리"]},{"id":"bucheon-nambu","region":"bucheon","name":"남부수자원생태공원 파크골프장","search":"남부수자원생태공원","district":"소사구 옥길동","addr":"경기도 부천시 소사구 옥길동 454-1 (남부수자원생태공원 내)","operator":"부천시 체육진흥과 / 부천남부수자원생태공원(민간 집계)","holes":9,"roundHoles":9,"comp":"9홀 (약 4,000㎡)","phone":"032-625-2504","phoneAlt":"02-2060-4855","feeShort":"무료","badge":"","badgeKind":"","badgeNote":"","access":"임시 시설·무료. 세부 출입 자격 공식 미확인.","resMethod":"현장 이용(공식 온라인 예약 미확인)","resOpen":"해당 없음","resLimit":"미확인","resNotes":"","hours":"미확인 (구장 전화 확인 권장) — 과거 부천시의회 답변·민간 집계에 오전 07:00~12:00(9~6월), 07:00/06:30~12:00(7~8월), 일요일 휴무 안내.","hoursDetail":"미확인","closed":"미확인(민간 집계상 일요일)","roundLimit":"미확인","fee":"무료(과거 공식 답변·민간 집계)","feeDetail":"","nonresident":"미확인 (구장 전화 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["옥길구장"],"unconfirmed":["운영시간·휴장일","출입 자격","관외 주민 이용 가능 여부","홀별 파·거리"]},{"id":"hwaseong-dongtan","region":"hwaseong","name":"동탄2수질복원센터 파크골프장","search":"동탄2수질복원센터 파크골프장","district":"동탄구 방교동","addr":"경기도 화성시 동탄구 방교동 795 (도로명 동탄산단7길 74 일대, 동탄2수질복원센터 내)","operator":"화성도시공사","holes":18,"roundHoles":18,"comp":"18홀(A코스 9홀 + B코스 9홀, 약 21,045㎡) — 공사 공식 페이지에는 위치·연락처만 있고 홀 수는 비공식 정리 기준","phone":"031-378-1294","phoneAlt":"031-378-0194 (예약번호)","feeShort":"1인 9홀 평일 3,000·공휴일 4,000(조례)","badge":"","badgeKind":"","badgeNote":"","access":"화성시민·관외 모두 이용. 비공식 정리 기준: 화성시민 현장 선착순, 관외(타 지역) 이용객은 전화 예약 필수(이용 전날 15:00~18:00, 하루 40명 제한). 공식 페이지에는 '예약번호 031-378-0194'만 표기.","resMethod":"전화 예약(예약번호 031-378-0194) / 화성시민 현장 선착순(비공식 정리)","resOpen":"미확인 (구장 전화 확인 권장) — 비공식 정리에 관외 이용 전날 15:00~18:00 예약 안내","resLimit":"관외 하루 40명(오전 20·오후 20) 제한 안내(비공식)","resNotes":"화성특례시 통합예약시스템(yeyak.hscity.go.kr)에는 봉담 스크린파크골프장만 올라와 있고 이 구장은 전화 예약 안내.","hours":"미확인 (구장 전화 확인 권장) — 비공식 안내로 하절기(3~10월) 06:00~20:00 / 동절기(11~2월) 08:00~18:00(안내판에 따라 07:30~일몰).","hoursDetail":"미확인","closed":"매주 월요일, 설날·추석 당일(비공식). 매년 봄(3월~4월) 잔디 생육·시설 보수 휴장 사례 있음(2026년 3/2~4/30).","roundLimit":"미확인","fee":"화성시 체육시설 조례 기준: 1인 9홀 평일 3,000원 / 공휴일·토요일 4,000원. 카드 결제만 가능(현금 불가, 비공식). 회원권 1개월 50,000원·3개월 130,000원·6개월 220,000원·12개월 350,000원.","feeDetail":"감면: 65세 이상·장애인·국가유공자·기초수급자 50%, 다자녀 등 별도(조례).","nonresident":"관외 이용 시 전화 예약 필요·요금 별도 안내(비공식). 공식 안내 문구 미확인.","discounts":"화성시 체육시설 조례 감면율 적용","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["동탄 파크골프장","동탄제2신도시 파크골프장","동탄2신도시 파크골프장"],"unconfirmed":["운영시간·휴장일 공식 표","예약 오픈 시점과 관외 인원 제한","요금표 원문","홀별 파·거리"]},{"id":"hwaseong-hyangnam","region":"hwaseong","name":"향남오음공원 파크골프장","search":"향남오음공원 파크골프장","district":"만세구 향남읍","addr":"경기도 화성시 만세구 향남읍 하길리 1512 (오음공원 내, 향남2지구)","operator":"화성도시공사","holes":9,"roundHoles":9,"comp":"9홀 (오음공원 내)","phone":"031-8059-5983","phoneAlt":"031-8059-3274 (체육시설2부 사무실)","feeShort":"조례 기준 평일 3,000·공휴일 4,000","badge":"","badgeKind":"","badgeNote":"","access":"화성시민·관외 모두 이용 가능(현장 선착순, 비공식). 화성시민/일반 사용료 구분 조례 개정(2026-10).","resMethod":"미확인(전화 031-8059-5983 확인 권장) — 공식 페이지에는 '예약번호'만 표기","resOpen":"미확인 (구장 전화 확인 권장)","resLimit":"미확인","resNotes":"비공식 정리 일부는 '온라인 선착순(화성특례시 통합예약)'으로 소개하나, 통합예약 목록에는 봉담 스크린만 확인됨.","hours":"미확인 (구장 전화 확인 권장) — 비공식 집계로 하절기 08:00~18:00 / 동절기 09:00~17:00.","hoursDetail":"미확인","closed":"매주 월요일(비공식)","roundLimit":"미확인","fee":"화성시 체육시설 조례 기준: 1인 9홀 평일 3,000원 / 공휴일·토요일 4,000원. (비공식 정리에 관내 2,000원 안내도 있어 상충 — 공식 확인 필요)","feeDetail":"","nonresident":"비공식 정리에 관외 이용 가능·공휴일 4,000원 안내. 공식 문구 미확인.","discounts":"화성시 체육시설 조례 감면율 적용","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["향남2지구 파크골프장"],"unconfirmed":["예약 방법·오픈 시점","운영시간·휴장일","요금(관내 2,000원설 vs 조례 3,000원설 상충)","홀별 파·거리"]},{"id":"hwaseong-bongdam-screen","region":"hwaseong","name":"봉담다목적체육관 스크린파크골프장","search":"봉담다목적체육관","district":"효행구 봉담읍","addr":"경기도 화성시 효행구 봉담읍 상리3길 36 (봉담다목적체육관 내)","operator":"화성도시공사","holes":null,"roundHoles":18,"comp":"실내 스크린파크골프 시스템 1면(컨테이너 1동). 야외 9/18홀 구장이 아님.","phone":"031-8059-3274","phoneAlt":"031-278-9531 (봉담다목적체육관 예약번호)","feeShort":"유료","badge":"","badgeKind":"","badgeNote":"","access":"실내 유료 시설. 화성특례시 통합예약시스템에서 온라인 예약.","resMethod":"화성특례시 통합예약시스템 온라인 예약(유료)","resOpen":"미확인(예약 페이지 확인 권장)","resLimit":"미확인","resNotes":"2025-11-05 개장 안내.","hours":"미확인(예약 페이지 확인 권장)","hoursDetail":"","closed":"미확인","roundLimit":"미확인","fee":"유료(금액 미확인)","feeDetail":"","nonresident":"미확인","discounts":"","hole":{"status":"미공개","note":"스크린 시설로 홀별 파·거리 없음"},"aliases":["봉담 스크린파크골프장"],"unconfirmed":["요금·운영시간·예약 규칙"]},{"id":"incheon-songdo","region":"incheon","name":"송도달빛공원 파크골프장","search":"송도달빛공원 파크골프장","district":"연수구 송도동","addr":"인천광역시 연수구 송도동 1 (달빛공원 내, 송도2교 북측)","operator":"인천시설공단 송도공원사업단","holes":18,"roundHoles":18,"comp":"A코스 9홀 + B코스 9홀 (각 파33, A 652m / B 653m, 합계 파66·1,305m)","phone":"032-456-5501","phoneAlt":"032-456-5502 / 032-456-2867","feeShort":"2시간 2,200원(감면 1,100)","badge":"","badgeKind":"","badgeNote":"","access":"개인회원 누구나 가능. 4명 1팀 구성 권장. 굽 있는 구두·부츠 입장 불가. 신분증·감면증빙 지참.","resMethod":"당일 접수(현장 발권 + 온라인). 온라인은 인천시설공단 통합예약 관람신청에서 부별 예약 후 E-Ticket 제시. 1부는 인터넷 예약, 2~5부는 당일 현장접수(2026-04 FAQ 기준).","resOpen":"매일 07:00 오픈(당일 예약만, 2026-04 FAQ) — 안내 페이지에는 '매주 월요일 14:00~이용 전일'로도 표기되어 공식 안내 간 차이 있음.","resLimit":"1일 1인 2부까지 예약 가능, 연속 이용 불가. 온라인 예약분과 현장 발권분을 부별 절반씩(온라인 44명·현장 44명, 시범운영 기준) 운영.","resNotes":"부별 입장 정원 88명.","hours":"4월·10~12월: 1부 08:00~10:00 / 2부 10:20~12:20 / 3부 12:40~14:40 / 4부 15:00~17:00. 5~9월: 1부 08:00~10:00 / 2부 10:15~12:15 / 3부 12:30~14:30 / 4부 14:45~16:45 / 5부 17:00~19:00.","hoursDetail":"발권 시각: 4월·10~12월 1부 07:30, 2부 09:50, 3부 12:10, 4부 14:30.","closed":"매주 월요일, 설날, 추석, 동절기(1월~3월). 시설 보수 시 휴관.","roundLimit":"1회 2시간","fee":"1회 2시간 기준: 일반 2,200원 / 군인·청소년 1,100원 / 어린이 1,100원 / 장비대여료 1,100원(1회). 주차장 유료(2시간 무료, 1일 4,000원, 2025 FAQ 기준).","feeDetail":"","nonresident":"지역 제한 문구 없음. 현장 발권·당일 접수 가능.","discounts":"장애인, 국가유공자, 65세 이상 어르신(인천광역시 도시공원 및 녹지 조례).","hole":{"status":"공개","note":"","parTotal":66,"distTotal":1305,"courses":[{"course":"A","parTotal":33,"distTotal":652,"holes":[{"hole":1,"par":3,"dist":54},{"hole":2,"par":4,"dist":80},{"hole":3,"par":4,"dist":90},{"hole":4,"par":3,"dist":48},{"hole":5,"par":4,"dist":94},{"hole":6,"par":3,"dist":50},{"hole":7,"par":3,"dist":42},{"hole":8,"par":5,"dist":130},{"hole":9,"par":4,"dist":64}]},{"course":"B","parTotal":33,"distTotal":653,"holes":[{"hole":1,"par":4,"dist":85},{"hole":2,"par":4,"dist":85},{"hole":3,"par":5,"dist":121},{"hole":4,"par":3,"dist":55},{"hole":5,"par":3,"dist":47},{"hole":6,"par":4,"dist":65},{"hole":7,"par":3,"dist":57},{"hole":8,"par":3,"dist":41},{"hole":9,"par":4,"dist":97}]}],"sourceNote":"인천시설공단 송도공원 파크골프장 안내도 원문 표"},"aliases":["송도 파크골프장","달빛공원 파크골프장"],"unconfirmed":["온라인 예약 오픈 시각(매일 07:00 당일분 vs 매주 월 14:00 주간분) 공식 안내 상충 — 전화 확인 권장","동절기 휴장 정확한 시작·종료일"]},{"id":"incheon-seonhak","region":"incheon","name":"선학파크골프장","search":"선학파크골프장","district":"연수구 선학동","addr":"인천광역시 연수구 경원대로 526 (선학경기장 내, 선학국제빙상경기장 옆)","operator":"인천광역시체육회 (인천시 시립공공체육시설)","holes":9,"roundHoles":9,"comp":"9홀 (부지 18,518㎡, 2017년 건립). 비공식 안내: 파3 4개·파4 4개·파5 1개","phone":"032-821-5721","phoneAlt":"","feeShort":"2시간 2,200원","badge":"","badgeKind":"","badgeNote":"","access":"지역 제한 없음(현장 선착순 2~4부 누구나). 온라인 예약은 인천시민 본인·동반자만. 1팀 3~4명 구성 원칙, 신분증 지참.","resMethod":"인천광역시체육회 홈페이지(icsports.or.kr) 인터넷 예약(인천시민 한정) + 현장 선착순 접수.","resOpen":"매주 월요일 14:00 오픈, 그 주 화요일~일요일 이용분. 1인 주 2회·1일 1회, 동반 1인까지.","resLimit":"1부 온라인 전용(50명, 취소분 현장 대기 불가) / 2~4부 온라인 28명·현장 22명(2026년 10~12월 안내 기준).","resNotes":"온라인 예약자·동반자 모두 인천시민 확인(신분증). 결제는 현장.","hours":"이용수칙(2026-05-13): 4월·10~12월 08:00~18:00 / 5~9월 07:00~19:00. 2026년 10~12월 4부제: 08:00~10:00 / 10:20~12:20 / 12:40~14:40 / 15:00~17:00.","hoursDetail":"계절·월별 운영 안내는 인천광역시체육회 누리집 '선학파크골프장 새소식' 확인.","closed":"매주 월요일, 1월 1일, 5월 1일, 설·추석 연휴(전날·당일·다음날), 동절기(1~3월 휴장, 2027년 4월 1일 재개 예정).","roundLimit":"1회 2시간","fee":"1회 2시간 기준: 일반 2,200원 / 군인·청소년 1,100원 / 어린이 1,100원 / 장비대여 1,100원.","feeDetail":"","nonresident":"관외 이용 가능(현장 선착순 2~4부, 지역 제한 없음). 요금 동일(2,200원).","discounts":"65세 이상·장애인·국가유공자·기초수급자·다자녀 등 50%, 병역명문가 30% 감면(증빙 지참).","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장). 비공식 안내에 파3 4개·파4 4개·파5 1개(파33 추정)가 있으나 공식 안내도 미확인."},"aliases":["선학 파크골프장"],"unconfirmed":["홀별 파·거리","월별 운영시간표(게시판 공지로 확인 필요)"]},{"id":"incheon-cheongna","region":"incheon","name":"청라 파크골프장 (공촌유수지)","search":"청라 파크골프장","district":"서해구 청라국제도시(공촌유수지)","addr":"인천광역시 서해구 첨단서로 130 (공촌유수지 체육시설)","operator":"인천시설공단 청라도시기반사업단","holes":18,"roundHoles":18,"comp":"18홀 (천연잔디 약 22,500㎡ — 인천시 정책자료 기준)","phone":"032-456-2705","phoneAlt":"032-456-2724 / 032-473-8307","feeShort":"2시간 2,200원(감면 1,100)","badge":"","badgeKind":"","badgeNote":"","access":"현장 접수는 누구나(차수당 50명 선착순). 온라인 예약은 인천시민에 한함(1차는 온라인 100%). 신분증·감면증빙 지참, 파크골프 경기 외 목적 사용 불가.","resMethod":"현장 50%(이용 1시간 전부터 차수별 50명 선착순 발권) + 온라인 50%(인천시설공단 통합예약, 인천시민 한함). 1차는 온라인 예약 100%.","resOpen":"매주 월요일 14:00, 그 주 화~일요일 이용분 온라인 예약. 온라인 접수 후 10시간 내 미결제 시 취소. 당일 예약 불가(전날까지).","resLimit":"차수별 50명 현장 + 온라인 50%. 1인당 예약 횟수 제한 공식 확인 필요.","resNotes":"결제: 현장 신용카드, 온라인 예약(동반)자는 인천시민 확인.","hours":"10월~4월: 1차 08:00~10:00 / 2차 10:20~12:20 / 3차 12:40~14:40 / 4차 15:00~17:00. 5~6월·9월: 5차까지(1차 08:00~10:00, 5차 17:00~19:00). 7~8월: 1차 07:00~09:00, 2차 09:10~11:10, 3차 11:20~13:20, 4차 15:00~17:00, 5차 17:10~19:10.","hoursDetail":"","closed":"매주 월요일, 1월 1일, 설·추석 연휴(전일·당일), 4월 1일~5월 12일 천연잔디 식재 휴장, 시설 긴급 정비·기상 악화 시.","roundLimit":"1회 2시간","fee":"1회 2시간 기준: 일반 2,200원 / 감면대상 1,100원. 파크골프채 대여 1,100원(2시간).","feeDetail":"","nonresident":"현장 50%는 지역 제한 없음. 온라인 예약은 인천시민만.","discounts":"군인, 청소년, 어린이, 경로(65세 이상), 장애인, 국가유공자 등, 다자녀.","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["청라파크골프장","공촌유수지 파크골프장"],"unconfirmed":["홀별 파·거리","1인당 예약 횟수 제한"],"oldIds":["incheon-gongchon"]},{"id":"incheon-yeongjong-midan","region":"incheon","name":"미단시티체육공원 파크골프장","search":"미단시티체육공원","district":"영종구 운북동(구 중구)","addr":"인천광역시 영종구 운북동 1279 (미단시티체육공원 내, 면적 17,161.4㎡)","operator":"인천제물포구시설관리공단 공원관리팀(2026-06까지 인천중구시설관리공단)","holes":18,"roundHoles":18,"comp":"18홀 (2026-03-18 준공, 2026-05-07 정식 개장)","phone":"032-850-1485","phoneAlt":"032-820-0412 (현장사무실) / 032-850-1468~9 (영종국민체육센터)","feeShort":"2시간 2,000원","badge":"","badgeKind":"","badgeNote":"","access":"온라인 예약은 영종구민 한정(동반 1인도 영종구민). 현장 발권(2부~)은 지역 제한 없음. 부마다 시작 30분 경과 후 신규 입장 불가. 신분증·감면 서류 지참.","resMethod":"영종국민체육센터 홈페이지 온라인 예약(영종구민) + 현장 선착순 발권. 1부 온라인 100%, 2부~ 온라인 50% + 현장 50%.","resOpen":"매주 월요일 14:00, 해당 주 화요일~일요일 이용분. 일 1회, 동반 1인까지(총 2명).","resLimit":"부별 정원 88명. 노쇼 3회 누적 시 다음 달 예약 제한.","resNotes":"2026-07-06부터 예약 대상이 중구 구민→영종구 구민으로 변경.","hours":"동절기(11~2월) 4부제: 1부 08:00~10:00 / 2부 10:20~12:20 / 3부 12:40~14:40 / 4부 15:00~17:00. 하절기(5~10월) 5부제: 1부 08:00~10:00 / 2부 10:15~12:15 / 3부 12:30~14:30 / 4부 14:45~16:45 / 5부 17:00~19:00 (혹서기 7~8월 3부 운영 제한). 2026-10-06부터 4부제.","hoursDetail":"","closed":"매주 월요일, 공휴일, 강우·강설, 시설 보수 시. 매년 3~4월 잔디 생육 휴장.","roundLimit":"1회 2시간","fee":"1회 2시간 2,000원(현장 카드 결제만). 65세 이상·장애인·국가유공자 등 50% 감면(인천광역시 도시공원 및 녹지 조례).","feeDetail":"","nonresident":"현장 발권(2부~) 50%는 누구나 가능. 온라인 예약은 영종구민만.","discounts":"65세 이상, 장애인, 국가유공자 등 50% 감면","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["영종 미단시티 파크골프장","미단체육공원 파크골프장"],"unconfirmed":["홀별 파·거리","2026-10-06 이후 최신 계절별 시간표(공지 게시판 확인 필요)"]},{"id":"incheon-jangsu","region":"incheon","name":"장수파크골프장","search":"장수파크골프장","district":"남동구 장수동","addr":"인천광역시 남동구 장수동 산132-6 (장수배수지 부지, 일부 자료 백범로 64/만수동 668 표기)","operator":"인천광역시장애인체육회 (부지: 인천광역시상수도사업본부)","holes":18,"roundHoles":18,"comp":"18홀 (일부 비공식 자료 파66)","phone":"032-425-9924","phoneAlt":"032-425-9930 (생활체육)","feeShort":"미확인(무료로 소개됨)","badge":"장애인 체육인 대상","badgeKind":"limit","badgeNote":"인천광역시장애인체육회가 운영하는 장애인 체육인 대상 시설로 안내돼요. 일반 시민 자유 이용 가능 여부는 공식 확인이 필요해요.","access":"사용허가 조건상 장애인 체육인 대상 시설로 안내되어 일반 시민 자유 이용 제한 가능성. 일반 개방 여부 공식 확인 필요.","resMethod":"인천시설공단 통합예약 대상 아님. 인천광역시장애인체육회에 이용 자격·절차 문의(전화 032-425-9924).","resOpen":"미확인 (구장 전화 확인 권장)","resLimit":"미확인","resNotes":"공식 온라인 예약 페이지 확인되지 않음.","hours":"미확인 (구장 전화 확인 권장) — 비공식 자료에 09:00~18:00, 4월 정기 휴장 안내가 있으나 공식 운영시간표 미확인.","hoursDetail":"미확인","closed":"미확인(비공식: 매년 4월 정기 휴장)","roundLimit":"미확인","fee":"미확인(많은 민간 자료에 무료로 소개되나 공식 요금표 미확인)","feeDetail":"","nonresident":"미확인 (구장 전화 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["장수배수지 파크골프장","인천 장수파크골프장"],"unconfirmed":["일반 시민 이용 가능 여부(장애인 체육인 전용 여부)","운영시간·휴장일","요금","예약 방법","홀별 파·거리"]},{"id":"incheon-asiad","region":"incheon","name":"인천아시아드주경기장 파크골프장","search":"인천아시아드주경기장","district":"서해구 연희동","addr":"인천광역시 서해구 봉수대로 806 (인천아시아드주경기장 남측, 염곡로 663 / 연희동 826)","operator":"인천시설공단 아시아드경기장사업단","holes":36,"roundHoles":36,"comp":"36홀 (A·B·C·D 4개 코스, 면적 약 45,250㎡). 부별 정원 200명.","phone":"032-456-2132","phoneAlt":"032-456-2133 / 032-456-2100","feeShort":"2시간 2,200원","badge":"","badgeKind":"","badgeNote":"","access":"온라인 예약은 인천시민만(주 2회·일 1회·동반 1인). 현장 접수 2~4부는 인천시민 외 가능. 이용 시간 전까지 현장 도착 필수(정시 미도착 시 취소).","resMethod":"인천시설공단 통합예약(reserve.insiseol.or.kr) 파크골프>아시아드파크골프장 온라인 예약 + 현장 접수. 1부 온라인 100%, 2~4부 온라인 90%(180명)·현장 10%(20명).","resOpen":"매주 월요일 14:00 오픈, 그 주 화요일~일요일 이용분. 예약 취소는 이용일 전날까지.","resLimit":"부별 200명. 주 2회·일 1회·동반 1인. 부정 예약 시 최대 1년 제한.","resNotes":"예약 관련 문의 032-456-2132, 2133(08:00~17:00).","hours":"동절기(2026-09-28~) 4부제: 08:00~10:00 / 10:20~12:20 / 12:40~14:40 / 15:00~17:00. 하절기 5부제(08:00~19:00), 혹서기 별도 시간표.","hoursDetail":"현장 발권: 2부 09:20~09:30, 3부 11:40~11:50, 4부 14:00~14:10(1부 현장 발권 없음) — 시설공단 사업단 공지 정리 기준.","closed":"매주 월요일, 신정, 설 연휴, 추석 연휴, 시설 긴급복구·정비 시. 매년 4~5월 잔디 관리 휴장.","roundLimit":"1회 2시간","fee":"1회 2시간 1인 기준: 일반 2,200원 / 군인·청소년·어린이 1,100원 / 장비 대여 1,100원.","feeDetail":"","nonresident":"온라인 예약 불가(인천시민만). 2~4부 현장 접수 10%(20명) 가능.","discounts":"65세 이상·장애인·국가유공자·기초수급자·다자녀 등 50% 감면, 병역명문가 30%.","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["아시아드파크골프장","인천 아시아드 파크골프장"],"unconfirmed":["홀별 파·거리","동절기 시간표 공식 공지 원문","주차요금"]},{"id":"incheon-gyeyang","region":"incheon","name":"계양파크골프장","search":"계양파크골프장","district":"계양구 서운동","addr":"인천광역시 계양구 봉오대로 855 (계양경기장 내)","operator":"인천시설공단 계양경기장사업단","holes":18,"roundHoles":18,"comp":"18홀 (면적 약 16,600㎡; 인천시 자료 개관 예정 2026.4, 비공식 정리 기준 2026-08-25 정식 개장)","phone":"032-456-2260","phoneAlt":"032-456-2100 (인천시설공단 대표)","feeShort":"2시간 2,200원","badge":"","badgeKind":"","badgeNote":"","access":"온라인 예약은 인천시민만(비대면 자격조회, 동반 1인도 인천시민). 2부~ 현장 대기 자리 일부(노쇼·취소분) 지역 무관 발권 가능하나 당일 상황에 따라 다름. 화·목 3부는 장애인 전용.","resMethod":"인천시설공단 통합예약 온라인 예약(인천시민) + 현장 대기. 1부 온라인만, 2부~ 온라인 54명+현장 6명.","resOpen":"매주 월요일 14:00, 그 주 화요일~일요일 이용분.","resLimit":"부별 정원 60명. 주 2회, 동반 1인까지. 예약 취소 후 재접수 불가.","resNotes":"","hours":"미확인 (구장 전화 확인 권장) — 비공식 정리에 동절기(10~3월) 09:00~17:00, 하절기 08:00~21:00 안내.","hoursDetail":"2026-10-06~2027-03-31 동절기 이용안내 기준.","closed":"매주 월요일, 신정, 설 연휴, 추석 연휴(대체휴일 포함). 우천 시 네이버 밴드 '인천파크골프' 공지.","roundLimit":"1회 2시간","fee":"1회 2시간 2,200원(인천시 시립체육시설 조례), 65세 이상 50% 감면. 장비 대여 1,100원.","feeDetail":"","nonresident":"온라인 예약 불가. 2부~ 현장 빈자리 발권 가능(당일 상황에 따라 다름).","discounts":"65세 이상 등 50% 감면","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["계양경기장 파크골프장"],"unconfirmed":["운영시간 공식 표","이용요금 공식 공지 원문","홀별 파·거리"]},{"id":"incheon-namdong","region":"incheon","name":"남동파크골프장","search":"남동파크골프장","district":"남동구","addr":"인천광역시 남동구 소래로 540 (남동아시아드럭비경기장 내) — 인천시 자료에는 소래로 500 남동경기장 내로 표기","operator":"인천광역시체육회 남동경기장","holes":9,"roundHoles":9,"comp":"9홀 (면적 약 10,842~11,000㎡, 2026년 4월 개장)","phone":"032-465-1780","phoneAlt":"032-715-5175 (인천광역시체육회 남동파크골프장)","feeShort":"2시간 2,200원","badge":"","badgeKind":"","badgeNote":"","access":"인터넷 예약은 인천시민(동반자도 인천시민). 현장 선착순(2~5부, 부별 20명)은 지역 제한 없음. 1팀 3~4명 원칙. 노쇼 3회 시 1개월 예약 제한.","resMethod":"인천광역시체육회 홈페이지(icsports.or.kr) 체육시설 접수 인터넷 예약(인천시민) + 현장 선착순 번호표.","resOpen":"매주 월요일 14:00, 화요일~일요일 이용분. 1인 주 2회·1일 1회.","resLimit":"2026년 9월 안내 기준: 1부 인터넷 48명 / 2~5부 인터넷 28명 + 현장 20명.","resNotes":"월별 운영시간·정원은 인천광역시체육회 누리집 남동파크골프장 새소식 확인.","hours":"이용수칙(2026-05-13): 4월·10~12월 08:00~18:00 / 5~9월 07:00~19:00. 2026년 9월 안내 기준 부별: 1부 08:00~10:00, 2부 10:15~12:15, 3부 12:30~14:30, 4부 14:45~16:45, 5부 17:00~19:00.","hoursDetail":"2026-10월부터 4부제 운영 공지(10월 1일~31일).","closed":"매주 월요일, 1월 1일, 설·추석 연휴(전날·당일·다음날), 5월 1일, 동절기(1~3월) 휴장 가능. 천연잔디 특별관리 휴장(예: 2026-10-19~26).","roundLimit":"1회 2시간","fee":"1회 2시간 기준: 일반 2,200원 / 군인·청소년·어린이 1,100원 / 장비 대여 1,100원.","feeDetail":"","nonresident":"현장 선착순 2~5부 가능(지역 제한 없음). 요금 동일.","discounts":"65세 이상·장애인·국가유공자·기초수급자·다자녀 50%, 병역명문가 30%.","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["남동경기장 파크골프장"],"unconfirmed":["운영시간·요금 공식 원문","홀별 파·거리"]},{"id":"incheon-seunggicheon","region":"incheon","name":"승기천파크골프장","search":"승기천파크골프장","district":"남동구 고잔동","addr":"인천광역시 남동구 고잔동 744 일원 (승기천변, 약 9,600㎡)","operator":"연수구시설안전관리공단","holes":9,"roundHoles":9,"comp":"9홀","phone":"032-830-8088","phoneAlt":"032-830-8326 (운영사무실)","feeShort":"2시간 3,000원(연수구민 2,000)","badge":"","badgeKind":"","badgeNote":"","access":"온라인 예약은 연수구민만(동반 1인도 연수구민). 현장 접수(2~4부, 20명)는 타지역 주민 포함 누구나 가능. 부 시작 30분 이내 입장, 20분 내 미입장 시 예약 자동 취소. 신분증 지참.","resMethod":"연수구시설안전관리공단 통합예약시스템(ongam.ysfsmc.or.kr) 온라인 예약(연수구민) + 현장 선착순.","resOpen":"매주 월요일 14:00, 해당 주 화요일~일요일 이용분. 1일 1회, 주 최대 2~3회(공식 페이지 간 표기 차이), 동반 1인까지.","resLimit":"부별 정원 44명: 1부 온라인 44명 / 2~4부 온라인 24명+현장 20명.","resNotes":"미이용 3회 누적 시 30일간 온라인 예약 제한.","hours":"동절기 휴장 12월~2월. 운영 시간표(통합예약 프로그램 안내): 1부 08:00~10:00 / 2부 10:20~12:20 / 3부 12:40~14:40 / 4부 15:00~17:00. (서비스이행기준 페이지에는 3월·9~11월 3부제 08:00~17:40, 4~8월 4부제 08:00~19:00로 표기되어 차이 있음.)","hoursDetail":"부 시작 후 30분 이내 입장 가능.","closed":"매주 월요일, 동절기(12월~2월). 우천·하천 수위 상승·폭염 등 기상 특보 시 임시 휴장.","roundLimit":"1회 2시간(2시간·3시간 요금 구분 있음)","fee":"2시간: 기본 3,000원 / 연수구민 2,000원 / 50% 감면 1,500원 / 30% 감면 2,100원. 3시간: 기본 5,000원 / 연수구민 3,000원. 장비대여 1,100원.","feeDetail":"","nonresident":"현장 접수(2~4부) 가능, 기본가 3,000원(2시간).","discounts":"65세 이상·국가유공자·장애인·기초수급자 등 50%, 다자녀·병역명문가 30%.","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["승기천 파크골프장"],"unconfirmed":["운영 시간표 공식 페이지 간 상충(통합예약 프로그램 안내 vs 서비스이행기준)","홀별 파·거리"]}];
+  var COURSES = [{"id":"ansan-singil","region":"ansan","name":"신길공원 파크골프장","search":"신길공원 파크골프장","district":"단원구","addr":"경기도 안산시 단원구 중앙대로 114 (신길공원 내, 신길동 1748)","operator":"안산도시공사","holes":18,"roundHoles":18,"comp":"A코스 9홀 + B코스 9홀 (부지 11,098㎡, 2024년 준공)","phone":"031-481-4998","phoneAlt":"","feeShort":"관내 1,000원·관외 2,000원/팀","badge":"","badgeKind":"","badgeNote":"","access":"개인회원 누구나 이용 가능. 팀 단위(최대 4인) 대관. 관내(안산시 주민등록 주소지, 안산시 소재 기업체 재직자·사업자)와 관외 구분. 감면 대상은 결제 시 자격 증빙 필요.","resMethod":"안산도시공사 통합대관 사이트(service.ansanuc.net) 온라인 추첨 신청 후 당첨 시 결제. 1·2차 추첨 후 잔여석은 실시간 선착순 예약, 당일 잔여석에 한해 현장 결제 가능.","resOpen":"1차(관내) 추첨 신청 매월 1일 10:00~3일 23:59 / 2차(관내·관외) 추첨 신청 매월 8일 10:00~10일 23:59 / 잔여석 실시간 예약 매월 14일 10:00~이용일 전날 23:59","resLimit":"팀대표 1명이 최대 4인까지 결제. 추첨 당첨 후 결제기간 내 미결제 시 자동 취소. 1차 탈락자는 2차에 별도 재신청 필요.","resNotes":"2026년부터 개인별 추첨에서 팀대표(4인 1팀) 추첨·결제 방식으로 변경(안산도시공사 공식블로그 2026-02-20).","hours":"매년 4월~12월 운영(동절기 휴장). 1부 08:00~11:00, 2부 11:15~14:15, 3부 14:30~17:30 (부별 15분 휴게, 부별 정원 72명).","hoursDetail":"2026년 9월 1일부터 1부 08:00~11:00 / 2부 11:15~14:15 / 3부 14:30~17:30 적용. 하절기(7~8월)에는 1부 07:30 시작 등 별도 시간표 운영.","closed":"매월 첫째 주 화요일(시설점검), 추석 연휴, 동절기(1~3월). 기상·잔디 관리에 따른 임시 휴장 가능.","roundLimit":"1개 회차 3시간. 1팀 최대 4명.","fee":"연습사용료 1회 1팀(최대 4인) 기준: 관내 1,000원 / 관외 2,000원 (평일·주말·공휴일 동일). 장비 대여 1,000원(1회).","feeDetail":"2025-09-19 「안산시 체육시설 관리운영 조례」 개정 반영. 행사 전용 사용(체육경기·행사): 주간 평일 25,000원·주말 40,000원 / 야간 평일 40,000원·주말 60,000원.","nonresident":"관외 이용 가능(2차 추첨부터 신청). 관외 연습사용료 2,000원.","discounts":"50%: 장애인·활동보조인 1명, 수급자, 보훈대상자 / 40%: 어린이, 노인(65세 이상 결제 시) / 30%: 청소년, 군인. 감면은 하나만 적용, 장비 대여료는 감면 제외.","hole":{"status":"미공개","note":"공식 안내도/홀별 파·거리 표 없음. 미확인 (구장 전화 확인 권장)"},"aliases":["신길파크골프장","안산신길파크골프장","신길공원파크골프장"],"unconfirmed":["홀별 파·거리(공식 미공개)","하절기(7~8월) 시간표 상세","2027년 운영 종료일·개장일(공식 공지 미확인)"],"lat":37.3335,"lon":126.7738,"weatherQuery":"안산 신길동 날씨"},{"id":"ansan-neongan-disabled","region":"ansan","name":"안산시 장애인 전용 파크골프장 (능안운동장)","search":"능안운동장 파크골프장","district":"단원구","addr":"경기도 안산시 단원구 능안로 39-26 (능안운동장 내 장애인론볼경기장 옆, 목내동)","operator":"안산시장애인체육회","holes":9,"roundHoles":9,"comp":"9홀 (약 2,700㎡, 2022-09-21 개장)","phone":"031-481-8713","phoneAlt":"","feeShort":"무료(관내 장애인)","badge":"장애인 전용","badgeKind":"limit","badgeNote":"안산시 관내 장애인 전용 구장이에요(보호자 1인 포함 무료). 일반 시민 이용 대상은 아니에요.","access":"안산시 관내 장애인 전용(보호자 1인 포함 무료 이용). 안산시장애인체육회 홈페이지 접수 또는 전화 사전 예약, 선착순 예약제. 휠체어 장애인 무료 차량운행 서비스 제공.","resMethod":"안산시장애인체육회 홈페이지 온라인 접수 또는 전화(031-481-8713) 사전 예약","resOpen":"미확인 (구장 전화 확인 권장)","resLimit":"선착순 예약제","resNotes":"일반 시민 이용 대상 아님.","hours":"미확인 (구장 전화 확인 권장) — 비공식 집계로 4~12월 09:30~17:00, 토·일 휴무, 12~3월 잔디 생육 휴장 안내가 있으나 공식 공지 미확인.","hoursDetail":"미확인","closed":"주말·공휴일 휴관(2022년 개장 보도 기준). 겨울철 휴장 여부 공식 확인 필요.","roundLimit":"미확인","fee":"무료(안산시 관내 장애인, 보호자 1인 포함)","feeDetail":"","nonresident":"안산시 관외 장애인 이용 여부 미확인","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장). 비공식 집계에 9홀·파33·총 560m·파3 4개/파4 4개/파5 1개 안내가 있으나 공식 근거 미확인."},"aliases":["안산시장애인 파크골프장","능안운동장 파크골프장"],"unconfirmed":["현행 운영시간·휴장일","온라인 예약 오픈 시점","관외 장애인 이용 가능 여부","홀별 파·거리"],"lat":37.319,"lon":126.778,"weatherQuery":"안산 목내동 날씨"},{"id":"daebudo-resort","region":"daebudo","name":"대부도파크골프리조트","search":"대부도파크골프리조트","district":"안산시 단원구 대부도","addr":"경기도 안산시 단원구 선감동 683-61","operator":"주식회사 대부도파크골프리조트(민간)","holes":64,"roundHoles":36,"comp":"홈페이지 명칭 '64홀의 대부도파크골프리조트'(공용코스 36홀 + 펜션시티 관련 18홀 + 공용 이벤트 코스 10홀 등으로 소개). 예약 화면의 1회 이용(3시간 15분)은 36홀 기준으로 안내됨.","phone":"1644-3655","phoneAlt":"","feeShort":"1인 15,000원","badge":"","badgeKind":"","badgeNote":"","access":"민간 유료 구장으로 거주지 제한 없음(누구나 이용 가능). 예약자 이름·휴대전화번호·이용 인원 입력 후 결제.","resMethod":"공식 홈페이지(dparkgolf.com) 실시간 예약 또는 전화(1644-3655) 예약. 신용카드·무통장입금·회원권·적립금 결제.","resOpen":"날짜별 1부·2부·3부 잔여석 실시간 공개(예약 달력). 정확한 오픈 시점 규칙은 공식 안내 미확인","resLimit":"회차별 정원 180명. 평일 이용일 4일 전까지, 주말 이용일 7일 전까지 취소 가능. 이후 30% 위약금, 당일 100% 위약금.","resNotes":"출발 20분 전 스타트 지점 대기 안내가 있음(비공식 정리 인용).","hours":"현재(2026-12) 3부제: 1부 07:45~11:00 / 2부 11:00~14:15 / 3부 14:15~17:15. 회차별 정원 180명. 월별로 시간이 바뀔 수 있음.","hoursDetail":"1회 약 3시간 라운딩 + 15분 교대 시간.","closed":"공식 정기 휴장일 미확인(예약 달력에 월요일 포함 운영 회차 표시됨). 기상·시설 사정에 따른 임시 제한 가능.","roundLimit":"회차당 3시간 15분(라운딩 약 3시간).","fee":"일반 이용 1인 15,000원(2026-12 예약 화면). 거주지·요일 구분 없음(공식 안내 기준).","feeDetail":"카드 결제 시 2%, 무통장입금 시 3% 적립금. 적립금은 10,000원 이상부터 결제금액 최대 90% 사용 가능. 단체 전체 대관·대회는 별도 협의.","nonresident":"거주지 제한 없음(민간 구장).","discounts":"공식 감면 안내 미확인","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장). 홈페이지에 홀별 파·거리 표기 확인되지 않음."},"aliases":["대부도 파크골프장","대부파크골프리조트"],"unconfirmed":["정기 휴장일","예약 오픈 규칙(며칠 전 몇 시)","홀별 파·거리","64홀 중 일반 예약 시 실제 이용 가능 코스 범위(36홀 기준으로 안내됨)"],"lat":37.232,"lon":126.63,"weatherQuery":"안산 대부도 날씨"},{"id":"daebudo-badahyanggi","region":"daebudo","name":"대부바다향기테마파크 파크골프 코스","search":"대부바다향기테마파크","district":"안산시 단원구 대부도","addr":"경기도 안산시 단원구 대부황금로 1480-7 일대 (대부바다향기테마파크 내, 대부북동)","operator":"공식 운영 주체 미확인(지역 동호인 자율 이용·협회 밴드 공지 성격으로 보도됨)","holes":18,"roundHoles":18,"comp":"A·B코스 각 9홀, 총 18홀로 소개되나 지자체 공식 시설 등록 없음","phone":"1899-1720","phoneAlt":"대부도관광안내소","feeShort":"미확인","badge":"비공식 코스 주의","badgeKind":"warn","badgeNote":"지자체 공식 파크골프장으로 등록되지 않은 자율 이용 코스예요. 안산시 공약사업 자료에 “대부도 테마파크 내 잔디공원은 체육시설 목적으로 사용 불가함”이라고 명시되어 있어요. 요금·운영·예약은 공식 확인 전까지 단정하지 않았어요.","access":"지자체 공식 파크골프장으로 등록된 시설이 아님. 안산시 공약사업 자료에 '대부도 테마파크 내 잔디공원은 체육시설 목적으로 사용 불가함'이라고 명시. 현장 자율 이용 형태로 보도됨. 외지인 이용 조건 공식 미확인.","resMethod":"공식 예약 체계 미확인(현장 이용 중심으로 소개됨)","resOpen":"미확인 (구장 전화 확인 권장)","resLimit":"미확인","resNotes":"공식 구장이 아니므로 앱에서 예약 안내를 단정하지 말 것.","hours":"미확인 (구장 전화 확인 권장) — 테마파크는 연중 상시 개방으로 안내되나 파크골프 코스 운영시간은 공식 자료 없음.","hoursDetail":"미확인","closed":"미확인","roundLimit":"미확인","fee":"미확인 (구장 전화 확인 권장). 다수 민간 자료는 무료로 소개하나 공식 근거 없음.","feeDetail":"","nonresident":"미확인 (구장 전화 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장). 민간 사이트에 A/B코스 홀별 거리·파 표가 있으나 공식 근거 아님."},"aliases":["대부도파크골프장","대부바다향기테마파크 파크골프장"],"unconfirmed":["공식 시설명·운영 주체","운영시간·휴장일","요금","예약 방법","외지인 이용 가능 여부","홀별 파·거리"],"lat":37.2817,"lon":126.5784,"weatherQuery":"안산 대부도 날씨"},{"id":"seonjaedo","region":"daebudo","name":"선재도 파크골프장","search":"선재도 파크골프장","district":"인천시 옹진군 영흥면 선재도","addr":"인천광역시 옹진군 영흥면 선재리 일원","operator":"주식회사 대형디앤씨(민간투자) — 옹진군과 2026-03-11 지역상생발전 업무협약","holes":36,"roundHoles":36,"comp":"36홀 규모로 조성(2026년 하반기 준공 목표). 현재 운영 중 코스 구성·홀 수 공식 확인 필요.","phone":"","phoneAlt":"","feeShort":"미확인","badge":"","badgeKind":"","badgeNote":"","access":"민간 투자 시설로 완공 후 지역 주민과 관광객 모두 이용 가능한 생활체육 공간으로 활용 예정(옹진군 보도자료). 현재 운영 조건·요금 공식 미확인.","resMethod":"미확인 (구장 전화 확인 권장)","resOpen":"미확인 (구장 전화 확인 권장)","resLimit":"미확인","resNotes":"민간 시설이므로 공공 구장 예약 체계와 별개일 것으로 추정되나 확인 필요.","hours":"미확인 (구장 전화 확인 권장)","hoursDetail":"미확인","closed":"미확인","roundLimit":"미확인","fee":"미확인 (구장 전화 확인 권장)","feeDetail":"","nonresident":"미확인 (구장 전화 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["선재도 파크골프장(36홀, 조성 중/운영)"],"unconfirmed":["현재 운영 여부·개장일","운영시간·휴장일","요금","예약 방법","연락처","홀별 파·거리"],"lat":37.2462,"lon":126.5271,"weatherQuery":"인천 옹진군 선재도 날씨"},{"id":"siheung-huimang","region":"siheung","name":"희망공원 파크골프장","search":"희망공원 파크골프장","district":"정왕동","addr":"경기도 시흥시 군자천로131번길 64 (정왕동 1358)","operator":"시흥도시공사","holes":18,"roundHoles":18,"comp":"A코스 9홀 + B코스 9홀, 휴게실","phone":"031-8084-0145","phoneAlt":"031-8084-0146","feeShort":"평일 관내 3,000·관외 4,500 / 주말 4,000·6,000","badge":"","badgeKind":"","badgeNote":"","access":"만 19세 이상. 시흥시민·관외 모두 이용 가능(요금 차등). 시흥도시공사 통합예약 서비스(sportsapp.shsi.or.kr) 회원가입자만 접수 가능. 1개조 3~4명 구성 원칙, 신분증 지참, 등산화·구두·장화 착용 입장 불가, 경기 중 금연·금주, 라운딩 중 교육 금지.","resMethod":"시흥도시공사 통합예약 서비스 회원가입 후 회차별 현장 선착순 접수(부별 80명). 카드결제만 가능.","resOpen":"회차별 현장 선착순(온라인 사전 날짜·타석 예약 아님). 접수 시작 시각 공식 미확인.","resLimit":"각 부별 선착순 80명","resNotes":"시흥시 공지(2026-08-26)는 '별도 사전예약 없음'으로 안내하나, 시흥도시공사 안내는 회원가입 후 회차별 현장 접수 방식.","hours":"평일 08:00~21:30 / 주말·공휴일 08:00~18:00. 1부 08:00~11:00, 2부 11:30~14:30, 3부 15:00~18:00, 4부 18:30~21:30(평일만). 하절기(7/1~8/31): 1부 06:00~09:00, 2부 09:30~12:30, 3부 미운영, 4부 18:30~21:30(평일만).","hoursDetail":"2026-09-01부터 정상 운영시간표 적용(시흥도시공사).","closed":"매주 월요일","roundLimit":"1개 회차 3시간","fee":"성인(만 19세 이상) 1인 기준: 평일 관내 3,000원 / 관외 4,500원, 주말·공휴일 관내 4,000원 / 관외 6,000원. 카드결제만 가능(현금 불가).","feeDetail":"","nonresident":"관외 이용 가능(요금 별도).","discounts":"공식 안내 외 추가 감면 미확인","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["희망공원파크골프장"],"unconfirmed":["현장 접수 시작 시각","홀별 파·거리","감면 기준"],"lat":37.337,"lon":126.7148,"weatherQuery":"시흥 정왕동 날씨"},{"id":"siheung-janghyeon","region":"siheung","name":"장현파크골프장","search":"장현파크골프장","district":"장현동(연성동)","addr":"경기도 시흥시 장현동 702-1 (연성 체육공원 1호)","operator":"시흥시 위탁(지체장애인연맹) — 시흥시 체육진흥과 관리","holes":9,"roundHoles":9,"comp":"9홀","phone":"031-310-3159","phoneAlt":"","feeShort":"무료","badge":"","badgeKind":"","badgeNote":"","access":"무료. 사전 예약 없이 운영시간 내 현장 이용. 레슨·강사 연계 없음, 골프채 대여·판매 없음(개인 장비 지참).","resMethod":"현장 이용(사전예약 없음)","resOpen":"해당 없음","resLimit":"공식 정원·대기 방식 미확인","resNotes":"시흥시 체육진흥과 2026-08-26 '파크골프장 관련 추가 공지' 기준.","hours":"06:00~18:00 (시흥시 2026-08-22 공지 기준). 폭염특보 발효 시 12:00~16:00 미운영.","hoursDetail":"계절별 별도 시간표 공식 미확인.","closed":"매주 월요일","roundLimit":"미확인","fee":"무료","feeDetail":"","nonresident":"관외 주민 이용 조건·요금 공식 안내 미확인(구장/시흥시 체육진흥과 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["연성동 장현파크골프장","체육공원 1호 파크골프장"],"unconfirmed":["관외 주민 이용 가능 여부","정원·현장 입장 절차","동절기 운영시간","홀별 파·거리"],"lat":37.3821,"lon":126.8057,"weatherQuery":"시흥 장현동 날씨"},{"id":"siheung-dani","region":"siheung","name":"다니파크골프장","search":"다니파크골프장","district":"조남동(목감동)","addr":"경기도 시흥시 마산로 43 (조남동 689, 다니체육공원 내)","operator":"시흥시 직영(체육진흥과)","holes":9,"roundHoles":9,"comp":"9홀","phone":"031-310-3159","phoneAlt":"","feeShort":"무료","badge":"","badgeKind":"","badgeNote":"","access":"무료. 사전 예약 없이 현장 이용. 골프채 대여·판매 없음, 레슨 없음.","resMethod":"현장 이용(사전예약 없음)","resOpen":"해당 없음","resLimit":"공식 정원·대기 방식 미확인","resNotes":"시흥시 2026-08-26 추가 공지 기준.","hours":"09:00~18:00 (시흥시 2026-08-22 공지 기준). 폭염특보 발효 시 12:00~16:00 미운영.","hoursDetail":"계절별 별도 시간표 공식 미확인.","closed":"매주 월요일","roundLimit":"미확인","fee":"무료","feeDetail":"","nonresident":"관외 주민 이용 조건 공식 안내 미확인(확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["다니체육공원 파크골프장","다니파크골프장(목감동)"],"unconfirmed":["관외 주민 이용 가능 여부","정원·현장 입장 절차","동절기 운영시간","홀별 파·거리"],"lat":37.3758,"lon":126.8565,"weatherQuery":"시흥 조남동 날씨"},{"id":"siheung-eungye","region":"siheung","name":"은계파크골프장","search":"은계파크골프장","district":"은행동","addr":"경기도 시흥시 은행동 670 (은계 수변공원 3호)","operator":"시흥시(2026-10-02 시흥시체육회 수탁자 선정)","holes":9,"roundHoles":9,"comp":"9홀, 대지면적 8,711㎡ (2026년 준공), 관리동·화장실","phone":"031-310-3159","phoneAlt":"","feeShort":"무료","badge":"","badgeKind":"","badgeNote":"","access":"무료. 사전 예약 없이 현장 이용. 골프채 대여·판매 없음, 레슨 없음.","resMethod":"현장 이용(사전예약 없음)","resOpen":"해당 없음","resLimit":"공식 정원·대기 방식 미확인","resNotes":"수탁자 변경(시흥시체육회) 이후 운영시간·이용 방식 변경 여부 확인 필요.","hours":"09:00~18:00 (시흥시 2026-08-22 공지 기준). 폭염특보 발효 시 12:00~16:00 미운영.","hoursDetail":"계절별 별도 시간표 공식 미확인.","closed":"매주 월요일","roundLimit":"미확인","fee":"무료","feeDetail":"","nonresident":"관외 주민 이용 조건 공식 안내 미확인(확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["은계 수변공원3호 파크골프장"],"unconfirmed":["수탁자 선정 이후 최신 운영시간","관외 주민 이용 가능 여부","홀별 파·거리"],"lat":37.4456,"lon":126.8063,"weatherQuery":"시흥 은행동 날씨"},{"id":"bucheon-sangdong","region":"bucheon","name":"상동영상문화단지 임시 파크골프장","search":"상동영상문화단지","district":"원미구 상동","addr":"경기도 부천시 원미구 길주로 1 (상동 영상문화단지 내, 상동 529-39 일대)","operator":"부천시(체육진흥과) — 부천시파크골프협회·동호인 주도 조성(2026-03-05 개장)","holes":18,"roundHoles":18,"comp":"18홀 (A·B코스 각 9홀, 부지 약 33,200㎡)","phone":"032-625-2504","phoneAlt":"032-625-2501","feeShort":"무료","badge":"","badgeKind":"","badgeNote":"","access":"임시 시설(상동 영상문화단지 복합개발 착공 전까지 2~3년 단기 운영). 무료·현장 이용으로 안내되나 공식 출입 자격(협회 회원 중심 여부) 미확인. 지역 언론 보도에는 '부천시파크골프협회 등록·클럽 가입 회원 수시 이용'으로 소개됨.","resMethod":"현장 이용(공식 온라인 예약 페이지 미확인)","resOpen":"해당 없음(공식 미확인)","resLimit":"미확인","resNotes":"부천시 공공서비스예약(reserv.bucheon.go.kr)에 파크골프장 전용 예약 항목이 확인되지 않음.","hours":"미확인 (구장 전화 확인 권장). 민간 집계에는 9~6월 07:30~16:30 / 7~8월 06:30~20:00, 월요일 휴장 안내가 있으나 공식 공지 미확인.","hoursDetail":"미확인","closed":"미확인(민간 집계상 매주 월요일)","roundLimit":"미확인","fee":"무료(부천시·민간 집계 공통)","feeDetail":"","nonresident":"미확인 (구장 전화 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["상동파크골프장","영상문화단지 임시 파크골프장"],"unconfirmed":["운영시간·휴장일","출입 자격(일반 시민 개방 여부, 협회 회원 전용 여부)","관외 주민 이용 가능 여부","홀별 파·거리"],"lat":37.5081,"lon":126.7425,"weatherQuery":"부천 상동 날씨"},{"id":"bucheon-kkachiul","region":"bucheon","name":"까치울정수장 파크골프장","search":"까치울정수장","district":"오정구 작동","addr":"경기도 부천시 오정구 작동 산 60-8 (까치울정수장 내, 길주로 691)","operator":"부천시 체육진흥과","holes":9,"roundHoles":9,"comp":"9홀 (약 4,500㎡)","phone":"032-625-2504","phoneAlt":"032-625-2481","feeShort":"무료","badge":"","badgeKind":"","badgeNote":"","access":"임시 시설·무료. 2026년 4월 개장. 세부 출입 자격 공식 미확인.","resMethod":"현장 이용(공식 온라인 예약 미확인)","resOpen":"해당 없음","resLimit":"미확인","resNotes":"","hours":"미확인 (구장 전화 확인 권장). 민간 집계에는 9~6월 10:00~17:00 / 7~8월 09:30~17:30 안내.","hoursDetail":"미확인","closed":"미확인","roundLimit":"미확인","fee":"무료(민간 집계)","feeDetail":"","nonresident":"미확인 (구장 전화 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["까치울임시파크골프장"],"unconfirmed":["운영시간·휴장일","출입 자격","관외 주민 이용 가능 여부","홀별 파·거리"],"lat":37.517,"lon":126.813,"weatherQuery":"부천 작동 날씨"},{"id":"bucheon-jonghap","region":"bucheon","name":"부천종합운동장 임시 파크골프장","search":"부천종합운동장","district":"원미구 춘의동","addr":"경기도 부천시 원미구 소사로 482 (춘의동, 부천종합운동장 내 구 야구장 부지)","operator":"부천도시공사(관리·운영) — 보도 기준","holes":9,"roundHoles":9,"comp":"9홀 (면적 약 5,760~5,970㎡)","phone":"032-625-2504","phoneAlt":"032-625-2481","feeShort":"무료","badge":"장애인 전용","badgeKind":"limit","badgeNote":"지역 언론 보도에 장애인 전용으로 사용된다고 언급된 임시 구장이에요. 일반 개인 이용 가능 여부는 부천시에 확인이 필요해요.","access":"임시 시설·무료. 지역 언론 보도에 '장애인 전용 파크골프장으로 사용' 언급이 있어 일반 개인 이용 가능 여부 공식 확인 필요. 단체 예약 배정 시간대 존재 가능.","resMethod":"미확인 (구장 전화 확인 권장)","resOpen":"미확인","resLimit":"미확인","resNotes":"부천시 공공서비스예약에 파크골프장 전용 예약 항목 미확인.","hours":"미확인 (구장 전화 확인 권장) — 과거 부천시의회 답변에 09:00~18:00 무료 운영 기록.","hoursDetail":"미확인","closed":"미확인","roundLimit":"미확인","fee":"무료(과거 공식 답변·민간 집계)","feeDetail":"","nonresident":"미확인 (구장 전화 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["부천종합운동장 파크골프장","종합운동장 내 임시 파크골프장"],"unconfirmed":["출입 자격(장애인 전용 여부, 일반 개인 이용 가능 여부)","운영시간·휴장일","예약 방법","홀별 파·거리"],"lat":37.5025,"lon":126.799,"weatherQuery":"부천 춘의동 날씨"},{"id":"bucheon-nambu","region":"bucheon","name":"남부수자원생태공원 파크골프장","search":"남부수자원생태공원","district":"소사구 옥길동","addr":"경기도 부천시 소사구 옥길동 454-1 (남부수자원생태공원 내)","operator":"부천시 체육진흥과 / 부천남부수자원생태공원(민간 집계)","holes":9,"roundHoles":9,"comp":"9홀 (약 4,000㎡)","phone":"032-625-2504","phoneAlt":"02-2060-4855","feeShort":"무료","badge":"","badgeKind":"","badgeNote":"","access":"임시 시설·무료. 세부 출입 자격 공식 미확인.","resMethod":"현장 이용(공식 온라인 예약 미확인)","resOpen":"해당 없음","resLimit":"미확인","resNotes":"","hours":"미확인 (구장 전화 확인 권장) — 과거 부천시의회 답변·민간 집계에 오전 07:00~12:00(9~6월), 07:00/06:30~12:00(7~8월), 일요일 휴무 안내.","hoursDetail":"미확인","closed":"미확인(민간 집계상 일요일)","roundLimit":"미확인","fee":"무료(과거 공식 답변·민간 집계)","feeDetail":"","nonresident":"미확인 (구장 전화 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["옥길구장"],"unconfirmed":["운영시간·휴장일","출입 자격","관외 주민 이용 가능 여부","홀별 파·거리"],"lat":37.4681,"lon":126.8283,"weatherQuery":"부천 옥길동 날씨"},{"id":"hwaseong-dongtan","region":"hwaseong","name":"동탄2수질복원센터 파크골프장","search":"동탄2수질복원센터 파크골프장","district":"동탄구 방교동","addr":"경기도 화성시 동탄구 방교동 795 (도로명 동탄산단7길 74 일대, 동탄2수질복원센터 내)","operator":"화성도시공사","holes":18,"roundHoles":18,"comp":"18홀(A코스 9홀 + B코스 9홀, 약 21,045㎡) — 공사 공식 페이지에는 위치·연락처만 있고 홀 수는 비공식 정리 기준","phone":"031-378-1294","phoneAlt":"031-378-0194 (예약번호)","feeShort":"1인 9홀 평일 3,000·공휴일 4,000(조례)","badge":"","badgeKind":"","badgeNote":"","access":"화성시민·관외 모두 이용. 비공식 정리 기준: 화성시민 현장 선착순, 관외(타 지역) 이용객은 전화 예약 필수(이용 전날 15:00~18:00, 하루 40명 제한). 공식 페이지에는 '예약번호 031-378-0194'만 표기.","resMethod":"전화 예약(예약번호 031-378-0194) / 화성시민 현장 선착순(비공식 정리)","resOpen":"미확인 (구장 전화 확인 권장) — 비공식 정리에 관외 이용 전날 15:00~18:00 예약 안내","resLimit":"관외 하루 40명(오전 20·오후 20) 제한 안내(비공식)","resNotes":"화성특례시 통합예약시스템(yeyak.hscity.go.kr)에는 봉담 스크린파크골프장만 올라와 있고 이 구장은 전화 예약 안내.","hours":"미확인 (구장 전화 확인 권장) — 비공식 안내로 하절기(3~10월) 06:00~20:00 / 동절기(11~2월) 08:00~18:00(안내판에 따라 07:30~일몰).","hoursDetail":"미확인","closed":"매주 월요일, 설날·추석 당일(비공식). 매년 봄(3월~4월) 잔디 생육·시설 보수 휴장 사례 있음(2026년 3/2~4/30).","roundLimit":"미확인","fee":"화성시 체육시설 조례 기준: 1인 9홀 평일 3,000원 / 공휴일·토요일 4,000원. 카드 결제만 가능(현금 불가, 비공식). 회원권 1개월 50,000원·3개월 130,000원·6개월 220,000원·12개월 350,000원.","feeDetail":"감면: 65세 이상·장애인·국가유공자·기초수급자 50%, 다자녀 등 별도(조례).","nonresident":"관외 이용 시 전화 예약 필요·요금 별도 안내(비공식). 공식 안내 문구 미확인.","discounts":"화성시 체육시설 조례 감면율 적용","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["동탄 파크골프장","동탄제2신도시 파크골프장","동탄2신도시 파크골프장"],"unconfirmed":["운영시간·휴장일 공식 표","예약 오픈 시점과 관외 인원 제한","요금표 원문","홀별 파·거리"],"lat":37.1755,"lon":127.0928,"weatherQuery":"화성 방교동 날씨"},{"id":"hwaseong-hyangnam","region":"hwaseong","name":"향남오음공원 파크골프장","search":"향남오음공원 파크골프장","district":"만세구 향남읍","addr":"경기도 화성시 만세구 향남읍 하길리 1512 (오음공원 내, 향남2지구)","operator":"화성도시공사","holes":9,"roundHoles":9,"comp":"9홀 (오음공원 내)","phone":"031-8059-5983","phoneAlt":"031-8059-3274 (체육시설2부 사무실)","feeShort":"조례 기준 평일 3,000·공휴일 4,000","badge":"","badgeKind":"","badgeNote":"","access":"화성시민·관외 모두 이용 가능(현장 선착순, 비공식). 화성시민/일반 사용료 구분 조례 개정(2026-10).","resMethod":"미확인(전화 031-8059-5983 확인 권장) — 공식 페이지에는 '예약번호'만 표기","resOpen":"미확인 (구장 전화 확인 권장)","resLimit":"미확인","resNotes":"비공식 정리 일부는 '온라인 선착순(화성특례시 통합예약)'으로 소개하나, 통합예약 목록에는 봉담 스크린만 확인됨.","hours":"미확인 (구장 전화 확인 권장) — 비공식 집계로 하절기 08:00~18:00 / 동절기 09:00~17:00.","hoursDetail":"미확인","closed":"매주 월요일(비공식)","roundLimit":"미확인","fee":"화성시 체육시설 조례 기준: 1인 9홀 평일 3,000원 / 공휴일·토요일 4,000원. (비공식 정리에 관내 2,000원 안내도 있어 상충 — 공식 확인 필요)","feeDetail":"","nonresident":"비공식 정리에 관외 이용 가능·공휴일 4,000원 안내. 공식 문구 미확인.","discounts":"화성시 체육시설 조례 감면율 적용","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["향남2지구 파크골프장"],"unconfirmed":["예약 방법·오픈 시점","운영시간·휴장일","요금(관내 2,000원설 vs 조례 3,000원설 상충)","홀별 파·거리"],"lat":37.0981,"lon":126.9176,"weatherQuery":"화성 향남읍 날씨"},{"id":"hwaseong-bongdam-screen","region":"hwaseong","name":"봉담다목적체육관 스크린파크골프장","search":"봉담다목적체육관","district":"효행구 봉담읍","addr":"경기도 화성시 효행구 봉담읍 상리3길 36 (봉담다목적체육관 내)","operator":"화성도시공사","holes":null,"roundHoles":18,"comp":"실내 스크린파크골프 시스템 1면(컨테이너 1동). 야외 9/18홀 구장이 아님.","phone":"031-8059-3274","phoneAlt":"031-278-9531 (봉담다목적체육관 예약번호)","feeShort":"유료","badge":"","badgeKind":"","badgeNote":"","access":"실내 유료 시설. 화성특례시 통합예약시스템에서 온라인 예약.","resMethod":"화성특례시 통합예약시스템 온라인 예약(유료)","resOpen":"미확인(예약 페이지 확인 권장)","resLimit":"미확인","resNotes":"2025-11-05 개장 안내.","hours":"미확인(예약 페이지 확인 권장)","hoursDetail":"","closed":"미확인","roundLimit":"미확인","fee":"유료(금액 미확인)","feeDetail":"","nonresident":"미확인","discounts":"","hole":{"status":"미공개","note":"스크린 시설로 홀별 파·거리 없음"},"aliases":["봉담 스크린파크골프장"],"unconfirmed":["요금·운영시간·예약 규칙"],"lat":37.2287,"lon":126.9498,"weatherQuery":"화성 봉담읍 날씨"},{"id":"incheon-songdo","region":"incheon","name":"송도달빛공원 파크골프장","search":"송도달빛공원 파크골프장","district":"연수구 송도동","addr":"인천광역시 연수구 송도동 1 (달빛공원 내, 송도2교 북측)","operator":"인천시설공단 송도공원사업단","holes":18,"roundHoles":18,"comp":"A코스 9홀 + B코스 9홀 (각 파33, A 652m / B 653m, 합계 파66·1,305m)","phone":"032-456-5501","phoneAlt":"032-456-5502 / 032-456-2867","feeShort":"2시간 2,200원(감면 1,100)","badge":"","badgeKind":"","badgeNote":"","access":"개인회원 누구나 가능. 4명 1팀 구성 권장. 굽 있는 구두·부츠 입장 불가. 신분증·감면증빙 지참.","resMethod":"당일 접수(현장 발권 + 온라인). 온라인은 인천시설공단 통합예약 관람신청에서 부별 예약 후 E-Ticket 제시. 1부는 인터넷 예약, 2~5부는 당일 현장접수(2026-04 FAQ 기준).","resOpen":"매일 07:00 오픈(당일 예약만, 2026-04 FAQ) — 안내 페이지에는 '매주 월요일 14:00~이용 전일'로도 표기되어 공식 안내 간 차이 있음.","resLimit":"1일 1인 2부까지 예약 가능, 연속 이용 불가. 온라인 예약분과 현장 발권분을 부별 절반씩(온라인 44명·현장 44명, 시범운영 기준) 운영.","resNotes":"부별 입장 정원 88명.","hours":"4월·10~12월: 1부 08:00~10:00 / 2부 10:20~12:20 / 3부 12:40~14:40 / 4부 15:00~17:00. 5~9월: 1부 08:00~10:00 / 2부 10:15~12:15 / 3부 12:30~14:30 / 4부 14:45~16:45 / 5부 17:00~19:00.","hoursDetail":"발권 시각: 4월·10~12월 1부 07:30, 2부 09:50, 3부 12:10, 4부 14:30.","closed":"매주 월요일, 설날, 추석, 동절기(1월~3월). 시설 보수 시 휴관.","roundLimit":"1회 2시간","fee":"1회 2시간 기준: 일반 2,200원 / 군인·청소년 1,100원 / 어린이 1,100원 / 장비대여료 1,100원(1회). 주차장 유료(2시간 무료, 1일 4,000원, 2025 FAQ 기준).","feeDetail":"","nonresident":"지역 제한 문구 없음. 현장 발권·당일 접수 가능.","discounts":"장애인, 국가유공자, 65세 이상 어르신(인천광역시 도시공원 및 녹지 조례).","hole":{"status":"공개","note":"","parTotal":66,"distTotal":1305,"courses":[{"course":"A","parTotal":33,"distTotal":652,"holes":[{"hole":1,"par":3,"dist":54},{"hole":2,"par":4,"dist":80},{"hole":3,"par":4,"dist":90},{"hole":4,"par":3,"dist":48},{"hole":5,"par":4,"dist":94},{"hole":6,"par":3,"dist":50},{"hole":7,"par":3,"dist":42},{"hole":8,"par":5,"dist":130},{"hole":9,"par":4,"dist":64}]},{"course":"B","parTotal":33,"distTotal":653,"holes":[{"hole":1,"par":4,"dist":85},{"hole":2,"par":4,"dist":85},{"hole":3,"par":5,"dist":121},{"hole":4,"par":3,"dist":55},{"hole":5,"par":3,"dist":47},{"hole":6,"par":4,"dist":65},{"hole":7,"par":3,"dist":57},{"hole":8,"par":3,"dist":41},{"hole":9,"par":4,"dist":97}]}],"sourceNote":"인천시설공단 송도공원 파크골프장 안내도 원문 표"},"aliases":["송도 파크골프장","달빛공원 파크골프장"],"unconfirmed":["온라인 예약 오픈 시각(매일 07:00 당일분 vs 매주 월 14:00 주간분) 공식 안내 상충 — 전화 확인 권장","동절기 휴장 정확한 시작·종료일"],"lat":37.403,"lon":126.6489,"weatherQuery":"인천 송도동 날씨"},{"id":"incheon-seonhak","region":"incheon","name":"선학파크골프장","search":"선학파크골프장","district":"연수구 선학동","addr":"인천광역시 연수구 경원대로 526 (선학경기장 내, 선학국제빙상경기장 옆)","operator":"인천광역시체육회 (인천시 시립공공체육시설)","holes":9,"roundHoles":9,"comp":"9홀 (부지 18,518㎡, 2017년 건립). 비공식 안내: 파3 4개·파4 4개·파5 1개","phone":"032-821-5721","phoneAlt":"","feeShort":"2시간 2,200원","badge":"","badgeKind":"","badgeNote":"","access":"지역 제한 없음(현장 선착순 2~4부 누구나). 온라인 예약은 인천시민 본인·동반자만. 1팀 3~4명 구성 원칙, 신분증 지참.","resMethod":"인천광역시체육회 홈페이지(icsports.or.kr) 인터넷 예약(인천시민 한정) + 현장 선착순 접수.","resOpen":"매주 월요일 14:00 오픈, 그 주 화요일~일요일 이용분. 1인 주 2회·1일 1회, 동반 1인까지.","resLimit":"1부 온라인 전용(50명, 취소분 현장 대기 불가) / 2~4부 온라인 28명·현장 22명(2026년 10~12월 안내 기준).","resNotes":"온라인 예약자·동반자 모두 인천시민 확인(신분증). 결제는 현장.","hours":"이용수칙(2026-05-13): 4월·10~12월 08:00~18:00 / 5~9월 07:00~19:00. 2026년 10~12월 4부제: 08:00~10:00 / 10:20~12:20 / 12:40~14:40 / 15:00~17:00.","hoursDetail":"계절·월별 운영 안내는 인천광역시체육회 누리집 '선학파크골프장 새소식' 확인.","closed":"매주 월요일, 1월 1일, 5월 1일, 설·추석 연휴(전날·당일·다음날), 동절기(1~3월 휴장, 2027년 4월 1일 재개 예정).","roundLimit":"1회 2시간","fee":"1회 2시간 기준: 일반 2,200원 / 군인·청소년 1,100원 / 어린이 1,100원 / 장비대여 1,100원.","feeDetail":"","nonresident":"관외 이용 가능(현장 선착순 2~4부, 지역 제한 없음). 요금 동일(2,200원).","discounts":"65세 이상·장애인·국가유공자·기초수급자·다자녀 등 50%, 병역명문가 30% 감면(증빙 지참).","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장). 비공식 안내에 파3 4개·파4 4개·파5 1개(파33 추정)가 있으나 공식 안내도 미확인."},"aliases":["선학 파크골프장"],"unconfirmed":["홀별 파·거리","월별 운영시간표(게시판 공지로 확인 필요)"],"lat":37.4289,"lon":126.7022,"weatherQuery":"인천 선학동 날씨"},{"id":"incheon-cheongna","region":"incheon","name":"청라 파크골프장 (공촌유수지)","search":"청라 파크골프장","district":"서해구 청라국제도시(공촌유수지)","addr":"인천광역시 서해구 첨단서로 130 (공촌유수지 체육시설)","operator":"인천시설공단 청라도시기반사업단","holes":18,"roundHoles":18,"comp":"18홀 (천연잔디 약 22,500㎡ — 인천시 정책자료 기준)","phone":"032-456-2705","phoneAlt":"032-456-2724 / 032-473-8307","feeShort":"2시간 2,200원(감면 1,100)","badge":"","badgeKind":"","badgeNote":"","access":"현장 접수는 누구나(차수당 50명 선착순). 온라인 예약은 인천시민에 한함(1차는 온라인 100%). 신분증·감면증빙 지참, 파크골프 경기 외 목적 사용 불가.","resMethod":"현장 50%(이용 1시간 전부터 차수별 50명 선착순 발권) + 온라인 50%(인천시설공단 통합예약, 인천시민 한함). 1차는 온라인 예약 100%.","resOpen":"매주 월요일 14:00, 그 주 화~일요일 이용분 온라인 예약. 온라인 접수 후 10시간 내 미결제 시 취소. 당일 예약 불가(전날까지).","resLimit":"차수별 50명 현장 + 온라인 50%. 1인당 예약 횟수 제한 공식 확인 필요.","resNotes":"결제: 현장 신용카드, 온라인 예약(동반)자는 인천시민 확인.","hours":"10월~4월: 1차 08:00~10:00 / 2차 10:20~12:20 / 3차 12:40~14:40 / 4차 15:00~17:00. 5~6월·9월: 5차까지(1차 08:00~10:00, 5차 17:00~19:00). 7~8월: 1차 07:00~09:00, 2차 09:10~11:10, 3차 11:20~13:20, 4차 15:00~17:00, 5차 17:10~19:10.","hoursDetail":"","closed":"매주 월요일, 1월 1일, 설·추석 연휴(전일·당일), 4월 1일~5월 12일 천연잔디 식재 휴장, 시설 긴급 정비·기상 악화 시.","roundLimit":"1회 2시간","fee":"1회 2시간 기준: 일반 2,200원 / 감면대상 1,100원. 파크골프채 대여 1,100원(2시간).","feeDetail":"","nonresident":"현장 50%는 지역 제한 없음. 온라인 예약은 인천시민만.","discounts":"군인, 청소년, 어린이, 경로(65세 이상), 장애인, 국가유공자 등, 다자녀.","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["청라파크골프장","공촌유수지 파크골프장"],"unconfirmed":["홀별 파·거리","1인당 예약 횟수 제한"],"oldIds":["incheon-gongchon"],"lat":37.5436,"lon":126.6161,"weatherQuery":"인천 청라 날씨"},{"id":"incheon-yeongjong-midan","region":"incheon","name":"미단시티체육공원 파크골프장","search":"미단시티체육공원","district":"영종구 운북동(구 중구)","addr":"인천광역시 영종구 운북동 1279 (미단시티체육공원 내, 면적 17,161.4㎡)","operator":"인천제물포구시설관리공단 공원관리팀(2026-06까지 인천중구시설관리공단)","holes":18,"roundHoles":18,"comp":"18홀 (2026-03-18 준공, 2026-05-07 정식 개장)","phone":"032-850-1485","phoneAlt":"032-820-0412 (현장사무실) / 032-850-1468~9 (영종국민체육센터)","feeShort":"2시간 2,000원","badge":"","badgeKind":"","badgeNote":"","access":"온라인 예약은 영종구민 한정(동반 1인도 영종구민). 현장 발권(2부~)은 지역 제한 없음. 부마다 시작 30분 경과 후 신규 입장 불가. 신분증·감면 서류 지참.","resMethod":"영종국민체육센터 홈페이지 온라인 예약(영종구민) + 현장 선착순 발권. 1부 온라인 100%, 2부~ 온라인 50% + 현장 50%.","resOpen":"매주 월요일 14:00, 해당 주 화요일~일요일 이용분. 일 1회, 동반 1인까지(총 2명).","resLimit":"부별 정원 88명. 노쇼 3회 누적 시 다음 달 예약 제한.","resNotes":"2026-07-06부터 예약 대상이 중구 구민→영종구 구민으로 변경.","hours":"동절기(11~2월) 4부제: 1부 08:00~10:00 / 2부 10:20~12:20 / 3부 12:40~14:40 / 4부 15:00~17:00. 하절기(5~10월) 5부제: 1부 08:00~10:00 / 2부 10:15~12:15 / 3부 12:30~14:30 / 4부 14:45~16:45 / 5부 17:00~19:00 (혹서기 7~8월 3부 운영 제한). 2026-10-06부터 4부제.","hoursDetail":"","closed":"매주 월요일, 공휴일, 강우·강설, 시설 보수 시. 매년 3~4월 잔디 생육 휴장.","roundLimit":"1회 2시간","fee":"1회 2시간 2,000원(현장 카드 결제만). 65세 이상·장애인·국가유공자 등 50% 감면(인천광역시 도시공원 및 녹지 조례).","feeDetail":"","nonresident":"현장 발권(2부~) 50%는 누구나 가능. 온라인 예약은 영종구민만.","discounts":"65세 이상, 장애인, 국가유공자 등 50% 감면","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["영종 미단시티 파크골프장","미단체육공원 파크골프장"],"unconfirmed":["홀별 파·거리","2026-10-06 이후 최신 계절별 시간표(공지 게시판 확인 필요)"],"lat":37.5182,"lon":126.5358,"weatherQuery":"인천 운북동 날씨"},{"id":"incheon-jangsu","region":"incheon","name":"장수파크골프장","search":"장수파크골프장","district":"남동구 장수동","addr":"인천광역시 남동구 장수동 산132-6 (장수배수지 부지, 일부 자료 백범로 64/만수동 668 표기)","operator":"인천광역시장애인체육회 (부지: 인천광역시상수도사업본부)","holes":18,"roundHoles":18,"comp":"18홀 (일부 비공식 자료 파66)","phone":"032-425-9924","phoneAlt":"032-425-9930 (생활체육)","feeShort":"미확인(무료로 소개됨)","badge":"장애인 체육인 대상","badgeKind":"limit","badgeNote":"인천광역시장애인체육회가 운영하는 장애인 체육인 대상 시설로 안내돼요. 일반 시민 자유 이용 가능 여부는 공식 확인이 필요해요.","access":"사용허가 조건상 장애인 체육인 대상 시설로 안내되어 일반 시민 자유 이용 제한 가능성. 일반 개방 여부 공식 확인 필요.","resMethod":"인천시설공단 통합예약 대상 아님. 인천광역시장애인체육회에 이용 자격·절차 문의(전화 032-425-9924).","resOpen":"미확인 (구장 전화 확인 권장)","resLimit":"미확인","resNotes":"공식 온라인 예약 페이지 확인되지 않음.","hours":"미확인 (구장 전화 확인 권장) — 비공식 자료에 09:00~18:00, 4월 정기 휴장 안내가 있으나 공식 운영시간표 미확인.","hoursDetail":"미확인","closed":"미확인(비공식: 매년 4월 정기 휴장)","roundLimit":"미확인","fee":"미확인(많은 민간 자료에 무료로 소개되나 공식 요금표 미확인)","feeDetail":"","nonresident":"미확인 (구장 전화 확인 권장)","discounts":"","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["장수배수지 파크골프장","인천 장수파크골프장"],"unconfirmed":["일반 시민 이용 가능 여부(장애인 체육인 전용 여부)","운영시간·휴장일","요금","예약 방법","홀별 파·거리"],"lat":37.4538,"lon":126.7525,"weatherQuery":"인천 장수동 날씨"},{"id":"incheon-asiad","region":"incheon","name":"인천아시아드주경기장 파크골프장","search":"인천아시아드주경기장","district":"서해구 연희동","addr":"인천광역시 서해구 봉수대로 806 (인천아시아드주경기장 남측, 염곡로 663 / 연희동 826)","operator":"인천시설공단 아시아드경기장사업단","holes":36,"roundHoles":36,"comp":"36홀 (A·B·C·D 4개 코스, 면적 약 45,250㎡). 부별 정원 200명.","phone":"032-456-2132","phoneAlt":"032-456-2133 / 032-456-2100","feeShort":"2시간 2,200원","badge":"","badgeKind":"","badgeNote":"","access":"온라인 예약은 인천시민만(주 2회·일 1회·동반 1인). 현장 접수 2~4부는 인천시민 외 가능. 이용 시간 전까지 현장 도착 필수(정시 미도착 시 취소).","resMethod":"인천시설공단 통합예약(reserve.insiseol.or.kr) 파크골프>아시아드파크골프장 온라인 예약 + 현장 접수. 1부 온라인 100%, 2~4부 온라인 90%(180명)·현장 10%(20명).","resOpen":"매주 월요일 14:00 오픈, 그 주 화요일~일요일 이용분. 예약 취소는 이용일 전날까지.","resLimit":"부별 200명. 주 2회·일 1회·동반 1인. 부정 예약 시 최대 1년 제한.","resNotes":"예약 관련 문의 032-456-2132, 2133(08:00~17:00).","hours":"동절기(2026-09-28~) 4부제: 08:00~10:00 / 10:20~12:20 / 12:40~14:40 / 15:00~17:00. 하절기 5부제(08:00~19:00), 혹서기 별도 시간표.","hoursDetail":"현장 발권: 2부 09:20~09:30, 3부 11:40~11:50, 4부 14:00~14:10(1부 현장 발권 없음) — 시설공단 사업단 공지 정리 기준.","closed":"매주 월요일, 신정, 설 연휴, 추석 연휴, 시설 긴급복구·정비 시. 매년 4~5월 잔디 관리 휴장.","roundLimit":"1회 2시간","fee":"1회 2시간 1인 기준: 일반 2,200원 / 군인·청소년·어린이 1,100원 / 장비 대여 1,100원.","feeDetail":"","nonresident":"온라인 예약 불가(인천시민만). 2~4부 현장 접수 10%(20명) 가능.","discounts":"65세 이상·장애인·국가유공자·기초수급자·다자녀 등 50% 감면, 병역명문가 30%.","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["아시아드파크골프장","인천 아시아드 파크골프장"],"unconfirmed":["홀별 파·거리","동절기 시간표 공식 공지 원문","주차요금"],"lat":37.548,"lon":126.6677,"weatherQuery":"인천 연희동 날씨"},{"id":"incheon-gyeyang","region":"incheon","name":"계양파크골프장","search":"계양파크골프장","district":"계양구 서운동","addr":"인천광역시 계양구 봉오대로 855 (계양경기장 내)","operator":"인천시설공단 계양경기장사업단","holes":18,"roundHoles":18,"comp":"18홀 (면적 약 16,600㎡; 인천시 자료 개관 예정 2026.4, 비공식 정리 기준 2026-08-25 정식 개장)","phone":"032-456-2260","phoneAlt":"032-456-2100 (인천시설공단 대표)","feeShort":"2시간 2,200원","badge":"","badgeKind":"","badgeNote":"","access":"온라인 예약은 인천시민만(비대면 자격조회, 동반 1인도 인천시민). 2부~ 현장 대기 자리 일부(노쇼·취소분) 지역 무관 발권 가능하나 당일 상황에 따라 다름. 화·목 3부는 장애인 전용.","resMethod":"인천시설공단 통합예약 온라인 예약(인천시민) + 현장 대기. 1부 온라인만, 2부~ 온라인 54명+현장 6명.","resOpen":"매주 월요일 14:00, 그 주 화요일~일요일 이용분.","resLimit":"부별 정원 60명. 주 2회, 동반 1인까지. 예약 취소 후 재접수 불가.","resNotes":"","hours":"미확인 (구장 전화 확인 권장) — 비공식 정리에 동절기(10~3월) 09:00~17:00, 하절기 08:00~21:00 안내.","hoursDetail":"2026-10-06~2027-03-31 동절기 이용안내 기준.","closed":"매주 월요일, 신정, 설 연휴, 추석 연휴(대체휴일 포함). 우천 시 네이버 밴드 '인천파크골프' 공지.","roundLimit":"1회 2시간","fee":"1회 2시간 2,200원(인천시 시립체육시설 조례), 65세 이상 50% 감면. 장비 대여 1,100원.","feeDetail":"","nonresident":"온라인 예약 불가. 2부~ 현장 빈자리 발권 가능(당일 상황에 따라 다름).","discounts":"65세 이상 등 50% 감면","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["계양경기장 파크골프장"],"unconfirmed":["운영시간 공식 표","이용요금 공식 공지 원문","홀별 파·거리"],"lat":37.5323,"lon":126.7495,"weatherQuery":"인천 서운동 날씨"},{"id":"incheon-namdong","region":"incheon","name":"남동파크골프장","search":"남동파크골프장","district":"남동구","addr":"인천광역시 남동구 소래로 540 (남동아시아드럭비경기장 내) — 인천시 자료에는 소래로 500 남동경기장 내로 표기","operator":"인천광역시체육회 남동경기장","holes":9,"roundHoles":9,"comp":"9홀 (면적 약 10,842~11,000㎡, 2026년 4월 개장)","phone":"032-465-1780","phoneAlt":"032-715-5175 (인천광역시체육회 남동파크골프장)","feeShort":"2시간 2,200원","badge":"","badgeKind":"","badgeNote":"","access":"인터넷 예약은 인천시민(동반자도 인천시민). 현장 선착순(2~5부, 부별 20명)은 지역 제한 없음. 1팀 3~4명 원칙. 노쇼 3회 시 1개월 예약 제한.","resMethod":"인천광역시체육회 홈페이지(icsports.or.kr) 체육시설 접수 인터넷 예약(인천시민) + 현장 선착순 번호표.","resOpen":"매주 월요일 14:00, 화요일~일요일 이용분. 1인 주 2회·1일 1회.","resLimit":"2026년 9월 안내 기준: 1부 인터넷 48명 / 2~5부 인터넷 28명 + 현장 20명.","resNotes":"월별 운영시간·정원은 인천광역시체육회 누리집 남동파크골프장 새소식 확인.","hours":"이용수칙(2026-05-13): 4월·10~12월 08:00~18:00 / 5~9월 07:00~19:00. 2026년 9월 안내 기준 부별: 1부 08:00~10:00, 2부 10:15~12:15, 3부 12:30~14:30, 4부 14:45~16:45, 5부 17:00~19:00.","hoursDetail":"2026-10월부터 4부제 운영 공지(10월 1일~31일).","closed":"매주 월요일, 1월 1일, 설·추석 연휴(전날·당일·다음날), 5월 1일, 동절기(1~3월) 휴장 가능. 천연잔디 특별관리 휴장(예: 2026-10-19~26).","roundLimit":"1회 2시간","fee":"1회 2시간 기준: 일반 2,200원 / 군인·청소년·어린이 1,100원 / 장비 대여 1,100원.","feeDetail":"","nonresident":"현장 선착순 2~5부 가능(지역 제한 없음). 요금 동일.","discounts":"65세 이상·장애인·국가유공자·기초수급자·다자녀 50%, 병역명문가 30%.","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["남동경기장 파크골프장"],"unconfirmed":["운영시간·요금 공식 원문","홀별 파·거리"],"lat":37.4338,"lon":126.7325,"weatherQuery":"인천 남동구 날씨"},{"id":"incheon-seunggicheon","region":"incheon","name":"승기천파크골프장","search":"승기천파크골프장","district":"남동구 고잔동","addr":"인천광역시 남동구 고잔동 744 일원 (승기천변, 약 9,600㎡)","operator":"연수구시설안전관리공단","holes":9,"roundHoles":9,"comp":"9홀","phone":"032-830-8088","phoneAlt":"032-830-8326 (운영사무실)","feeShort":"2시간 3,000원(연수구민 2,000)","badge":"","badgeKind":"","badgeNote":"","access":"온라인 예약은 연수구민만(동반 1인도 연수구민). 현장 접수(2~4부, 20명)는 타지역 주민 포함 누구나 가능. 부 시작 30분 이내 입장, 20분 내 미입장 시 예약 자동 취소. 신분증 지참.","resMethod":"연수구시설안전관리공단 통합예약시스템(ongam.ysfsmc.or.kr) 온라인 예약(연수구민) + 현장 선착순.","resOpen":"매주 월요일 14:00, 해당 주 화요일~일요일 이용분. 1일 1회, 주 최대 2~3회(공식 페이지 간 표기 차이), 동반 1인까지.","resLimit":"부별 정원 44명: 1부 온라인 44명 / 2~4부 온라인 24명+현장 20명.","resNotes":"미이용 3회 누적 시 30일간 온라인 예약 제한.","hours":"동절기 휴장 12월~2월. 운영 시간표(통합예약 프로그램 안내): 1부 08:00~10:00 / 2부 10:20~12:20 / 3부 12:40~14:40 / 4부 15:00~17:00. (서비스이행기준 페이지에는 3월·9~11월 3부제 08:00~17:40, 4~8월 4부제 08:00~19:00로 표기되어 차이 있음.)","hoursDetail":"부 시작 후 30분 이내 입장 가능.","closed":"매주 월요일, 동절기(12월~2월). 우천·하천 수위 상승·폭염 등 기상 특보 시 임시 휴장.","roundLimit":"1회 2시간(2시간·3시간 요금 구분 있음)","fee":"2시간: 기본 3,000원 / 연수구민 2,000원 / 50% 감면 1,500원 / 30% 감면 2,100원. 3시간: 기본 5,000원 / 연수구민 3,000원. 장비대여 1,100원.","feeDetail":"","nonresident":"현장 접수(2~4부) 가능, 기본가 3,000원(2시간).","discounts":"65세 이상·국가유공자·장애인·기초수급자 등 50%, 다자녀·병역명문가 30%.","hole":{"status":"미공개","note":"미확인 (구장 전화 확인 권장)"},"aliases":["승기천 파크골프장"],"unconfirmed":["운영 시간표 공식 페이지 간 상충(통합예약 프로그램 안내 vs 서비스이행기준)","홀별 파·거리"],"lat":37.4062,"lon":126.6861,"weatherQuery":"인천 남동구 날씨"}];
   function courseById(id){
     if (id === 'custom') return CUSTOM_COURSE;
     for (var i = 0; i < COURSES.length; i++){
@@ -1233,6 +1301,403 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     return bits.join(' · ');
   }
 
+  /* ================= v46: 구장 날씨 · 내 거주지 기준 판정 ================= */
+  var HOME_KEY = 'cfg.homeRegion';
+  var HOME_REGIONS = [
+    { id: '', label: '미설정' },
+    { id: 'ansan', label: '안산시' },
+    { id: 'siheung', label: '시흥시' },
+    { id: 'bucheon', label: '부천시' },
+    { id: 'hwaseong', label: '화성시' },
+    { id: 'incheon', label: '인천시' },
+    { id: 'other', label: '그 외 지역' }
+  ];
+  /* v46: 내 거주지별 구장 판정 — courses_v46.json(2026-12-24 조사)에 확인된 규칙·요금만 근거로 한다.
+     lv: good(🟢) · caution(🟡) · call(☎️ 전화 확인 권장) · limit(이용 자격 제한) */
+  var HOME_JUDGE = {
+    'ansan-singil': {
+      city: 'ansan',
+      in:  { lv: 'good', t: '🟢 관내 · 1차 추첨부터 · 1,000원', d: '관내(안산시 주민등록 주소지·안산시 소재 기업체 재직자·사업자) 1차 추첨 신청 가능 · 1팀(최대 4인) 1,000원' },
+      out: { lv: 'caution', t: '🟡 관외 · 2차 추첨부터 · 2,000원', d: '관외는 2차 추첨부터 신청 · 관외 연습사용료 2,000원/팀 · 잔여석은 실시간 선착순 예약' }
+    },
+    'ansan-neongan-disabled': {
+      city: 'ansan',
+      in:  { lv: 'limit', t: '🚫 관내 장애인 전용 · 일반 이용 대상 아님', d: '안산시 관내 장애인 전용(보호자 1인 포함 무료) · 안산시장애인체육회 사전 예약' },
+      out: { lv: 'call', t: '☎️ 관외 장애인 이용 여부 전화 확인', d: '안산시 관외 장애인 이용 가능 여부 공식 미확인' }
+    },
+    'daebudo-resort': {
+      all: { lv: 'good', t: '🟢 거주지 제한 없음 · 1인 15,000원', d: '민간 유료 구장 · 거주지·요일 구분 없음 · 공식 홈페이지 실시간 예약' }
+    },
+    'daebudo-badahyanggi': {
+      all: { lv: 'call', t: '☎️ 비공식 코스 · 요금·이용 전화 확인 권장', d: '지자체 공식 등록 구장 아님 · 요금·외지인 이용 조건 공식 미확인' }
+    },
+    'seonjaedo': {
+      all: { lv: 'call', t: '☎️ 관외·요금 전화 확인 권장', d: '민간 투자 시설 · 운영 여부·요금·예약 공식 미확인' }
+    },
+    'siheung-huimang': {
+      city: 'siheung',
+      in:  { lv: 'good', t: '🟢 관내 · 선착순 · 3,000원', d: '시흥시민 1인 평일 3,000원 / 주말·공휴일 4,000원 · 회차별 현장 선착순 접수(부별 80명)' },
+      out: { lv: 'caution', t: '🟡 관외 · 선착순 · 4,500원', d: '관외 1인 평일 4,500원 / 주말·공휴일 6,000원 · 회차별 현장 선착순 접수(부별 80명)' }
+    },
+    'siheung-janghyeon': {
+      city: 'siheung',
+      in:  { lv: 'good', t: '🟢 무료 · 현장 이용 (사전예약 없음)', d: '운영시간 내 현장 이용 · 매주 월요일 휴장 · 골프채 대여 없음' },
+      out: { lv: 'call', t: '☎️ 관외 이용 조건 전화 확인 권장', d: '관외 주민 이용 가능 여부·요금 공식 안내 미확인' }
+    },
+    'siheung-dani': {
+      city: 'siheung',
+      in:  { lv: 'good', t: '🟢 무료 · 현장 이용 (사전예약 없음)', d: '운영시간 내 현장 이용 · 매주 월요일 휴장 · 골프채 대여 없음' },
+      out: { lv: 'call', t: '☎️ 관외 이용 조건 전화 확인 권장', d: '관외 주민 이용 가능 여부 공식 안내 미확인' }
+    },
+    'siheung-eungye': {
+      city: 'siheung',
+      in:  { lv: 'good', t: '🟢 무료 · 현장 이용 (사전예약 없음)', d: '운영시간 내 현장 이용 · 매주 월요일 휴장 · 골프채 대여 없음' },
+      out: { lv: 'call', t: '☎️ 관외 이용 조건 전화 확인 권장', d: '관외 주민 이용 가능 여부 공식 안내 미확인' }
+    },
+    'bucheon-sangdong': {
+      city: 'bucheon',
+      in:  { lv: 'caution', t: '🟡 무료 · 현장 이용 · 출입 자격 확인 권장', d: '협회 등록·클럽 가입 회원 중심 이용으로 보도됨 · 공식 출입 자격 미확인' },
+      out: { lv: 'call', t: '☎️ 관외 이용 여부 전화 확인 권장', d: '관외 주민 이용 가능 여부 공식 미확인' }
+    },
+    'bucheon-kkachiul': {
+      city: 'bucheon',
+      in:  { lv: 'caution', t: '🟡 무료 · 현장 이용 · 출입 자격 확인 권장', d: '임시 시설·무료 · 세부 출입 자격 공식 미확인' },
+      out: { lv: 'call', t: '☎️ 관외 이용 여부 전화 확인 권장', d: '관외 주민 이용 가능 여부 공식 미확인' }
+    },
+    'bucheon-jonghap': {
+      city: 'bucheon',
+      in:  { lv: 'call', t: '☎️ 장애인 전용 보도 · 일반 이용 전화 확인', d: '지역 언론에 장애인 전용으로 사용된다고 보도 · 일반 개인 이용 가능 여부 공식 확인 필요' },
+      out: { lv: 'call', t: '☎️ 장애인 전용 보도 · 일반 이용 전화 확인', d: '지역 언론에 장애인 전용으로 사용된다고 보도 · 일반 개인 이용 가능 여부 공식 확인 필요' }
+    },
+    'bucheon-nambu': {
+      city: 'bucheon',
+      in:  { lv: 'caution', t: '🟡 무료 · 현장 이용 · 출입 자격 확인 권장', d: '임시 시설·무료 · 세부 출입 자격 공식 미확인' },
+      out: { lv: 'call', t: '☎️ 관외 이용 여부 전화 확인 권장', d: '관외 주민 이용 가능 여부 공식 미확인' }
+    },
+    'hwaseong-dongtan': {
+      city: 'hwaseong',
+      in:  { lv: 'caution', t: '🟡 화성시민 현장 선착순(비공식) · 평일 3,000원', d: '조례 요금 1인 9홀 평일 3,000원 / 공휴일·토요일 4,000원 · 예약 방법은 공식 확인 권장' },
+      out: { lv: 'call', t: '☎️ 관외·요금 전화 확인 권장', d: '비공식 정리: 관외는 이용 전날 15:00~18:00 전화 예약(하루 40명 제한) · 공식 안내 미확인' }
+    },
+    'hwaseong-hyangnam': {
+      city: 'hwaseong',
+      in:  { lv: 'call', t: '☎️ 요금 상충 · 전화 확인 권장', d: '조례 기준 평일 3,000원과 관내 2,000원 안내가 상충 · 예약 방법도 공식 미확인' },
+      out: { lv: 'call', t: '☎️ 관외·요금 전화 확인 권장', d: '관외 이용 가능 여부·요금 공식 문구 미확인' }
+    },
+    'hwaseong-bongdam-screen': {
+      all: { lv: 'call', t: '☎️ 요금·예약 규칙 전화 확인 권장', d: '실내 스크린 1면 · 화성특례시 통합예약시스템 온라인 예약(유료, 금액 미확인)' }
+    },
+    'incheon-songdo': {
+      city: 'incheon',
+      in:  { lv: 'good', t: '🟢 인천시민 온라인 예약 가능 · 2,200원', d: '인천시설공단 통합예약 온라인 + 2~5부 현장 접수 · 1회 2시간 2,200원(65세 이상 50% 감면)' },
+      out: { lv: 'good', t: '🟢 외지인 가능 · 현장 발권', d: '지역 제한 문구 없음 · 현장 발권·당일 접수 가능 · 1회 2시간 2,200원(65세 이상 50% 감면)' }
+    },
+    'incheon-seonhak': {
+      city: 'incheon',
+      in:  { lv: 'good', t: '🟢 인천시민 온라인 예약 가능 · 2,200원', d: '온라인 예약은 인천시민(본인·동반자) · 2~4부 현장 선착순 · 1회 2시간 2,200원' },
+      out: { lv: 'caution', t: '🟡 관외 · 현장 선착순만 가능 · 2,200원', d: '관외는 온라인 예약 불가 · 2~4부 현장 선착순(지역 제한 없음) · 요금 동일' }
+    },
+    'incheon-cheongna': {
+      city: 'incheon',
+      in:  { lv: 'good', t: '🟢 인천시민 온라인 예약 가능 · 2,200원', d: '온라인 50% + 현장 50% · 1차는 온라인 100% · 1회 2시간 2,200원' },
+      out: { lv: 'caution', t: '🟡 관외 · 현장 50% 선착순 · 2,200원', d: '관외는 온라인 예약 불가 · 이용 1시간 전부터 차수별 50명 현장 선착순 발권' }
+    },
+    'incheon-yeongjong-midan': {
+      city: 'incheon',
+      in:  { lv: 'caution', t: '🟡 영종구민만 온라인 예약 · 현장 발권 가능 · 2,000원', d: '온라인 예약은 영종구민 한정 · 2부~ 온라인 50% + 현장 50% · 1회 2시간 2,000원' },
+      out: { lv: 'caution', t: '🟡 관외 · 현장 발권(2부~)만 가능 · 2,000원', d: '현장 발권(2부~) 50%는 지역 제한 없음 · 온라인 예약은 영종구민만' }
+    },
+    'incheon-jangsu': {
+      all: { lv: 'call', t: '☎️ 장애인 체육인 대상 시설 · 이용 자격 전화 확인', d: '일반 시민 자유 이용 가능 여부 공식 확인 필요 · 요금·운영시간 미확인' }
+    },
+    'incheon-asiad': {
+      city: 'incheon',
+      in:  { lv: 'good', t: '🟢 인천시민 온라인 예약 가능 · 2,200원', d: '온라인 1부 100%·2~4부 90% + 현장 10% · 주 2회·일 1회·동반 1인 · 1회 2시간 2,200원' },
+      out: { lv: 'caution', t: '🟡 관외 · 2~4부 현장 접수 10%(20명)만 · 2,200원', d: '관외는 온라인 예약 불가 · 2~4부 현장 접수 20명 · 이용 시간 전 현장 도착 필수' }
+    },
+    'incheon-gyeyang': {
+      city: 'incheon',
+      in:  { lv: 'good', t: '🟢 인천시민 온라인 예약 가능 · 2,200원', d: '1부 온라인 전용 · 2부~ 온라인 54명 + 현장 6명 · 화·목 3부는 장애인 전용' },
+      out: { lv: 'caution', t: '🟡 관외 · 2부~ 현장 빈자리만 가능 · 2,200원', d: '관외는 온라인 예약 불가 · 2부~ 현장 대기 자리 일부 발권 · 당일 상황에 따라 다름' }
+    },
+    'incheon-namdong': {
+      city: 'incheon',
+      in:  { lv: 'good', t: '🟢 인천시민 온라인 예약 가능 · 2,200원', d: '1부 인터넷 48명 · 2~5부 인터넷 28명 + 현장 20명 · 1회 2시간 2,200원' },
+      out: { lv: 'caution', t: '🟡 관외 · 현장 선착순 2~5부(부별 20명) · 2,200원', d: '현장 선착순은 지역 제한 없음 · 요금 동일 2,200원' }
+    },
+    'incheon-seunggicheon': {
+      city: 'incheon',
+      in:  { lv: 'caution', t: '🟡 연수구민 온라인 2,000원 · 그 외 현장 3,000원', d: '온라인 예약은 연수구민만 · 현장 접수(2~4부, 20명)는 누구나 가능' },
+      out: { lv: 'caution', t: '🟡 관외 · 현장 접수(2~4부 20명) · 2시간 3,000원', d: '현장 접수는 타지역 주민 포함 누구나 가능 · 기본 3,000원(2시간)' }
+    }
+  };
+  function homeRegionLabel(id){
+    for (var i = 0; i < HOME_REGIONS.length; i++){ if (HOME_REGIONS[i].id === id) return HOME_REGIONS[i].label; }
+    return '';
+  }
+  function getHomeRegion(){
+    var v = lsGet(HOME_KEY) || '';
+    if (!v) return '';
+    for (var i = 1; i < HOME_REGIONS.length; i++){ if (HOME_REGIONS[i].id === v) return v; }
+    return '';
+  }
+  function setHomeRegion(id){
+    if (id) lsSet(HOME_KEY, id); else lsDel(HOME_KEY);
+  }
+  function homeJudge(c, region){
+    if (!c || !region) return null;
+    var r = HOME_JUDGE[c.id];
+    if (!r) return null;
+    if (r.all) return r.all;
+    return (r.city && r.city === region) ? r.in : r.out;
+  }
+  function homeRegionBar(mode, onChange){
+    var box = el('section', { class: 'home-bar', id: mode === 'sheet' ? 'homeRegionBarSheet' : 'homeRegionBar' });
+    var sub = el('div', { class: 'home-bar-sub' });
+    var chipBox = el('div', { class: 'home-chips', role: 'group', 'aria-label': '내 거주지 선택' });
+    function paint(){
+      var now = getHomeRegion();
+      sub.textContent = now ? (homeRegionLabel(now) + ' 기준 · 구장마다 내 기준 판정을 보여드려요') : '고르면 구장마다 내 기준 판정 배지를 보여드려요';
+      for (var i = 0; i < chipBox.children.length; i++){
+        var on = HOME_REGIONS[i].id === now;
+        chipBox.children[i].className = 'home-chip' + (on ? ' on' : '');
+        chipBox.children[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    HOME_REGIONS.forEach(function(r){
+      chipBox.appendChild(el('button', {
+        class: 'home-chip', type: 'button', 'data-home': r.id || 'none', text: r.label,
+        onclick: function(){
+          setHomeRegion(r.id);
+          paint();
+          if (onChange) onChange(r.id);
+          toast(r.id ? ('🏠 ' + r.label + ' 기준으로 판정을 바꿨어요') : '내 거주지 설정을 비웠어요');
+        }
+      }));
+    });
+    box.appendChild(el('div', { class: 'home-bar-head' },
+      el('div', { class: 'home-bar-title', text: '🏠 내 거주지' }),
+      sub
+    ));
+    box.appendChild(chipBox);
+    paint();
+    return box;
+  }
+
+  /* ---------- v46: 🌤️ 오늘 라운드 컨디션 (Open-Meteo · 30분 캐시) ---------- */
+  var WX_KEY_PRE = 'wx.v46.';
+  var WX_TTL = 30 * 60 * 1000;
+  var wxMem = {};
+  function wxCacheGet(id){
+    if (wxMem[id]) return wxMem[id];
+    var raw = lsGet(WX_KEY_PRE + id);
+    if (!raw) return null;
+    try{
+      var o = JSON.parse(raw);
+      if (o && o.o && o.t){ wxMem[id] = o; return o; }
+    }catch(e){}
+    return null;
+  }
+  function wxCacheSet(id, o){
+    wxMem[id] = o;
+    try{ lsSet(WX_KEY_PRE + id, JSON.stringify(o)); }catch(e){}
+  }
+  function wxHHMM(d){
+    var h = d.getHours(), m = d.getMinutes();
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+  function wxFmt(n){
+    if (n === null || n === undefined || !isFinite(n)) return '–';
+    return (Math.round(n * 10) / 10).toFixed(1);
+  }
+  function wxHourFromISO(iso){
+    var m = String(iso || '').match(/T(\d{2}:\d{2})/);
+    return m ? m[1] : '';
+  }
+  function wxUrls(c){
+    var ll = 'latitude=' + c.lat + '&longitude=' + c.lon;
+    return {
+      w: 'https://api.open-meteo.com/v1/forecast?' + ll + '&current=temperature_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset&timezone=Asia%2FSeoul',
+      a: 'https://air-quality-api.open-meteo.com/v1/air-quality?' + ll + '&current=pm10,pm2_5'
+    };
+  }
+  function naverWeatherUrl(c){
+    var q = (c && c.weatherQuery) ? c.weatherQuery : ((c && c.name ? c.name : '') + ' 날씨');
+    return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(q);
+  }
+  function wxFetchJSON(url){
+    return new Promise(function(resolve, reject){
+      var done = false;
+      var to = setTimeout(function(){ if (!done){ done = true; reject(new Error('timeout')); } }, 9000);
+      function fail(e){ if (!done){ done = true; clearTimeout(to); reject(e instanceof Error ? e : new Error(String(e))); } }
+      try{
+        fetch(url, { cache: 'no-store' }).then(function(r){
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).then(function(j){ if (!done){ done = true; clearTimeout(to); resolve(j); } }).catch(fail);
+      }catch(e){ fail(e); }
+    });
+  }
+  function wxCodeText(code){
+    var c = Number(code);
+    if (c === 0) return '맑음';
+    if (c === 1) return '대체로 맑음';
+    if (c === 2) return '구름 조금';
+    if (c === 3) return '흐림';
+    if (c === 45 || c === 48) return '안개';
+    if (c >= 51 && c <= 57) return '이슬비';
+    if (c >= 61 && c <= 67) return '비';
+    if (c >= 71 && c <= 77) return '눈';
+    if (c >= 80 && c <= 82) return '소나기';
+    if (c === 85 || c === 86) return '소낙눈';
+    if (c >= 95) return '뇌우';
+    return '';
+  }
+  function wxIsWetCode(code){
+    var c = Number(code);
+    return (c >= 51 && c <= 67) || (c >= 71 && c <= 77) || (c >= 80 && c <= 86) || c >= 95;
+  }
+  /* 체감온도: 기온 10°C 이하·풍속 4.8 km/h 이상일 때 바람 냉각(wind chill) 공식 */
+  function wxFeels(t, wind){
+    if (t <= 10 && wind >= 4.8){
+      var v = Math.pow(wind, 0.16);
+      return Math.round((13.12 + 0.6215 * t - 11.37 * v + 0.3965 * t * v) * 10) / 10;
+    }
+    return t;
+  }
+  function pm10Grade(v){ return v <= 30 ? '좋음' : (v <= 80 ? '보통' : (v <= 150 ? '나쁨' : '매우나쁨')); }
+  function pm25Grade(v){ return v <= 15 ? '좋음' : (v <= 35 ? '보통' : (v <= 75 ? '나쁨' : '매우나쁨')); }
+  function wxNorm(w, a){
+    if (!w || !w.current) return null;
+    var cur = w.current, d = w.daily || {};
+    function first(arr){ return (arr && arr.length) ? arr[0] : null; }
+    var o = {
+      t: Number(cur.temperature_2m),
+      wind: Number(cur.wind_speed_10m),
+      code: Number(cur.weather_code),
+      tmax: first(d.temperature_2m_max) != null ? Number(first(d.temperature_2m_max)) : null,
+      tmin: first(d.temperature_2m_min) != null ? Number(first(d.temperature_2m_min)) : null,
+      pop: first(d.precipitation_probability_max) != null ? Number(first(d.precipitation_probability_max)) : null,
+      sunset: first(d.sunset) ? String(first(d.sunset)) : '',
+      pm10: (a && a.current && typeof a.current.pm10 === 'number') ? a.current.pm10 : null,
+      pm25: (a && a.current && typeof a.current.pm2_5 === 'number') ? a.current.pm2_5 : null
+    };
+    if (!isFinite(o.t) || !isFinite(o.wind)) return null;
+    return o;
+  }
+  /* 시니어 라운드 기준 3색 판정: 🔴 비·추위·강풍 → 🟡 바람·미세먼지 → 🟢 라운드 좋음 */
+  function wxJudge(o){
+    var red = [], yel = [];
+    if (o.pop != null && o.pop >= 60) red.push('강수확률 ' + Math.round(o.pop) + '%');
+    if (wxIsWetCode(o.code)) red.push(wxCodeText(o.code) + ' 예보');
+    if ((o.tmin != null && o.tmin <= 0) || o.t <= 0){
+      var low = (o.tmin != null && o.tmin <= 0) ? o.tmin : o.t;
+      red.push('기온 ' + wxFmt(low) + '°C (0°C 이하)');
+    }
+    if (o.wind >= 30) red.push('강풍 ' + wxFmt(o.wind) + ' km/h');
+    if (o.wind >= 20 && o.wind < 30) yel.push('바람 ' + wxFmt(o.wind) + ' km/h');
+    if (o.pm10 != null && o.pm10 >= 81) yel.push('PM10 ' + Math.round(o.pm10) + ' (' + pm10Grade(o.pm10) + ')');
+    if (o.pm25 != null && o.pm25 >= 36) yel.push('PM2.5 ' + Math.round(o.pm25) + ' (' + pm25Grade(o.pm25) + ')');
+    if (o.pop != null && o.pop >= 30 && o.pop < 60) yel.push('강수 가능성 ' + Math.round(o.pop) + '%');
+    if (red.length) return { lv: 'bad', label: '🔴 비·추위·강풍 주의', why: red.concat(yel) };
+    if (yel.length) return { lv: 'caution', label: '🟡 바람·미세먼지 주의', why: yel };
+    return { lv: 'good', label: '🟢 라운드 좋음', why: [] };
+  }
+  /* 🧥 오늘의 라운드 준비물 — 기온·바람·미세먼지·강수확률에 맞춘 실용 안내 */
+  function wxGear(o){
+    var cold = (o.t <= 5 || o.wind >= 15);
+    var extreme = (o.t <= 0 || o.wind >= 20);
+    var dusty = (o.pm25 != null && o.pm25 >= 36) || (o.pm10 != null && o.pm10 >= 81);
+    var rainy = (o.pop != null && o.pop >= 40);
+    var main = [], extra = [], text;
+    if (cold){ main.push('목가리개(넥워머)', '귀마개(귀 보온개)', '장갑'); }
+    if (extreme && cold) text = main.join(' · ') + ' · 얼굴가리개(방풍 마스크)까지 꼭 챙기세요';
+    else if (extreme) text = '얼굴가리개(방풍 마스크)까지 꼭 챙기세요';
+    else if (cold) text = main.join(' · ') + ' 권장';
+    else text = '';
+    if (dusty) extra.push('미세먼지 차단 마스크');
+    if (rainy) extra.push('우비·방수 모자');
+    if (extra.length) text += (text ? ' · ' : '') + extra.join(' · ') + ' 권장';
+    if (!text) text = '가벼운 바람막이 · 모자 · 물 권장';
+    return { text: text, comfort: (!cold && !extreme && !dusty && !rainy) };
+  }
+  function renderWxLoading(box){
+    clear(box);
+    box.appendChild(el('div', { class: 'wx-loading', text: '🌤️ 오늘 날씨를 불러오는 중이에요…' }));
+  }
+  function renderWxFail(box, c){
+    clear(box);
+    box.appendChild(el('div', { class: 'wx-fail', text: '지금은 날씨 정보를 불러오지 못했어요. 아래 🌤️ 네이버 날씨 버튼으로 오늘 날씨를 바로 확인해 주세요.' }));
+    box.appendChild(el('a', { class: 'wx-fail-btn', href: naverWeatherUrl(c), target: '_blank', rel: 'noopener' }, '🌤️ 네이버 날씨로 확인하기'));
+  }
+  function renderWxCard(box, c, o, meta){
+    clear(box);
+    box.setAttribute('data-state', 'ok');
+    var j = wxJudge(o);
+    var cond = wxCodeText(o.code);
+    box.appendChild(el('div', { class: 'wx-head' },
+      el('span', { class: 'wx-badge ' + j.lv, id: 'wxBadge', text: j.label }),
+      cond ? el('span', { class: 'wx-cond', text: cond }) : null
+    ));
+    if (j.why.length) box.appendChild(el('div', { class: 'wx-why', text: '이유: ' + j.why.join(' · ') }));
+    var feels = wxFeels(o.t, o.wind);
+    var grid = el('div', { class: 'wx-grid' });
+    function item(k, v, s, cls){
+      grid.appendChild(el('div', { class: 'wx-item' + (cls ? ' ' + cls : '') },
+        el('span', { class: 'wx-k', text: k }),
+        el('span', { class: 'wx-v', text: v }),
+        s ? el('span', { class: 'wx-vs', text: s }) : null
+      ));
+    }
+    item('지금 기온', wxFmt(o.t) + '°C', (o.tmin != null && o.tmax != null) ? ('최저 ' + wxFmt(o.tmin) + '° · 최고 ' + wxFmt(o.tmax) + '°') : '');
+    item('체감 (바람 반영)', wxFmt(feels) + '°C', '풍속으로 계산한 체감온도');
+    item('강수확률', (o.pop != null ? Math.round(o.pop) + '%' : '–'), o.pop != null ? '오늘 최대' : '');
+    item('풍속', wxFmt(o.wind) + ' km/h', o.wind >= 30 ? '강풍 주의' : (o.wind >= 20 ? '바람 주의' : (o.wind >= 15 ? '조금 붊' : '약함')));
+    item('일몰', wxHourFromISO(o.sunset) || '–', '');
+    if (o.pm10 != null || o.pm25 != null){
+      var pv = [], pg = [];
+      if (o.pm10 != null){ pv.push('PM10 ' + Math.round(o.pm10)); pg.push('PM10 ' + pm10Grade(o.pm10)); }
+      if (o.pm25 != null){ pv.push('PM2.5 ' + Math.round(o.pm25)); pg.push('PM2.5 ' + pm25Grade(o.pm25)); }
+      item('미세먼지 (㎍/㎥)', pv.join(' · '), pg.join(' · '), 'pm');
+    } else {
+      item('미세먼지', '불러오지 못했어요', '대기질 정보 없음');
+    }
+    box.appendChild(grid);
+    var g = wxGear(o);
+    box.appendChild(el('div', { class: 'wx-gear', id: 'wxGear' },
+      el('div', { class: 'wx-gear-k', text: '🧥 오늘의 라운드 준비물' }),
+      el('div', { class: 'wx-gear-v', text: g.text })
+    ));
+    box.appendChild(el('div', { class: 'wx-foot', text: 'Open-Meteo · ' + meta.time + ' 기준 · 30분 동안은 저장된 정보를 보여드려요' + (meta.stale ? ' (최신 정보를 못 받아 이전 값)' : '') }));
+  }
+  function loadWxCard(box, c){
+    if (!c || c.lat == null || c.lon == null){ renderWxFail(box, c || {}); return; }
+    var id = c.id;
+    var cached = wxCacheGet(id);
+    if (cached && (Date.now() - cached.t) < WX_TTL){
+      renderWxCard(box, c, cached.o, { time: wxHHMM(new Date(cached.t)), stale: false });
+      return;
+    }
+    renderWxLoading(box);
+    var u = wxUrls(c);
+    Promise.all([
+      wxFetchJSON(u.w).then(function(w){ return { w: w }; }).catch(function(e){ return { e: e }; }),
+      wxFetchJSON(u.a).then(function(a){ return { a: a }; }).catch(function(e){ return { ae: e }; })
+    ]).then(function(res){
+      if (!document.body.contains(box)) return;
+      var o = res[0].w ? wxNorm(res[0].w, res[1].a || null) : null;
+      if (!o) throw new Error('bad weather');
+      wxCacheSet(id, { t: Date.now(), o: o });
+      renderWxCard(box, c, o, { time: wxHHMM(new Date()), stale: false });
+    }).catch(function(){
+      if (!document.body.contains(box)) return;
+      var old = wxCacheGet(id);
+      if (old){ renderWxCard(box, c, old.o, { time: wxHHMM(new Date(old.t)), stale: true }); return; }
+      box.setAttribute('data-state', 'fail');
+      renderWxFail(box, c);
+    });
+  }
+
   function loadHistory(){
     try{
       var raw = lsGet('round.history');
@@ -1284,6 +1749,21 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     root.appendChild(el('div', { class: 'kp-sub', text: isCustom ? '원하는 홀 수(9~72홀)와 코스별 파를 직접 정해 기록' : (regionLabel(c.region) + ' · 구장 상세 안내') }));
     root.appendChild(el('div', { class: 'cd-title', text: isCustom ? '직접 설정' : c.name }));
 
+    if (!isCustom){
+      var hreg = getHomeRegion();
+      var hj = homeJudge(c, hreg);
+      if (hj){
+        root.appendChild(el('div', { class: 'cd-judge hj-' + hj.lv, id: 'cdJudge', 'data-judge': hj.lv },
+          el('div', { class: 'cd-judge-k', text: '🏠 내 기준 판정 · ' + homeRegionLabel(hreg) + ' 기준' }),
+          el('div', { class: 'cd-judge-v', text: hj.t }),
+          hj.d ? el('div', { class: 'cd-judge-d', text: hj.d }) : null
+        ));
+      } else {
+        root.appendChild(el('div', { class: 'cd-judge hint', id: 'cdJudgeHint', text: '🏠 홈에서 내 거주지를 고르면 이 구장의 내 기준 판정을 보여드려요' }));
+      }
+    }
+
+
     if (isCustom){
       root.appendChild(el('p', { class: 'course-line', text: c.desc }));
       root.appendChild(el('p', { class: 'course-line', text: '기본 파는 9홀마다 파3×4·파4×4·파5×1 (9홀 33타 · 18홀 66타 · 72홀 264타)이고, 타수를 적다가 홀마다 파를 바꿀 수 있어요.' }));
@@ -1319,11 +1799,17 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
         ));
       }
       var sq = courseSearchQuery(c);
-      quick.appendChild(el('div', { class: 'cd-maprow' },
+      quick.appendChild(el('div', { class: 'cd-maprow three' },
         el('a', { class: 'cd-map-btn', href: 'https://map.naver.com/p/search/' + encodeURIComponent(sq), target: '_blank', rel: 'noopener' }, '🗺️ 네이버지도'),
-        el('a', { class: 'cd-map-btn', href: 'https://map.kakao.com/link/search/' + encodeURIComponent(sq), target: '_blank', rel: 'noopener' }, '📍 카카오맵')
+        el('a', { class: 'cd-map-btn', href: 'https://map.kakao.com/link/search/' + encodeURIComponent(sq), target: '_blank', rel: 'noopener' }, '📍 카카오맵'),
+        el('a', { class: 'cd-map-btn cd-wx-btn', href: naverWeatherUrl(c), target: '_blank', rel: 'noopener' }, '🌤️ 네이버 날씨')
       ));
       root.appendChild(quick);
+
+      root.appendChild(el('div', { class: 'cd-sec-title', text: '🌤️ 오늘 라운드 컨디션' }));
+      var wxBox = el('div', { class: 'wx-card', id: 'wxCard', 'data-state': 'loading' },
+        el('div', { class: 'wx-loading', text: '🌤️ 오늘 날씨를 불러오는 중이에요…' }));
+      root.appendChild(wxBox);
 
       root.appendChild(el('div', { class: 'cd-sec-title', text: '📋 이용 규칙' }));
       var rules = el('div', { class: 'cd-rules' });
@@ -1408,6 +1894,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     root.appendChild(el('button', { class: 'btn primary cd-cta', type: 'button', onclick: function(){ startWithCourse(c, pick); } }, isCustom ? '이 설정으로 점수 기록하기' : '⛳ 이 구장으로 라운드 시작하기'));
     if (!isCustom) root.appendChild(el('p', { class: 'cd-foot', text: '정보 기준: 2026-12-24 조사 · 지자체·시설공단·도시공사·체육회 공식 자료 우선. 요금과 운영시간은 바뀔 수 있으니 방문 전에 전화나 지도로 한 번 더 확인해 주세요.' }));
     openSheet(root);
+    if (!isCustom) loadWxCard(wxBox, c);
   }
 
   function openCoursesSheet(){
@@ -1422,6 +1909,8 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
         el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
       )
     );
+    var barHost = el('div', { class: 'home-bar-host' });
+    root.appendChild(barHost);
     root.appendChild(el('input', {
       class: 'inp course-search', type: 'search', placeholder: '구장 이름·주소 검색 (예: 안산 신길)',
       'aria-label': '구장 검색', value: ui.query,
@@ -1474,11 +1963,16 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
           meta2.appendChild(el('span', { class: 'nowrap', text: '☎ ' + c.phone }));
         }
       }
-      var txt = el('div', { class: 'course-card-text' },
-        nameRow,
-        el('div', { class: 'course-meta', text: isCustom ? c.desc : ('📍 ' + c.addr) }),
-        meta2
-      );
+      var txt = el('div', { class: 'course-card-text' }, nameRow);
+      if (!isCustom){
+        var hjc = homeJudge(c, getHomeRegion());
+        if (hjc) txt.appendChild(el('div', { class: 'home-judge hj-' + hjc.lv, 'data-judge': hjc.lv },
+          el('span', { class: 'hj-k', text: '🏠 내 기준 판정' }),
+          el('span', { class: 'hj-v', text: hjc.t })
+        ));
+      }
+      txt.appendChild(el('div', { class: 'course-meta', text: isCustom ? c.desc : ('📍 ' + c.addr) }));
+      if (meta2) txt.appendChild(meta2);
       card.appendChild(el('button', {
         class: 'course-card-main', type: 'button', 'aria-label': c.name + ' 상세 보기',
         onclick: function(){ openCourseDetail(c); }
@@ -1510,6 +2004,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       list.forEach(function(c){ listBox.appendChild(courseCard(c)); });
     }
 
+    barHost.appendChild(homeRegionBar('sheet', function(){ renderList(); }));
     renderList();
     openSheet(root);
   }
@@ -3727,6 +4222,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       ));
     }
 
+    frag.appendChild(homeRegionBar('home', function(){ refresh(); }));
     var histCount = loadHistory().length;
     var curCourseObj = currentCourse();
     var qgrid = el('div', { class: 'quick-grid' },
