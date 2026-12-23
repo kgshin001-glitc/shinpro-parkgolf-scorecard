@@ -727,6 +727,42 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
 .partner-sheet-note{margin:8px 2px 0;font-size:15px;font-weight:600;line-height:1.45;color:var(--muted);word-break:keep-all}
 .partner-closebtn:active{transform:translateY(1px);background:var(--card-3)}
 
+/* ---------- v44: 건의 · 정보 수정 요청 ---------- */
+.feedback-sec{margin-top:10px}
+.fb-open-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:64px;padding:12px 14px;border-radius:16px;border:1.5px dashed var(--line-2);background:var(--card);color:var(--text);font-family:inherit;text-align:center;box-shadow:var(--shadow);word-break:keep-all}
+.fb-open-btn:active{transform:scale(.985);border-color:var(--grass)}
+.fb-open-btn .fbo-main{font-family:Jua,Pretendard,sans-serif;font-size:19px;line-height:1.3}
+.fb-open-btn .fbo-sub{font-size:14.5px;font-weight:700;line-height:1.35;color:var(--muted)}
+.fb-sheet .kp-sub{word-break:keep-all}
+.fb-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.fb-chip{min-width:0;min-height:52px;padding:6px 8px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;font-size:17.5px;font-weight:800;line-height:1.25;word-break:keep-all}
+.fb-chip.on{background:linear-gradient(180deg,var(--sel-bg),var(--sel-bg-2));border-color:var(--sel-border);color:var(--sel-fg);font-weight:900;box-shadow:0 0 0 2px var(--sel-ring),0 2px 8px rgba(0,0,0,.28)}
+.fb-label{display:block;margin:12px 2px 6px;font-size:16.5px;font-weight:800;color:var(--text)}
+.fb-text{display:block;width:100%;min-height:108px;padding:12px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;font-size:17px;line-height:1.5;resize:vertical}
+.fb-text::placeholder{color:var(--muted);font-size:16px}
+.fb-photo-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fb-photo-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:54px;padding:6px 8px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card);color:var(--text);font-size:17.5px;font-weight:800;line-height:1.2;text-align:center;word-break:keep-all;cursor:pointer}
+.fb-photo-btn:active{transform:scale(.98);border-color:var(--grass)}
+.fb-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.fb-photo-prev{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px;border-radius:14px;border:1.5px solid var(--line);background:var(--card-2)}
+.fb-photo-prev[hidden],.fb-share-btn[hidden],.fb-photo-tip[hidden],.fb-photo-del[hidden]{display:none}
+.fb-photo-prev img{width:76px;height:76px;flex:0 0 auto;border-radius:10px;object-fit:cover;background:var(--card-3)}
+.fb-photo-meta{min-width:0;flex:1 1 auto}
+.fb-photo-name{font-size:15px;font-weight:800;line-height:1.35;color:var(--text);word-break:break-all}
+.fb-photo-del{flex:0 0 auto;min-height:46px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card);color:var(--text);font-family:inherit;font-size:15.5px;font-weight:800}
+.fb-share-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:60px;margin-top:10px;padding:10px 12px;border-radius:16px;border:2px solid #fff3c4;background:linear-gradient(135deg,#ffd166,#f4b942);color:#163020;font-family:inherit;font-size:18.5px;font-weight:900;letter-spacing:-.01em;line-height:1.25;text-align:center;word-break:keep-all;box-shadow:0 2px 0 rgba(0,0,0,.14),0 10px 18px -12px rgba(0,0,0,.45)}
+.fb-share-btn:active{transform:translateY(1px)}
+.fb-photo-tip{margin:8px 2px 0;padding:10px 12px;border-radius:12px;background:var(--card-2);border:1.5px solid var(--line);font-size:15.5px;font-weight:700;line-height:1.5;color:var(--text);word-break:keep-all}
+.fb-btns{display:grid;gap:9px;margin-top:12px}
+.fb-sms,.fb-copy,.fb-call{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:58px;padding:10px 12px;border-radius:16px;font-family:inherit;font-size:18.5px;font-weight:900;letter-spacing:-.01em;line-height:1.25;text-align:center;text-decoration:none;word-break:keep-all}
+.fb-sms{border:2px solid var(--deep);background:var(--deep);color:var(--on-deep)}
+.fb-copy{border:2px solid var(--grass);background:var(--grass);color:#fbfff8}
+.fb-call{border:2px solid #fff3c4;background:linear-gradient(135deg,#ffd166,#f4b942);color:#163020}
+.fb-sms:active,.fb-copy:active,.fb-call:active{transform:translateY(1px)}
+.fb-note{margin:8px 2px 0;font-size:15px;font-weight:600;line-height:1.45;color:var(--muted);word-break:keep-all}
+.fb-closebtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:10px;padding:8px 12px;border-radius:15px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;font-size:18.5px;font-weight:800}
+.fb-closebtn:active{transform:translateY(1px);background:var(--card-3)}
+
 </style>
 </head>
 <body>
@@ -874,6 +910,49 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       </div>
       <p class="partner-sheet-note">문자 앱이 열리지 않으면 010-2752-0049 번호로 직접 문자를 보내 주세요.</p>
       <button class="partner-closebtn" type="button" data-partner-close>닫기</button>
+    </div>
+  </div>
+  <div id="feedbackRoot"></div>
+  <div id="feedbackSheetHost" hidden>
+    <div id="feedbackSheetBody" class="fb-sheet">
+      <div class="kp-head">
+        <div class="kp-namebox">
+          <div class="kp-title">📝 건의 · 정보 수정 요청</div>
+          <div class="kp-sub">구장 정보 변경 · 홀별 파·거리 수정 · 기능 건의</div>
+        </div>
+        <button class="kp-close" type="button" data-fb-close>닫기</button>
+      </div>
+      <div class="fb-kinds" role="group" aria-label="건의 구분 선택">
+        <button class="fb-chip" type="button" data-fb-kind="구장 정보 수정" aria-pressed="false">구장 정보 수정</button>
+        <button class="fb-chip" type="button" data-fb-kind="파·거리 오류" aria-pressed="false">파·거리 오류</button>
+        <button class="fb-chip" type="button" data-fb-kind="기능 건의" aria-pressed="false">기능 건의</button>
+        <button class="fb-chip" type="button" data-fb-kind="기타" aria-pressed="false">기타</button>
+      </div>
+      <label class="fb-label" for="fbText">내용</label>
+      <textarea id="fbText" class="fb-text" rows="4" placeholder="예: ○○구장 전화번호가 바뀌었어요 / A3홀이 파4예요 / 이런 기능이 있으면 좋겠어요"></textarea>
+      <div class="fb-label">📷 사진 첨부 (선택)</div>
+      <div class="fb-photo-row">
+        <label class="fb-photo-btn" for="fbFileCamera">📸 바로 찍기</label>
+        <label class="fb-photo-btn" for="fbFileAlbum">🖼️ 앨범에서 고르기</label>
+      </div>
+      <input class="fb-file" type="file" id="fbFileCamera" accept="image/*" capture="environment" tabindex="-1" aria-label="카메라로 사진 찍기">
+      <input class="fb-file" type="file" id="fbFileAlbum" accept="image/*" tabindex="-1" aria-label="앨범에서 사진 고르기">
+      <div class="fb-photo-prev" id="fbPhotoPrev" hidden>
+        <img id="fbPhotoImg" alt="첨부한 사진 미리보기">
+        <div class="fb-photo-meta">
+          <div class="fb-photo-name" id="fbPhotoName"></div>
+        </div>
+        <button class="fb-photo-del" type="button" id="fbPhotoDel" aria-label="첨부한 사진 빼기">✕ 빼기</button>
+      </div>
+      <button class="fb-share-btn" type="button" id="fbShareBtn" hidden>📤 사진과 함께 보내기 (카톡·문자)</button>
+      <p class="fb-photo-tip" id="fbPhotoTip" hidden>이 기기에서는 사진을 자동으로 붙여 보낼 수 없어요. 아래 💬 문자로 바로 보내기나 📋 내용 복사하기로 내용을 보낸 뒤, 문자·카톡 창에서 사진을 직접 첨부해 주세요.</p>
+      <div class="fb-btns">
+        <a class="fb-sms" id="fbSmsLink" href="sms:010-2752-0049" aria-label="문자로 바로 보내기 010-2752-0049">💬 문자로 바로 보내기</a>
+        <button class="fb-copy" id="fbCopyBtn" type="button">📋 내용 복사하기</button>
+        <a class="fb-call" href="tel:010-9094-7247" aria-label="전화로 알리기 010-9094-7247">📞 전화로 알리기 010-9094-7247</a>
+      </div>
+      <p class="fb-note">문자 앱이 열리지 않으면 010-2752-0049로 복사한 내용을 보내 주세요.</p>
+      <button class="fb-closebtn" type="button" data-fb-close>닫기</button>
     </div>
   </div>
 </div>
@@ -4572,6 +4651,169 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     }
   }
 
+  /* ================= v44: 건의 · 정보 수정 요청 ================= */
+  var FB_SMS = '010-2752-0049';
+  var feedbackSheetNode = null;
+  var feedbackBound = false;
+  var feedbackKind = '';
+  var feedbackPhoto = null;
+  var feedbackPhotoUrl = null;
+
+  function feedbackSheetBody(){
+    if (!feedbackSheetNode) feedbackSheetNode = $('feedbackSheetBody');
+    return feedbackSheetNode;
+  }
+  function feedbackText(){
+    var body = feedbackSheetBody();
+    var ta = body ? body.querySelector('#fbText') : null;
+    return ta ? String(ta.value || '').replace(/\s+$/, '') : '';
+  }
+  function feedbackMessage(){
+    var lines = ['[신프로 스코어카드 건의 · 수정요청]'];
+    if (feedbackKind) lines.push('구분: ' + feedbackKind);
+    var t = feedbackText();
+    if (t) lines.push('내용: ' + t);
+    return lines.join('\n');
+  }
+  function feedbackCanShareFiles(){
+    try {
+      if (!feedbackPhoto || !navigator.canShare || !navigator.share) return false;
+      return !!navigator.canShare({ files: [feedbackPhoto] });
+    } catch (e) { return false; }
+  }
+  function syncFeedback(){
+    var body = feedbackSheetBody();
+    if (!body) return;
+    var chips = body.querySelectorAll('[data-fb-kind]');
+    for (var i = 0; i < chips.length; i++){
+      var on = chips[i].getAttribute('data-fb-kind') === feedbackKind;
+      chips[i].classList.toggle('on', on);
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var link = body.querySelector('#fbSmsLink');
+    if (link) link.setAttribute('href', 'sms:' + FB_SMS + '?body=' + encodeURIComponent(feedbackMessage()));
+    var prev = body.querySelector('#fbPhotoPrev');
+    var img = body.querySelector('#fbPhotoImg');
+    var nameEl = body.querySelector('#fbPhotoName');
+    var shareBtn = body.querySelector('#fbShareBtn');
+    var tip = body.querySelector('#fbPhotoTip');
+    if (feedbackPhoto && feedbackPhotoUrl){
+      if (prev) prev.hidden = false;
+      if (img) img.src = feedbackPhotoUrl;
+      if (nameEl) nameEl.textContent = (feedbackPhoto.name || '사진') + (feedbackPhoto.size ? ' · ' + Math.max(1, Math.round(feedbackPhoto.size / 1024)) + 'KB' : '');
+    } else {
+      if (prev) prev.hidden = true;
+      if (img) img.removeAttribute('src');
+      if (nameEl) nameEl.textContent = '';
+    }
+    var canShare = feedbackCanShareFiles();
+    if (shareBtn) shareBtn.hidden = !canShare;
+    if (tip) tip.hidden = !feedbackPhoto || canShare;
+  }
+  function setFeedbackPhoto(file){
+    if (!file) return;
+    if (file.type && file.type.indexOf('image/') !== 0){ toast('사진 파일을 골라 주세요'); return; }
+    if (feedbackPhotoUrl){ try { URL.revokeObjectURL(feedbackPhotoUrl); } catch (e) {} feedbackPhotoUrl = null; }
+    feedbackPhoto = file;
+    try { feedbackPhotoUrl = URL.createObjectURL(file); } catch (e) { feedbackPhotoUrl = null; }
+    syncFeedback();
+    toast('사진을 첨부했어요', 1800);
+  }
+  function clearFeedbackPhoto(){
+    if (feedbackPhotoUrl){ try { URL.revokeObjectURL(feedbackPhotoUrl); } catch (e) {} feedbackPhotoUrl = null; }
+    feedbackPhoto = null;
+    var body = feedbackSheetBody();
+    if (body){
+      var a = body.querySelector('#fbFileAlbum');
+      var c = body.querySelector('#fbFileCamera');
+      if (a) { try { a.value = ''; } catch (e) {} }
+      if (c) { try { c.value = ''; } catch (e) {} }
+    }
+    syncFeedback();
+    toast('첨부한 사진을 뺐어요', 1800);
+  }
+  function copyFeedbackText(){
+    var msg = feedbackMessage();
+    function done(ok){
+      if (ok) toast('건의 내용을 복사했어요 · 010-2752-0049로 붙여넣어 보내 주세요', 3000);
+      else toast('복사가 안 되면 내용을 길게 눌러 직접 복사해 주세요', 3000);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(msg).then(function(){ done(true); }, function(){ done(tryLegacyCopy(msg)); });
+        return;
+      }
+    } catch (e) {}
+    done(tryLegacyCopy(msg));
+  }
+  function shareFeedbackPhoto(){
+    if (!feedbackPhoto) return;
+    var payload = { title: '[신프로 스코어카드 수정요청]', text: feedbackMessage(), files: [feedbackPhoto] };
+    try {
+      navigator.share(payload).then(function(){
+        toast('공유 창을 열었어요 · 카톡이나 문자로 보내 주세요', 2600);
+      }, function(err){
+        if (err && err.name === 'AbortError') return;
+        toast('공유를 열지 못했어요 · 아래 문자로 바로 보내기나 복사하기를 써 주세요', 3200);
+      });
+    } catch (e) {
+      toast('공유를 열지 못했어요 · 아래 문자로 바로 보내기나 복사하기를 써 주세요', 3200);
+    }
+  }
+  function bindFeedbackSheet(){
+    if (feedbackBound) return;
+    var body = feedbackSheetBody();
+    if (!body) return;
+    feedbackBound = true;
+    var chips = body.querySelectorAll('[data-fb-kind]');
+    for (var i = 0; i < chips.length; i++){
+      (function(chip){
+        chip.addEventListener('click', function(){
+          var k = chip.getAttribute('data-fb-kind');
+          feedbackKind = (feedbackKind === k) ? '' : k;
+          syncFeedback();
+        });
+      })(chips[i]);
+    }
+    var ta = body.querySelector('#fbText');
+    if (ta) ta.addEventListener('input', syncFeedback);
+    var copyBtn = body.querySelector('#fbCopyBtn');
+    if (copyBtn) copyBtn.addEventListener('click', copyFeedbackText);
+    var shareBtn = body.querySelector('#fbShareBtn');
+    if (shareBtn) shareBtn.addEventListener('click', shareFeedbackPhoto);
+    var delBtn = body.querySelector('#fbPhotoDel');
+    if (delBtn) delBtn.addEventListener('click', clearFeedbackPhoto);
+    ['fbFileCamera', 'fbFileAlbum'].forEach(function(id){
+      var inp = body.querySelector('#' + id);
+      if (!inp) return;
+      inp.addEventListener('change', function(){
+        var f = inp.files && inp.files[0];
+        try { inp.value = ''; } catch (e) {}
+        if (f) setFeedbackPhoto(f);
+      });
+    });
+    var closes = body.querySelectorAll('[data-fb-close]');
+    for (var j = 0; j < closes.length; j++) closes[j].addEventListener('click', closeSheet);
+  }
+  function openFeedbackSheet(){
+    var body = feedbackSheetBody();
+    if (!body) return;
+    bindFeedbackSheet();
+    syncFeedback();
+    openSheet(body);
+  }
+  function renderFeedback(){
+    var root = $('feedbackRoot');
+    if (!root) return;
+    clear(root);
+    root.appendChild(el('section', { class: 'feedback-sec', 'aria-label': '건의 · 정보 수정 요청' },
+      el('button', { class: 'fb-open-btn', type: 'button', onclick: openFeedbackSheet },
+        el('span', { class: 'fbo-main', text: '📝 건의 · 정보 수정 요청하기' }),
+        el('span', { class: 'fbo-sub', text: '구장 정보 변경 · 홀별 파·거리 수정 · 기능 건의' })
+      )
+    ));
+  }
+
   /* ================= init ================= */
   function bindInputs(){
     bindApplyForm();
@@ -4615,6 +4857,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     }
     bindInputs();
     renderPartners();
+    renderFeedback();
     render();
   }
 
