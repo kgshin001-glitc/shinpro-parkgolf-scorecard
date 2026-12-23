@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v38 scorecard verification harness</title>
+<style>
+  html,body{margin:0;background:#2b2b2b}
+  #bar{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;padding:5px;background:#111;color:#eee;font:12px sans-serif}
+  #bar button{font-size:12px;padding:3px 6px}
+  #frame{display:block;width:390px;height:844px;border:0;background:#fff;margin:0 auto}
+  #out{color:#eee;font:11px monospace;white-space:pre-wrap;padding:4px 8px;max-height:200px;overflow:auto}
+</style></head>
+<body>
+<div id="bar">
+  <span>v38</span>
+  <button id="btnA">A 오늘·예전 타수剩</button>
+  <button id="btnB">B 어제 날짜</button>
+  <button id="btnC">C 정상 진행(hole14)</button>
+  <button id="btnD">D 마지막 홀</button>
+  <button id="btnClean">비우기 버튼 누르기</button>
+  <button id="btnOptInc">옵션 include</button>
+  <button id="btnOptNext">옵션 next</button>
+  <button id="btnOptOnly">옵션 only</button>
+  <button id="btnSb">배너 버튼</button>
+  <button id="btnOk">확인 OK</button>
+  <button id="btnHome">홈 탭</button>
+  <button id="btnRec">기록 탭</button>
+  <button id="btnScrollBtn">버튼 보이게</button>
+  <button id="btnScrollTop">맨 위로</button>
+  <button id="btnReload">새로고침</button>
+  <button id="btnState">상태</button>
+</div>
+<iframe id="frame" src="./index.html?v=38check" title="390px test"></iframe>
+<div id="out">ready</div>
+<script>
+(function(){
+  var f = document.getElementById('frame');
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function yesterISO(){ var d = new Date(Date.now() - 86400000); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function W(){ return f.contentWindow; }
+  function D(){ return f.contentDocument; }
+  function clearAll(){
+    try {
+      var ls = W().localStorage;
+      var keys = [];
+      for (var i = 0; i < ls.length; i++) keys.push(ls.key(i));
+      keys.forEach(function(k){ ls.removeItem(k); });
+    } catch (e) {}
+    try { W().sessionStorage.removeItem('ui.tab'); } catch (e) {}
+  }
+  function setSc(scores, holeCount, hole, dateStr, names){
+    var ls = W().localStorage;
+    clearAll();
+    ls.setItem('round.started', '1');
+    ls.setItem('round.date', dateStr);
+    ls.setItem('cfg.holeCount', String(holeCount));
+    ls.setItem('cfg.playerCount', String(names.length));
+    ls.setItem('cfg.repeatPar', '0');
+    names.forEach(function(n, i){ ls.setItem('player.' + (i + 1) + '.name', n); });
+    scores.forEach(function(arr, pi){
+      arr.forEach(function(v, hi){
+        if (v !== null && v !== undefined) ls.setItem('score.' + (pi + 1) + '.' + (hi + 1), String(v));
+      });
+    });
+    ls.setItem('ui.hole', String(hole));
+  }
+  function reload(){
+    try { f.contentWindow.location.href = './index.html?v=38check&r=' + Date.now(); } catch (e) { out('reload ERR ' + e); }
+  }
+  function out(t){ document.getElementById('out').textContent = t; }
+  var NAMES = ['진무섭', '박주경', '신재균', '오순익'];
+  var SCEN_A = [[5,5,4,5,5,4,5,4,6,4,5,4,5,5,4,5,4,6,4,4,3,4,4,3,4,3,5],[4,5,4,5,5,3,4,3,5,3,4,3,3,3,2,3,3,5,3,4,3,4,4,3,4,3,5],[4,5,4,5,5,4,5,4,5,3,4,3],[5,5,4,5,5,4,5,4,6,4,5,4]];
+  var SCEN_C = [[4,4,3,4,4,3,4,3,5,3,4,3,4],[4,5,3,4,4,3,4,3,5,3,4,3,4],[4,5,4,4,4,3,4,3,5,3,4,3,4],[4,5,4,5,4,3,4,3,5,3,4,3,4]];
+  var SCEN_D = [[3,4,3,4,4,3,4,3,5,3,4,3,4,4,3,4,3,5,3,4,3,4,4,3,4,3,5],[4,4,3,4,4,3,4,3,5,3,4,3,4,4,3,4,3,5,3,4,3,4,4,3,4,3,5],[4,5,3,4,4,3,4,3,5,3,4,3,4,4,3,4,3,5,3,4,3,4,4,3,4,3,5],[4,5,4,4,4,3,4,3,5,3,4,3,4,4,3,4,3,5,3,4,3,4,4,3,4,3,5]];
+  window.setA = function(){ setSc(SCEN_A, 27, 13, todayISO(), NAMES); reload(); return 'A set ' + todayISO(); };
+  window.setB = function(){
+    var sc = SCEN_A.map(function(a){ return a.slice(0, 12); });
+    setSc(sc, 27, 12, yesterISO(), NAMES); reload(); return 'B set ' + yesterISO();
+  };
+  window.setC = function(){ setSc(SCEN_C, 27, 14, todayISO(), NAMES); reload(); return 'C set'; };
+  window.setD = function(){ setSc(SCEN_D, 27, 27, todayISO(), NAMES); reload(); return 'D set'; };
+  window.clickIn = function(sel){
+    try { var n = D().querySelector(sel); if (!n) return 'no-node ' + sel; n.click(); return 'clicked ' + sel; } catch (e) { return 'ERR ' + e; }
+  };
+  window.clickClean = function(){ return clickIn('#cleanRemainingBtn'); };
+  window.opt = function(kind){ return clickIn('[data-opt="' + kind + '"]'); };
+  window.clickSb = function(){ return clickIn('#staleNewRoundBtn'); };
+  window.confirmOk = function(){ return clickIn('.dialog-btns .btn.primary'); };
+  window.tab = function(id){ return clickIn('.tabbtn[aria-label="' + id + '"]'); };
+  window.scrollBtn = function(){
+    try {
+      var n = D().querySelector('#cleanRemainingBtn') || D().querySelector('.stale-banner') || D().querySelector('.cleanrem-opt');
+      if (!n) return 'no node';
+      n.scrollIntoView({ block: 'center' });
+      return 'scrolled ' + Math.round(W().scrollY);
+    } catch (e) { return 'ERR ' + e; }
+  };
+  window.scrollTop = function(){ try { W().scrollTo(0, 0); return 'top'; } catch (e) { return 'ERR ' + e; } };
+  window.state = function(){
+    try {
+      var d = D(), w = W();
+      var btn = d.querySelector('#cleanRemainingBtn');
+      var ban = d.querySelector('.stale-banner');
+      var sheet = d.querySelector('.sheet-panel');
+      var opts = sheet ? [].map.call(sheet.querySelectorAll('.cleanrem-opt'), function(o){ return { k: o.getAttribute('data-opt'), dis: o.disabled, t: o.textContent.replace(/\s+/g, ' ').trim() }; }) : [];
+      var toast = d.querySelector('#toast');
+      var rows = [].map.call(d.querySelectorAll('.prow'), function(r){ return r.textContent.replace(/\s+/g, ' ').trim(); });
+      var ls = w.localStorage;
+      var scoreKeys = 0, minH = 99, maxH = 0, perPlayer = {};
+      for (var i = 0; i < ls.length; i++){
+        var k = ls.key(i);
+        var m = /^score\.(\d+)\.(\d+)$/.exec(k);
+        if (m){ scoreKeys++; var h = +m[2]; if (h < minH) minH = h; if (h > maxH) maxH = h; perPlayer[m[1]] = (perPlayer[m[1]] || 0) + 1; }
+      }
+      var st = {
+        vw: w.innerWidth, vh: w.innerHeight,
+        scrollW: d.documentElement.scrollWidth, clientW: d.documentElement.clientWidth,
+        hole: (d.querySelector('.holenum-num') || {}).textContent || null,
+        holeProg: (d.querySelector('.hole-progress') || {}).textContent || null,
+        cleanBtn: btn ? { text: btn.textContent.trim(), w: Math.round(btn.getBoundingClientRect().width), h: Math.round(btn.getBoundingClientRect().height), fs: w.getComputedStyle(btn).fontSize, color: w.getComputedStyle(btn).color, top: Math.round(btn.getBoundingClientRect().top) } : null,
+        banner: ban ? { text: ban.textContent.replace(/\s+/g, ' ').trim(), h: Math.round(ban.getBoundingClientRect().height), top: Math.round(ban.getBoundingClientRect().top) } : null,
+        sheetTitle: sheet ? ((sheet.querySelector('.kp-title') || {}).textContent || '') : null,
+        sheetSub: sheet ? ((sheet.querySelector('.kp-sub') || {}).textContent || '') : null,
+        opts: opts,
+        dialogTitle: (d.querySelector('.dialog-title') || {}).textContent || null,
+        dialogBody: (d.querySelector('.dialog-body') || {}).textContent || null,
+        toast: toast ? toast.textContent : '',
+        toastShown: toast ? toast.className : '',
+        rows: rows,
+        resultLine: (d.querySelector('.winner-line') || {}).textContent || null,
+        heroDate: (d.querySelector('.hero-date') || {}).textContent || null,
+        heroSum: (d.querySelector('.hero-sum') || {}).textContent || null,
+        scoreKeys: scoreKeys, minH: scoreKeys ? minH : null, maxH: scoreKeys ? maxH : null, perPlayer: perPlayer,
+        roundDate: ls.getItem('round.date')
+      };
+      return JSON.stringify(st);
+    } catch (e) { return 'ERR ' + e; }
+  };
+  var ids = { btnA: 'setA', btnB: 'setB', btnC: 'setC', btnD: 'setD', btnClean: 'clickClean', btnSb: 'clickSb', btnOk: 'confirmOk', btnScrollBtn: 'scrollBtn', btnScrollTop: 'scrollTop', btnState: 'state' };
+  Object.keys(ids).forEach(function(id){
+    document.getElementById(id).addEventListener('click', function(){ var r = window[ids[id]](); if (typeof r === 'string') out(r); });
+  });
+  document.getElementById('btnOptInc').addEventListener('click', function(){ out(opt('include')); });
+  document.getElementById('btnOptNext').addEventListener('click', function(){ out(opt('next')); });
+  document.getElementById('btnOptOnly').addEventListener('click', function(){ out(opt('only')); });
+  document.getElementById('btnHome').addEventListener('click', function(){ out(tab('홈')); });
+  document.getElementById('btnRec').addEventListener('click', function(){ out(tab('기록')); });
+  document.getElementById('btnReload').addEventListener('click', function(){ reload(); });
+})();
+</script>
+</body></html>
