@@ -25,7 +25,7 @@
   <button onclick="clickCameraBtn()">사진 찍기 버튼</button>
   <button onclick="closeViewer()">카메라 닫기</button>
   <button onclick="closeSheet()">시트 닫기</button>
-  <button onclick="scrollTop()">맨 위로</button>
+  <button onclick="goTop()">맨 위로</button>
   <button onclick="scrollToSel('.photo-badge')">배지 보이게</button>
   <button onclick="scrollToSel('.move-course-btn')">옮기기 보이게</button>
   <button onclick="document.getElementById('out').textContent=JSON.stringify(state(),null,1)">상태</button>
@@ -103,17 +103,37 @@
   };
   window.openMove = function(){ return clickIn('.move-course-btn'); };
   window.moveTo = function(n){ return clickIn('.move-opt[data-to="' + n + '"]'); };
-  window.closeSheet = function(){ return clickIn('.move-cancel') || clickIn('.sheet-backdrop'); };
+  window.closeSheet = function(){
+    var r = clickIn('.move-cancel');
+    if (r.indexOf('clicked') === 0) return r;
+    return clickIn('.sheet-backdrop');
+  };
   window.closeViewer = function(){ return clickIn('.cam-close'); };
   window.clickCameraBtn = function(){ return clickIn('.slot-empty .seg-pick-btns .btn.primary'); };
   window.prepCam = function(){
     try {
-      var md = W().navigator.mediaDevices;
-      Object.defineProperty(md, 'getUserMedia', { configurable: true, value: function(){ return new W().Promise(function(){}); } });
-      return 'cam stubbed';
-    } catch (e) { return 'ERR ' + e; }
+      var w = W();
+      var c = document.createElement('canvas'); c.width = 640; c.height = 480;
+      var x = c.getContext('2d');
+      x.fillStyle = '#123322'; x.fillRect(0, 0, 640, 480);
+      x.fillStyle = '#ffd84d'; x.font = 'bold 34px sans-serif'; x.textAlign = 'center';
+      x.fillText('v39 카메라 미리보기(테스트)', 320, 240);
+      var stream = c.captureStream ? c.captureStream(5) : null;
+      var fakeGet = function(){ return w.Promise.resolve(stream); };
+      var md = null;
+      try { md = w.navigator.mediaDevices; } catch (e) { md = null; }
+      if (md){
+        try { md.getUserMedia = fakeGet; } catch (e) {}
+        if (typeof md.getUserMedia === 'function' && md.getUserMedia === fakeGet){ out('prepCam: patched mediaDevices.getUserMedia (stream=' + !!stream + ')'); return 'patched md'; }
+      }
+      try {
+        Object.defineProperty(w.navigator, 'mediaDevices', { configurable: true, get: function(){ return { getUserMedia: fakeGet }; } });
+        out('prepCam: defined navigator.mediaDevices (stream=' + !!stream + ')');
+        return 'defined nav';
+      } catch (e2) { out('prepCam ERR: ' + e2); return 'ERR ' + e2; }
+    } catch (e) { out('prepCam ERR: ' + e); return 'ERR ' + e; }
   };
-  window.scrollTop = function(){ try { W().scrollTo(0, 0); return 'top'; } catch (e) { return 'ERR ' + e; } };
+  window.goTop = function(){ try { W().scrollTo(0, 0); return 'top ' + Math.round(W().pageYOffset); } catch (e) { return 'ERR ' + e; } };
   window.scrollToSel = function(sel){
     try {
       var n = D().querySelector(sel);
