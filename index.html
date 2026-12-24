@@ -480,6 +480,11 @@ table.sgrid tr.diffrow td{background:var(--card-2);border-top:1px solid var(--li
 .cleanrem-opt .co-main{display:block;font-size:18.5px;font-weight:800}
 .cleanrem-opt .co-sub{display:block;margin-top:3px;font-size:15.5px;font-weight:500;color:var(--muted);line-height:1.4}
 .cleanrem-opt.danger{border-color:var(--over);color:var(--over)}
+.cleanrem-opt.rec{border:2px solid var(--grass);background:var(--card)}
+.cleanrem-opt.rec .co-main{color:var(--grass)}
+@media (prefers-color-scheme:dark){ .cleanrem-opt.rec .co-main{color:var(--grass-2)} }
+.co-tag{display:table;margin:0 0 5px 0;padding:1px 10px;border-radius:99px;background:var(--grass);color:#fffdf5;font-size:14px;font-weight:800;line-height:1.35}
+@media (prefers-color-scheme:dark){ .co-tag{background:var(--grass-2);color:#08170e} }
 .cleanrem-cancel{display:block;width:100%;margin-top:9px;min-height:52px;border-radius:14px;font-size:17.5px;font-weight:700}
 .stale-banner{background:#fff4d6;border:2px solid #b8860b;border-radius:16px;padding:12px 13px;margin-bottom:10px;color:#33240a}
 @media (prefers-color-scheme:dark){ .stale-banner{background:#3a2c0c;border-color:#e0b552;color:#f6ecd2} }
@@ -3142,16 +3147,56 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     refresh();
     toast(v + '홀로 바꿨어요' + (v > prev ? ' · ' + prev + '홀까지 적은 타수는 그대로예요' : ''));
   }
-  function extendHoles(extra, goRecord){
-    if (S.holeCount >= MAX_HOLES){ toast('최대 ' + MAX_HOLES + '홀까지 기록할 수 있어요'); return; }
+  /* ================= v49: 이어서 치기 전 예전 타수 확인 시트 ================= */
+  function countEnteredInRange(fromHole, toHole){
+    var n = 0;
+    for (var k in S.scores){
+      var m = /^(\d+)\.(\d+)$/.exec(k);
+      if (m){
+        var hh = parseInt(m[2], 10);
+        if (hh >= fromHole && hh <= toHole) n++;
+      }
+    }
+    return n;
+  }
+  function clearScoresInRange(fromHole, toHole){
+    var i, h;
+    for (i = 1; i <= S.playerCount; i++){
+      for (h = fromHole; h <= toHole; h++){
+        delete S.scores[i + '.' + h];
+        lsDel(LS.score(i, h));
+      }
+    }
+    var keys = Object.keys(S.scores);
+    for (var k = 0; k < keys.length; k++){
+      var m = /^(\d+)\.(\d+)$/.exec(keys[k]);
+      if (m){
+        var hh = parseInt(m[2], 10);
+        if (hh >= fromHole && hh <= toHole) delete S.scores[keys[k]];
+      }
+    }
+  }
+  function nextHoleCount(extra){
     var prev = S.holeCount;
-    if (demoMode) leaveDemo();
     var next = prev + (extra || 9);
     if (HOLE_OPTIONS.indexOf(next) < 0){
       next = MAX_HOLES;
       for (var k = 0; k < HOLE_OPTIONS.length; k++){ if (HOLE_OPTIONS[k] > prev){ next = HOLE_OPTIONS[k]; break; } }
     }
     if (next > MAX_HOLES) next = MAX_HOLES;
+    return next;
+  }
+  function extendHoles(extra, goRecord){
+    if (S.holeCount >= MAX_HOLES){ toast('최대 ' + MAX_HOLES + '홀까지 기록할 수 있어요'); return; }
+    var prev = S.holeCount;
+    if (demoMode) leaveDemo();
+    var next = nextHoleCount(extra);
+    if (next <= prev) return;
+    var oldCnt = countEnteredInRange(prev + 1, next);
+    if (oldCnt > 0){ openExtendHolesSheet(prev, next, goRecord, oldCnt); return; }
+    applyExtendHoles(prev, next, goRecord, false);
+  }
+  function applyExtendHoles(prev, next, goRecord, cleared){
     S.holeCount = next;
     lsSet(LS.holeCount, next);
     var eh = prev + 1, found = false;
@@ -3171,7 +3216,41 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     } else {
       refresh();
     }
-    toast(prev + '홀까지 적은 그대로 두고 ' + next + '홀까지 늘렸어요 · ' + holeCode(S.hole) + ' 홀부터');
+    if (cleared){
+      toast('🧹 예전 타수 비우고 ' + next + '홀까지 늘렸어요 · ' + holeCode(S.hole) + ' 홀부터 새로 적으세요', 3200);
+    } else {
+      toast(prev + '홀까지 적은 그대로 두고 ' + next + '홀까지 늘렸어요 · ' + holeCode(S.hole) + ' 홀부터');
+    }
+  }
+  function openExtendHolesSheet(prev, next, goRecord, cnt){
+    var c1 = holeCode(prev + 1), c2 = holeCode(next);
+    var addN = next - prev;
+    var box = el('div', null,
+      el('div', { class: 'kp-head' },
+        el('div', null,
+          el('div', { class: 'kp-title', text: '＋ ' + addN + '홀 이어서 치기' }),
+          el('div', { class: 'kp-sub', text: c1 + '~' + c2 + ' 홀에 예전 타수 ' + cnt + '개가 남아 있어요' })
+        ),
+        el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
+      ),
+      el('p', { class: 'cleanrem-body', text: '이름과 파는 그대로 이어져요. ' + c1 + '~' + c2 + ' 홀 타수를 어떻게 할지 골라 주세요.' })
+    );
+    box.appendChild(el('button', {
+      class: 'cleanrem-opt rec', type: 'button', 'data-opt': 'clear',
+      onclick: function(){ closeSheet(); clearScoresInRange(prev + 1, next); applyExtendHoles(prev, next, goRecord, true); }
+    },
+      el('span', { class: 'co-main' }, el('span', { class: 'co-tag', text: '추천' }), '예전 타수 지우고 ' + c1 + '~' + c2 + ' 새로 시작'),
+      el('span', { class: 'co-sub', text: '이름·파·조 편성은 그대로, ' + c1 + '~' + c2 + ' 타수만 비우고 ' + c1 + ' 홀부터 새로 적어요' })
+    ));
+    box.appendChild(el('button', {
+      class: 'cleanrem-opt', type: 'button', 'data-opt': 'keep',
+      onclick: function(){ closeSheet(); applyExtendHoles(prev, next, goRecord, false); }
+    },
+      el('span', { class: 'co-main', text: '예전 타수 그대로 두고 이어서 치기' }),
+      el('span', { class: 'co-sub', text: c1 + '~' + c2 + ' 타수를 그대로 보여 줘요' })
+    ));
+    box.appendChild(el('button', { class: 'btn ghost cleanrem-cancel', type: 'button', text: '취소', onclick: closeSheet }));
+    openSheet(box, { center: true });
   }
   function setPlayerCount(v){
     var left = leaveDemo();
