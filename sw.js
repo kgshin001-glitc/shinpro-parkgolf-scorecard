@@ -1,10 +1,10 @@
-const CACHE_NAME = 'shinpro-scorecard-v52';
+const CACHE_NAME = 'shinpro-scorecard-v53';
 const ASSETS = [
   './',
   './index.html',
   './edu.html',
-  './icon-192.png?v=50',
-  './icon-512.png?v=50',
+  './icon-192.png?v=53',
+  './icon-512.png?v=53',
   './edu-icon-192.png',
   './edu-icon-512.png',
   './manifest.webmanifest',
