@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shinpro-scorecard-v51';
+const CACHE_NAME = 'shinpro-scorecard-v52';
 const ASSETS = [
   './',
   './index.html',
@@ -20,7 +20,19 @@ const ASSETS = [
   './assets/intro-poster.jpg',
   './assets/referee-poster.jpg',
   './assets/신프로아카데미_교육신청서_양식.txt',
-  './assets/seonjaedo-ticket.jpg'
+  './assets/seonjaedo-ticket.jpg',
+  './assets/seonjaedo-01.jpg',
+  './assets/seonjaedo-02.jpg',
+  './assets/seonjaedo-03.jpg',
+  './assets/seonjaedo-04.jpg',
+  './assets/seonjaedo-05.jpg',
+  './assets/seonjaedo-06.jpg',
+  './assets/seonjaedo-07.jpg',
+  './assets/seonjaedo-08.jpg',
+  './assets/seonjaedo-09.jpg',
+  './assets/seonjaedo-10.jpg',
+  './assets/seonjaedo-11.jpg',
+  './assets/seonjaedo-12.jpg'
 ];
 
 self.addEventListener('install', (event) => {
