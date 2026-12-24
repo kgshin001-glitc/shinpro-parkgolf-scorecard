@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shinpro-scorecard-v50';
+const CACHE_NAME = 'shinpro-scorecard-v51';
 const ASSETS = [
   './',
   './index.html',
@@ -19,7 +19,8 @@ const ASSETS = [
   './assets/edu-logo-badge.png',
   './assets/intro-poster.jpg',
   './assets/referee-poster.jpg',
-  './assets/신프로아카데미_교육신청서_양식.txt'
+  './assets/신프로아카데미_교육신청서_양식.txt',
+  './assets/seonjaedo-ticket.jpg'
 ];
 
 self.addEventListener('install', (event) => {
