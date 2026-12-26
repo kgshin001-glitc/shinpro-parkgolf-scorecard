@@ -3380,17 +3380,22 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
   }
   function startNewRound(){
     leaveDemo();
-    /* v47: 참가자 상한 해제에 맞춰 저장된 타수 키만 골라 지운다 */
+    /* v54: 새 라운드 시작 = 타수 · 동반자 이름 · 인원 · 생년월일 · 종이 사진 · 조 편성까지 모두 초기 기본 상태로 */
     try {
       var _del = [];
       for (var _k = 0; _k < localStorage.length; _k++){
         var _key = localStorage.key(_k);
-        if (_key && /^score\.\d+\.\d+$/.test(_key)) _del.push(_key);
+        if (_key && (/^score\.\d+\.\d+$/.test(_key) || /^player\.\d+\.(name|year)$/.test(_key))) _del.push(_key);
       }
       for (var _d = 0; _d < _del.length; _d++) localStorage.removeItem(_del[_d]);
     } catch (e) {}
     S.scores = {};
     undoLast = null;
+    /* 참가자는 앱 최초 기본 상태(기본 4명 · 기본 이름 · 출생연도 없음)로 되돌림 */
+    S.playerCount = 4;
+    lsSet(LS.playerCount, 4);
+    S.names = DEFAULT_NAMES.slice();
+    S.years = ['', '', '', ''];
     S.roundDate = todayISO();
     lsSet(LS.date, S.roundDate);
     S.hole = 1;
@@ -3401,7 +3406,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     var alreadyRecord = (S.tab === 'record');
     switchTab('record');
     if (alreadyRecord){ refresh(); window.scrollTo(0, 0); }
-    toast('새 라운드를 시작합니다' + (clearedPhotos ? ' · 종이 사진 ' + clearedPhotos + '장도 모두 비웠어요' : ''), 3200);
+    toast('새 라운드를 시작합니다 · 이름과 타수를 모두 비웠어요' + (clearedPhotos ? ' · 종이 사진 ' + clearedPhotos + '장도 비웠어요' : ''), 3200);
   }
   /* ================= v38: 남은 홀 예전 타수 비우기 · 예전 날짜 타수 배너 ================= */
   function countEnteredFrom(fromHole){
@@ -3511,20 +3516,20 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     return el('div', { class: 'stale-banner', role: 'alert' },
       el('div', null,
         el('span', { class: 'sb-title', text: '예전 날짜(' + old + ') 타수가 남아 있어요' }),
-        el('span', { class: 'sb-sub', text: '오늘 날짜로 새 라운드를 시작하면 지난 타수를 한 번에 비울 수 있어요. 이어서 치실 거면 그대로 두셔도 돼요.' })
+        el('span', { class: 'sb-sub', text: '오늘 날짜로 새 라운드를 시작하면 지난 타수와 이름을 한 번에 비울 수 있어요. 이어서 치실 거면 그대로 두셔도 돼요.' })
       ),
       el('button', {
         class: 'sb-btn', type: 'button', id: 'staleNewRoundBtn',
         onclick: function(){
           openConfirm('오늘 새 라운드로 비우기',
-            '예전 날짜(' + old + ')에 적은 타수와 올린 종이 스코어카드 사진을 모두 지우고 오늘 날짜로 새 라운드를 시작합니다. 이름과 홀별 파는 그대로 남아요.',
+            '예전 날짜(' + old + ')에 적은 타수, 동반자 이름, 종이 스코어카드 사진을 모두 지우고 오늘 날짜로 새 라운드를 시작합니다.',
             '비우고 새로 시작', startNewRound);
         }
       }, '오늘 새 라운드로 비우기')
     );
   }
 
-  /* 새 라운드: 조 편성·조별 사진·메타를 1조로 되돌림 (참가자 이름·수는 그대로) */
+  /* 새 라운드: 조 편성·조별 사진·메타를 1조로 되돌림 (v54부터 참가자 이름·수도 startNewRound에서 기본 상태로) */
   function resetGroupsForNewRound(){
     var gmax = Math.max(S.groupCount, S.maxGroup, 1);
     for (var g = 1; g <= gmax; g++){
@@ -4888,7 +4893,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       el('button', {
         class: 'btn wide', type: 'button',
         onclick: function(){
-          openConfirm('새 라운드 시작', '저장된 타수와 올린 종이 스코어카드 사진(모든 조 · A코스~H코스)을 모두 지우고 새로 시작합니다. 이름과 홀별 파는 그대로 남고, 조 편성은 1조로 돌아갑니다.', '지우고 시작', startNewRound);
+          openConfirm('새 라운드 시작', '저장된 타수, 동반자 이름, 종이 스코어카드 사진을 모두 지우고 새 라운드를 시작합니다.', '지우고 시작', startNewRound);
         }
       }, '새 라운드 시작'),
       el('button', {
