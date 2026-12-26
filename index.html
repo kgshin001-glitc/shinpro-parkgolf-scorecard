@@ -1039,6 +1039,45 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
 .glist-item.on{background:linear-gradient(180deg,var(--sel-bg),var(--sel-bg-2));border-color:var(--sel-border);color:var(--sel-fg)}
 .glist-item small{font-size:12.5px;font-weight:700;color:var(--muted)}
 .glist-item.on small{color:var(--sel-fg);opacity:.8}
+/* ---------- v56: 4인 1조 조 편성 · A·B·C·D 그룹 · 조별 접기/펼치기 · 검색 ---------- */
+.v56-gcount .stepval b{font-size:27px}
+.v56-gcount .stepval span{font-size:15px;white-space:nowrap;opacity:.85}
+.v56-fit{margin:6px 2px 0;font-size:15px;line-height:1.45;word-break:keep-all}
+.v56-fit.ok{color:var(--muted)}
+.v56-fit.warn{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:rgba(232,196,104,.16);border:1px solid rgba(232,196,104,.55);color:var(--text);font-weight:700;font-size:15.5px}
+.v56-fit.warn > span{flex:1 1 160px;min-width:0}
+.v56-fitbtn{flex:0 0 auto;min-height:44px;padding:0 13px;border-radius:12px;border:0;background:var(--deep);color:var(--on-deep);font-family:inherit;font-size:15.5px;font-weight:800;white-space:nowrap}
+.v56-fitbtn:active{transform:scale(.97)}
+.v56-lchips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:2px 0 8px}
+.v56-lchip{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:50px;min-width:0;padding:5px 10px;border-radius:13px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;text-align:left}
+.v56-lchip .v56-lc-name{font-size:17px;font-weight:800;line-height:1.2}
+.v56-lchip .v56-lc-sub{max-width:100%;font-size:13px;font-weight:700;line-height:1.3;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v56-lchip.on{background:linear-gradient(180deg,var(--sel-bg),var(--sel-bg-2));border-color:var(--sel-border);color:var(--sel-fg);box-shadow:0 0 0 2px var(--sel-ring),0 2px 8px rgba(0,0,0,.28)}
+.v56-lchip.on .v56-lc-sub{color:var(--sel-fg);opacity:.85}
+.v56-search{display:block;width:100%;height:48px;font-size:17px;font-weight:700}
+.v56-search::placeholder{font-size:14.5px;font-weight:500}
+.v56-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;flex-wrap:wrap}
+.v56-allbtn{flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;font-size:15.5px;font-weight:800}
+.v56-allbtn:active{background:var(--card-3)}
+.v56-allbtn:disabled,.v56-allbtn.off{opacity:.4}
+.v56-info{flex:1 1 110px;min-width:0;text-align:right;font-size:14.5px;font-weight:700;color:var(--muted);line-height:1.35;word-break:keep-all}
+.v56-list{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.v56-gacc{border-radius:14px}
+.v56-ghead{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:7px 11px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;text-align:left}
+.v56-ghead.open,.v56-gacc.cur .v56-ghead{border-color:var(--grass);background:var(--card)}
+.v56-ghead .v56-chev{flex:0 0 auto;width:18px;font-size:16px;line-height:1;color:var(--grass);text-align:center}
+.v56-gh-top{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.v56-gh-title{font-size:17px;font-weight:800;line-height:1.25;color:var(--grass);word-break:keep-all}
+.v56-gh-names{font-size:13.5px;font-weight:600;line-height:1.3;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-color-scheme:dark){ .v56-gh-title,.v56-ghead .v56-chev{color:var(--grass-2)} }
+.v56-gbody{padding:0 0 4px 6px}
+.v56-gbody .setup-prow{margin-top:6px}
+.v56-empty{margin:10px 2px;font-size:15.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.glist-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.glist-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;min-width:0;padding:4px 2px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;font-size:16px;font-weight:800}
+.glist-tab small{font-size:12px;font-weight:700;color:var(--muted)}
+.glist-tab.on{background:linear-gradient(180deg,var(--sel-bg),var(--sel-bg-2));border-color:var(--sel-border);color:var(--sel-fg);box-shadow:0 0 0 2px var(--sel-ring),0 2px 8px rgba(0,0,0,.28)}
+.glist-tab.on small{color:var(--sel-fg);opacity:.85}
 /* V2: 알람 4단계 시트 */
 .alert-list{display:grid;gap:8px;margin-top:12px}
 .alert-opt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;min-height:66px;padding:10px 14px;border-radius:16px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;text-align:left}
@@ -2962,7 +3001,13 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
     resultFilter: 0,
     roundDate: null,
     hole: 1,
-    tab: 'home'
+    tab: 'home',
+    /* v56: 설정 화면 조별 접기/펼치기·검색·그룹 칩 상태 */
+    curGroup: 1,
+    setupLetter: 0,
+    setupOpen: {},
+    setupExpandAll: false,
+    setupQuery: ''
   };
   var demoMode = true;
   var sheetApi = null;
@@ -2998,6 +3043,7 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
     var rd = lsGet(LS.date);
     if (rd && /^\d{4}-\d{2}-\d{2}$/.test(rd)) S.roundDate = rd;
     loadGroups();
+    setupResetUi(1);   /* v56: 기본 1조만 펼쳐 둔다 */
     var uh = parseInt(lsGet(LS.uiHole), 10);
     if (isFinite(uh)) S.hole = clamp(uh, 1, S.holeCount);
     var am = lsGet('cfg.alertMode');
@@ -3869,7 +3915,8 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
     if (!left && S.playerCount === v) return;
     S.playerCount = v;
     lsSet(LS.playerCount, v);
-    syncGroupsToPlayerCount();
+    /* v56: 4인 1조 자동 조 수 — 5명 이상이면 ceil(n/4)개 조로 자동으로 나눈다 (1~4명=1조, 8명=2조, 600명=150조) */
+    layoutGroups(recommendedGroupCount(v));
     refresh();
   }
   function setName(i, raw){
@@ -4072,6 +4119,7 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
     lsDel(LS.lastSeg);
     lsDel(LS.lastRange);
     lsDel(LS.lastAction);
+    setupResetUi(1);   /* v56 */
   }
 
   /* ================= 조(조별 대회) helpers (v20) ================= */
@@ -4113,6 +4161,7 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
     S.lastPhotoGroup = 0;
     S.lastPhotoSeg = 0;
     S.resultFilter = 0;
+    setupResetUi(1);   /* v56 */
   }
   function loadGroupPhotos(g){
     var photos = {};
@@ -4228,6 +4277,402 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
     } else if (S.groupCount > 1){
       persistGroupPlayers();
     }
+  }
+  /* ================= v56: 4인 1조 자동 조 수 · A·B·C·D 그룹 · 조별 접기/펼치기 · 검색 ================= */
+  var FOUR_PER_GROUP = 4;          /* 대한파크골프협회 1조 3~4명 원칙 */
+  var LETTER_GROUP_MIN = 9;        /* 9개 조 이상이면 A·B·C·D 4그룹 칩 (8조 이하면 조만 표시) */
+  function recommendedGroupCount(n){
+    n = Math.max(0, parseInt(n, 10) || 0);
+    return Math.max(1, Math.ceil(n / FOUR_PER_GROUP));
+  }
+  /* A·B·C·D 그룹 범위 — 조 수를 4개 그룹에 균등 분할 (예: 150조 → A 1~38, B 39~76, C 77~113, D 114~150) */
+  function setupLetterRanges(gc){
+    gc = Math.max(1, parseInt(gc, 10) || 1);
+    var count = gc >= LETTER_GROUP_MIN ? 4 : 1;
+    var base = Math.floor(gc / count), extra = gc % count;
+    var out = [], start = 1;
+    for (var i = 0; i < count; i++){
+      var size = base + (i < extra ? 1 : 0);
+      if (size <= 0) continue;
+      out.push({ idx: out.length, letter: String.fromCharCode(65 + out.length), from: start, to: start + size - 1 });
+      start += size;
+    }
+    return out;
+  }
+  function setupLetterOfGroup(g){
+    var rs = setupLetterRanges(S.groupCount);
+    for (var i = 0; i < rs.length; i++){ if (g >= rs[i].from && g <= rs[i].to) return i; }
+    return 0;
+  }
+  function setupRangePlayers(r){
+    var n = 0;
+    for (var g = r.from; g <= r.to && g <= S.groupCount; g++) n += groupPlayers(g).length;
+    return n;
+  }
+  /* 설정 화면 조별 접기 기본 상태: 현재 조(S.curGroup, 기본 1조)만 펼침 · 검색 지움 */
+  function setupResetUi(g){
+    var rs = setupLetterRanges(S.groupCount);
+    S.curGroup = clamp(parseInt(g, 10) || S.curGroup || 1, 1, Math.max(1, S.groupCount));
+    S.setupOpen = {};
+    S.setupOpen[S.curGroup] = true;
+    S.setupExpandAll = false;
+    S.setupQuery = '';
+    S.setupLetter = S.groupCount >= LETTER_GROUP_MIN ? setupLetterOfGroup(S.curGroup) : 0;
+    if (S.setupLetter >= rs.length) S.setupLetter = 0;
+  }
+  function setupEnsureUi(){
+    if (!S.setupOpen || typeof S.setupOpen !== 'object') S.setupOpen = {};
+    S.curGroup = clamp(parseInt(S.curGroup, 10) || 1, 1, Math.max(1, S.groupCount));
+    var rs = setupLetterRanges(S.groupCount);
+    S.setupLetter = clamp(parseInt(S.setupLetter, 10) || 0, 0, rs.length - 1);
+  }
+  /* 참가자 1번부터 gc개 조에 고르게 나눠 배치 (앞 조가 1명씩 더 많음) — 4인 1조면 4·4·…·4·(1~3) */
+  function layoutGroups(gc){
+    var n = S.playerCount;
+    gc = clamp(Math.round(parseInt(gc, 10) || 1), 1, Math.max(1, n));
+    var oldTop = Math.max(S.groupCount || 1, S.maxGroup || 1);
+    var old = S.groups || {};
+    var base = Math.floor(n / gc), extra = n % gc;
+    var next = {}, cur = 1;
+    for (var g = 1; g <= gc; g++){
+      var size = base + (g <= extra ? 1 : 0);
+      var pl = [];
+      for (var k = 0; k < size; k++) pl.push(cur++);
+      var og = old[g] || null;
+      next[g] = {
+        n: g, players: pl,
+        photos: og ? og.photos : {}, photoMem: og ? og.photoMem : {},
+        photoSeg: og ? og.photoSeg : 1, lastSeg: og ? og.lastSeg : 0
+      };
+    }
+    for (var dg = gc + 1; dg <= oldTop; dg++){
+      for (var sn = 1; sn <= MAX_SEGMENTS; sn++) lsDel(LS.groupPhoto(dg, sn));
+      lsDel(LS.groupPlayers(dg));
+    }
+    S.groups = next;
+    S.groupCount = gc;
+    S.maxGroup = gc;
+    if (S.activeGroup > gc) S.activeGroup = gc;
+    if (S.activeGroup < 1) S.activeGroup = 1;
+    if (S.resultFilter > gc) S.resultFilter = 0;
+    lsSet(LS.groupCount, gc);
+    lsSet(LS.activeGroup, S.activeGroup);
+    if (gc === 1) lsDel(LS.groupPlayers(1));
+    else persistGroupPlayers();
+    if (!S.lastPhotoGroup || S.lastPhotoGroup > gc || !S.groups[S.lastPhotoGroup]) findLastPhoto();
+    if (S.lastPhotoGroup){
+      lsSet(LS.lastGroup, S.lastPhotoGroup);
+      lsSet(LS.lastSeg, S.lastPhotoSeg);
+      lsSet(LS.lastRange, segRangeText(S.lastPhotoSeg));
+    } else {
+      lsDel(LS.lastGroup); lsDel(LS.lastSeg); lsDel(LS.lastRange);
+    }
+    setupResetUi(S.curGroup);
+  }
+  function groupSizeRange(){
+    var mn = 0, mx = 0;
+    for (var g = 1; g <= S.groupCount; g++){
+      var n = groupPlayers(g).length;
+      if (!mn || n < mn) mn = n;
+      if (n > mx) mx = n;
+    }
+    return { min: mn, max: mx, text: (mn === mx ? (mn + '명') : (mn + '~' + mx + '명')) };
+  }
+  /* 조 수 직접 바꾸기 — 사용자가 고른 조 수를 그대로 존중 (4인 1조와 다르면 안내·원터치 버튼) */
+  function setGroupCountManual(gc){
+    var left = leaveDemo();
+    gc = clamp(Math.round(parseInt(gc, 10) || 1), 1, Math.max(1, S.playerCount));
+    if (!left && S.groupCount === gc) return;
+    layoutGroups(gc);
+    refresh();
+    var sz = groupSizeRange();
+    toast(gc + '개 조로 나눴어요 · 1조당 ' + sz.text, 2600);
+  }
+  /* 원터치 [4인 1조로 맞추기] */
+  function fitFourPerGroup(showToast){
+    leaveDemo();
+    var rec = recommendedGroupCount(S.playerCount);
+    if (S.groupCount === rec){
+      if (showToast !== false) toast('이미 4인 1조 기준 ' + rec + '개 조예요');
+      refresh();
+      return;
+    }
+    layoutGroups(rec);
+    refresh();
+    if (showToast !== false) toast('4인 1조 기준 ' + rec + '개 조로 맞췄어요 · 1조당 4명 안팎', 3200);
+  }
+  /* 참가자 한 줄 (이름 · 출생연도) */
+  function setupPlayerRow(idx){
+    return el('div', { class: 'setup-prow', style: '--pc:' + pcolor(idx) },
+      el('span', { class: 'pdot' }),
+      el('input', {
+        class: 'inp name', type: 'text', maxlength: 12, value: S.names[idx - 1] || '',
+        placeholder: '이름', 'aria-label': idx + '번 참가자 이름',
+        onchange: function(e){ setName(idx, e.target.value); }
+      }),
+      el('input', {
+        class: 'inp year', type: 'text', inputmode: 'numeric', maxlength: 4,
+        value: S.years[idx - 1] || '', placeholder: '출생연도',
+        'aria-label': idx + '번 참가자 출생연도',
+        onchange: function(e){ setYear(idx, e.target.value); }
+      })
+    );
+  }
+  /* 조 편성(조 수) 칸 — 5명 이상일 때만: 4인 1조 권장 안내 + [4인 1조로 맞추기] */
+  function setupGroupCountField(){
+    if (S.playerCount < 5) return null;
+    var rec = recommendedGroupCount(S.playerCount);
+    var sz = groupSizeRange();
+    var fit = S.groupCount === rec;
+    var hint = fit
+      ? el('p', { class: 'v56-fit ok', id: 'fourFitHint', text: '✅ 4인 1조 기준 ' + rec + '개 조예요 · 1조당 ' + sz.text })
+      : el('div', { class: 'v56-fit warn', id: 'fourFitHint', role: 'note' },
+          el('span', { text: '💡 4인 1조 기준 ' + rec + '개 조를 권장해요 · 지금 ' + S.groupCount + '개 조(1조당 ' + sz.text + ')' }),
+          el('button', { class: 'v56-fitbtn', id: 'fitFourBtn', type: 'button', onclick: function(){ fitFourPerGroup(true); } }, '4인 1조로 맞추기')
+        );
+    return el('div', { class: 'field v56-gcount', id: 'groupCountField' },
+      el('label', { class: 'field-label', text: '조 편성 (1조 3~4명 원칙)' }),
+      el('div', { class: 'stepper' },
+        el('button', { class: 'stepbtn', id: 'groupCountMinus', type: 'button', text: '−', 'aria-label': '조 수 줄이기', onclick: function(){ setGroupCountManual(S.groupCount - 1); } }),
+        el('div', { class: 'stepval' },
+          el('b', { id: 'groupCountVal', text: S.groupCount + '조' }),
+          el('span', { id: 'groupCountSub', text: fit ? '(4인 1조)' : ('1조당 ' + sz.text) })
+        ),
+        el('button', { class: 'stepbtn', id: 'groupCountPlus', type: 'button', text: '+', 'aria-label': '조 수 늘리기', onclick: function(){ setGroupCountManual(S.groupCount + 1); } })
+      ),
+      hint
+    );
+  }
+  /* 참가자 목록 분량 — 검색어가 있으면 찾은 조만, 없으면 지금 그룹(letter) 범위의 조 머리들 */
+  function setupListPlan(){
+    var gc = S.groupCount;
+    var rs = setupLetterRanges(gc);
+    var q = String(S.setupQuery || '').replace(/^\s+|\s+$/g, '');
+    if (q){
+      var m = /^(\d+)\s*조?$/.exec(q);
+      if (m){
+        var gn = parseInt(m[1], 10);
+        if (gn >= 1 && gn <= gc){
+          return { groups: [gn], expand: [gn], letter: setupLetterOfGroup(gn), query: true, infoText: '🔎 ' + gn + '조를 찾았어요' };
+        }
+        return { groups: [], expand: [], letter: setupLetterOfGroup(S.curGroup), query: true,
+          infoText: '🔎 ‘' + q + '’ 조는 없어요 (1~' + gc + '조)',
+          emptyText: '‘' + q + '’ 조는 없어요 · 1~' + gc + '조까지 있어요' };
+      }
+      var key = q.replace(/\s+/g, '').toLowerCase();
+      var hits = [], cnt = 0;
+      for (var g = 1; g <= gc; g++){
+        var pl = groupPlayers(g), hit = false;
+        for (var k = 0; k < pl.length; k++){
+          var nm = String(S.names[pl[k] - 1] || '').replace(/\s+/g, '').toLowerCase();
+          if (nm && nm.indexOf(key) >= 0){ hit = true; cnt++; }
+        }
+        if (hit) hits.push(g);
+      }
+      var shown = hits.slice(0, 20);
+      return {
+        groups: shown, expand: shown,
+        letter: shown.length ? setupLetterOfGroup(shown[0]) : setupLetterOfGroup(S.curGroup),
+        query: true,
+        infoText: hits.length ? ('🔎 ‘' + q + '’ ' + cnt + '명 · ' + hits.length + '개 조' + (hits.length > 20 ? ' (앞 20개 조만 표시)' : '')) : ('🔎 ‘' + q + '’ 찾는 이름이 없어요'),
+        emptyText: '‘' + q + '’ 이름을 가진 참가자가 없어요 · 이름을 입력한 참가자만 찾을 수 있어요'
+      };
+    }
+    var li = clamp(S.setupLetter || 0, 0, rs.length - 1);
+    var r = rs[li];
+    var all = [];
+    for (var x = r.from; x <= r.to; x++) all.push(x);
+    var expand = [];
+    for (var y = 0; y < all.length; y++){
+      if (S.setupExpandAll || S.setupOpen[all[y]]) expand.push(all[y]);
+    }
+    var rangeTxt = (r.from === r.to ? (r.from + '조') : (r.from + '~' + r.to + '조'));
+    var infoText = rangeTxt + ' · ' + (S.setupExpandAll ? (all.length + '개 조 모두 펼침') : (expand.length + '개 조 펼침'));
+    return { groups: all, expand: expand, letter: li, query: false, infoText: infoText, range: r };
+  }
+  function setupGroupNode(g, open){
+    var pl = groupPlayers(g);
+    var prev = [];
+    if (!open){
+      for (var k = 0; k < pl.length && prev.length < 4; k++){
+        var nm = String(S.names[pl[k] - 1] || '').replace(/^\s+|\s+$/g, '');
+        if (nm) prev.push(nm);
+      }
+    }
+    var wrap = el('div', { class: 'v56-gacc' + (open ? ' open' : '') + (g === S.curGroup ? ' cur' : ''), 'data-group': String(g) });
+    wrap.appendChild(el('button', {
+      class: 'v56-ghead' + (open ? ' open' : ''),
+      type: 'button', 'data-group': String(g), 'aria-expanded': open ? 'true' : 'false',
+      'aria-controls': 'setupGroupBody' + g,
+      onclick: function(){ setupToggleGroupDom(g); }
+    },
+      el('span', { class: 'v56-chev', 'aria-hidden': 'true', text: open ? '▾' : '▸' }),
+      el('span', { class: 'v56-gh-top' },
+        el('span', { class: 'v56-gh-title', text: groupLabel(g) + ' · ' + pl.length + '명' }),
+        (!open && prev.length) ? el('span', { class: 'v56-gh-names', text: prev.join(' · ') + (pl.length > prev.length ? ' …' : '') }) : null
+      )
+    ));
+    if (open){
+      var body = el('div', { class: 'v56-gbody', id: 'setupGroupBody' + g });
+      var cap = 60;   /* v56: 예전 저장값(1조 600명 등)이어도 한 번에 600줄을 그리지 않는다 */
+      var showN = Math.min(pl.length, cap);
+      for (var j = 0; j < showN; j++) body.appendChild(setupPlayerRow(pl[j]));
+      if (pl.length > cap){
+        body.appendChild(el('p', { class: 'v56-empty', text: '이 조에 ' + pl.length + '명이 있어 앞 ' + cap + '명만 보여요 · 위 조 편성의 [4인 1조로 맞추기]를 누르면 4인 1조로 나눠요' }));
+      }
+      wrap.appendChild(body);
+    }
+    return wrap;
+  }
+  function setupFillList(box){
+    if (!box) return null;
+    clear(box);
+    var plan = setupListPlan();
+    plan.groups.forEach(function(g){
+      var open = plan.expand.indexOf(g) >= 0;
+      box.appendChild(setupGroupNode(g, open));
+    });
+    if (!plan.groups.length){
+      box.appendChild(el('p', { class: 'v56-empty', text: plan.emptyText || '표시할 조가 없어요' }));
+    }
+    return plan;
+  }
+  /* 목록·안내·칩만 다시 그림 — 검색 입력칸은 그대로 두어 글자를 칠 때 포커스가 안 풀린다 */
+  function setupRenderList(){
+    var box = $('setupPlayerList');
+    if (!box) return null;
+    var plan = setupFillList(box);
+    var info = $('setupListInfo');
+    if (info) info.textContent = plan.infoText || '';
+    var tg = $('setupExpandToggle');
+    if (tg){
+      tg.textContent = S.setupExpandAll ? '현재 조만 펼치기' : '이 그룹 모두 펼치기';
+      tg.setAttribute('aria-pressed', S.setupExpandAll ? 'true' : 'false');
+      if (plan.query){ tg.setAttribute('disabled', ''); tg.classList.add('off'); }
+      else { tg.removeAttribute('disabled'); tg.classList.remove('off'); }
+    }
+    var chips = $('setupLetterChips');
+    if (chips){
+      var bs = chips.querySelectorAll('.v56-lchip');
+      for (var i = 0; i < bs.length; i++){
+        var on = Number(bs[i].getAttribute('data-letter-idx')) === plan.letter;
+        bs[i].classList.toggle('on', on);
+        bs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+    }
+    var si = $('setupSearchInput');
+    if (si && si.value !== (S.setupQuery || '')) si.value = S.setupQuery || '';
+    return plan;
+  }
+  function setupSearchChanged(val){
+    var hadQ = !!(S.setupQuery && S.setupQuery.replace(/^\s+|\s+$/g, ''));
+    S.setupQuery = String(val || '');
+    var q = S.setupQuery.replace(/^\s+|\s+$/g, '');
+    if (q){
+      var plan = setupListPlan();
+      if (plan.groups.length){
+        S.setupLetter = plan.letter;
+        S.curGroup = plan.groups[0];
+      }
+    } else if (hadQ){
+      S.setupOpen = {}; S.setupOpen[S.curGroup] = true;
+      S.setupExpandAll = false;
+    }
+    setupRenderList();
+  }
+  function setupPickLetter(idx){
+    var rs = setupLetterRanges(S.groupCount);
+    idx = clamp(parseInt(idx, 10) || 0, 0, rs.length - 1);
+    S.setupLetter = idx;
+    S.setupQuery = '';
+    S.setupExpandAll = false;
+    S.curGroup = rs[idx].from;
+    S.setupOpen = {}; S.setupOpen[S.curGroup] = true;
+    setupRenderList();
+  }
+  function setupToggleExpandAll(){
+    var rs = setupLetterRanges(S.groupCount);
+    var li = clamp(S.setupLetter || 0, 0, rs.length - 1);
+    S.setupExpandAll = !S.setupExpandAll;
+    if (S.setupExpandAll){
+      S.setupOpen = {};
+    } else {
+      var cg = S.curGroup;
+      if (cg < rs[li].from || cg > rs[li].to) cg = rs[li].from;
+      S.curGroup = cg;
+      S.setupOpen = {}; S.setupOpen[cg] = true;
+    }
+    setupRenderList();
+  }
+  function setupToggleGroupDom(g){
+    var rs = setupLetterRanges(S.groupCount);
+    var li = clamp(S.setupLetter || 0, 0, rs.length - 1);
+    if (S.setupQuery){
+      /* 검색 중 조 머리를 누르면 검색을 지우고 그 조만 펼쳐 보여 준다 */
+      S.setupQuery = '';
+      S.setupLetter = setupLetterOfGroup(g);
+      S.setupExpandAll = false;
+      S.curGroup = g;
+      S.setupOpen = {}; S.setupOpen[g] = true;
+      setupRenderList();
+      return;
+    }
+    if (S.setupExpandAll){
+      S.setupOpen = {};
+      for (var x = rs[li].from; x <= rs[li].to; x++) S.setupOpen[x] = true;
+      S.setupExpandAll = false;
+      if (S.setupOpen[g]) delete S.setupOpen[g]; else S.setupOpen[g] = true;
+      S.curGroup = g;
+      setupRenderList();
+      return;
+    }
+    if (S.setupOpen[g]){ delete S.setupOpen[g]; S.curGroup = g; }
+    else { S.setupOpen = {}; S.setupOpen[g] = true; S.curGroup = g; }
+    setupRenderList();
+  }
+  /* 설정 화면 참가자 목록 — 조가 여러 개면 그룹 칩 + 조별 접기/펼치기 + 빠른 검색 */
+  function buildSetupGrouped(){
+    setupEnsureUi();
+    var rs = setupLetterRanges(S.groupCount);
+    var plan0 = setupListPlan();
+    var li = clamp(plan0.letter, 0, rs.length - 1);
+    var wrap = el('div', { class: 'v56-setup', id: 'setupGrouped' });
+    if (rs.length > 1){
+      var chips = el('div', { class: 'v56-lchips', id: 'setupLetterChips', role: 'tablist', 'aria-label': 'A B C D 그룹 고르기' });
+      rs.forEach(function(r, i){
+        var rangeTxt = (r.from === r.to ? (r.from + '조') : (r.from + '~' + r.to + '조'));
+        chips.appendChild(el('button', {
+          class: 'v56-lchip' + (i === li ? ' on' : ''),
+          type: 'button', role: 'tab', 'data-letter': r.letter, 'data-letter-idx': String(i),
+          'aria-selected': i === li ? 'true' : 'false',
+          'aria-label': r.letter + '그룹 (' + rangeTxt + ' · ' + setupRangePlayers(r) + '명)',
+          onclick: function(){ setupPickLetter(i); }
+        },
+          el('span', { class: 'v56-lc-name', text: r.letter + '그룹' }),
+          el('span', { class: 'v56-lc-sub', text: '(' + rangeTxt + ' · ' + setupRangePlayers(r) + '명)' })
+        ));
+      });
+      wrap.appendChild(chips);
+    }
+    wrap.appendChild(el('input', {
+      class: 'inp v56-search', id: 'setupSearchInput', type: 'text', inputmode: 'search', enterkeyhint: 'search', autocomplete: 'off',
+      value: S.setupQuery || '', placeholder: '🔎 이름 · 조 번호 빠른 찾기 (예: 홍길동, 25조)',
+      'aria-label': '참가자 이름이나 조 번호로 찾기',
+      oninput: function(e){ setupSearchChanged(e.target.value); }
+    }));
+    wrap.appendChild(el('div', { class: 'v56-tools' },
+      el('button', {
+        class: 'v56-allbtn' + (plan0.query ? ' off' : ''), id: 'setupExpandToggle', type: 'button',
+        'aria-pressed': S.setupExpandAll ? 'true' : 'false',
+        disabled: plan0.query ? true : null,
+        onclick: function(){ setupToggleExpandAll(); }
+      }, S.setupExpandAll ? '현재 조만 펼치기' : '이 그룹 모두 펼치기'),
+      el('span', { class: 'v56-info', id: 'setupListInfo', text: plan0.infoText || '' })
+    ));
+    var list = el('div', { class: 'setup-players v56-list', id: 'setupPlayerList' });
+    setupFillList(list);
+    wrap.appendChild(list);
+    return wrap;
   }
   /* ➕ 다음 조 추가: 마지막 조와 같은 인원으로 새 조를 만들고 참가자 번호를 이어서 붙인다 */
   function addGroup(){
@@ -5185,6 +5630,7 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
   function switchTab(id){
     if (S.tab === id){ window.scrollTo(0, 0); return; }
     S.tab = id;
+    if (id !== 'home' && S.setupQuery) S.setupQuery = '';   /* v56: 탭을 옮기면 참가자 검색 지움 */
     ssSet('ui.tab', id);
     render();
     window.scrollTo(0, 0);
@@ -5408,7 +5854,7 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
           onclick: function(){ setPlayerCount(S.playerCount + 1); } })
       ),
       el('div', { class: 'stepquick' },
-        [1, 2, 4, 8, 12, 20, 40].map(function(v){
+        [1, 2, 4, 8, 12, 20, 40, 100, 600].map(function(v){
           return el('button', {
             class: 'qbtn' + (v === S.playerCount ? ' on' : ''), type: 'button', text: v + '명',
             onclick: function(){ setPlayerCount(v); }
@@ -5421,37 +5867,22 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
       )
     ));
 
-    var players = el('div', { class: 'setup-players' });
-    var setupOrder = [];
-    if (S.groupCount > 1){
-      for (var sg = 1; sg <= S.groupCount; sg++){
-        setupOrder.push({ head: groupLabel(sg) + ' · ' + groupPlayers(sg).length + '명' });
-        var spl = groupPlayers(sg);
-        for (var sk = 0; sk < spl.length; sk++) setupOrder.push({ idx: spl[sk] });
-      }
+    /* v56: 4인 1조 자동 조 수 안내 · 조 수 직접 바꾸기 (5명 이상) */
+    var gcField = setupGroupCountField();
+    if (gcField) setup.appendChild(gcField);
+
+    setupEnsureUi();
+    /* v56: 조가 여러 개이거나 5명 이상이면(예전 저장값 1조 600명 포함) 접기/그룹 목록으로 — 1~4명 한 조일 때만 예전 그대로 */
+    var useGrouped = (S.groupCount > 1 || S.playerCount > FOUR_PER_GROUP);
+    setup.appendChild(el('label', { class: 'field-label', for: (useGrouped ? 'setupPlayerList' : null), text: '참가자 (출생연도는 동타 때 연장자 판정용)' + (useGrouped ? ' · 조 이름을 누르면 펼쳐져요' : '') }));
+    if (useGrouped){
+      /* v56: 그룹 칩 + 조별 접기/펼치기 + 빠른 검색 — 600명이어도 펼친 조만 그린다 */
+      setup.appendChild(buildSetupGrouped());
     } else {
-      for (var si = 1; si <= S.playerCount; si++) setupOrder.push({ idx: si });
+      var players = el('div', { class: 'setup-players', id: 'setupPlayerList' });
+      for (var si = 1; si <= S.playerCount; si++) players.appendChild(setupPlayerRow(si));
+      setup.appendChild(players);
     }
-    setupOrder.forEach(function(it){
-      if (it.head){ players.appendChild(el('div', { class: 'setup-ghead', text: it.head })); return; }
-      var idx = it.idx;
-      players.appendChild(el('div', { class: 'setup-prow', style: '--pc:' + pcolor(idx) },
-        el('span', { class: 'pdot' }),
-        el('input', {
-          class: 'inp name', type: 'text', maxlength: 12, value: S.names[idx - 1] || '',
-          placeholder: '이름', 'aria-label': idx + '번 참가자 이름',
-          onchange: function(e){ setName(idx, e.target.value); }
-        }),
-        el('input', {
-          class: 'inp year', type: 'text', inputmode: 'numeric', maxlength: 4,
-          value: S.years[idx - 1] || '', placeholder: '출생연도',
-          'aria-label': idx + '번 참가자 출생연도',
-          onchange: function(e){ setYear(idx, e.target.value); }
-        })
-      ));
-    });
-    setup.appendChild(el('label', { class: 'field-label', text: '참가자 (출생연도는 동타 때 연장자 판정용)' }));
-    setup.appendChild(players);
     frag.appendChild(setup);
 
     frag.appendChild(el('div', { class: 'btnrow' },
@@ -7833,30 +8264,66 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
     window.addEventListener('hashchange', function(){ openRoomFromHash(); });   /* 앱이 열린 채 #room= 링크로 이동한 경우 */
   }
   /* v55(V5·U2): 조가 많을 때 빠른 이동 — 큰 버튼 그리드 */
+  /* v55(V5·U2): 조가 많을 때 빠른 이동 — 큰 버튼 그리드
+     v56: 9개 조 이상이면 A·B·C·D 그룹 탭으로 나눠 지금 그룹의 조만 보여 준다 */
   function openGroupListSheet(){
+    var rs = setupLetterRanges(S.groupCount);
+    var curLetter = S.groupCount >= LETTER_GROUP_MIN ? setupLetterOfGroup(S.activeGroup) : 0;
     var grid = el('div', { class: 'glist-grid', id: 'groupListGrid' });
-    for (var g = 1; g <= S.groupCount; g++){
-      (function(gn){
-        var cnt = groupPhotoCount(gn);
-        var on = gn === S.activeGroup;
-        grid.appendChild(el('button', {
-          class: 'glist-item' + (on ? ' on' : ''), type: 'button', 'data-group': String(gn),
-          'aria-label': groupLabel(gn) + ' ' + groupPlayers(gn).length + '명' + (cnt ? ' 사진 ' + cnt + '장' : ''),
-          onclick: function(){ closeSheet(); setActiveGroup(gn); refresh(); }
-        },
-          el('span', null, (cnt ? '✓ ' : '') + groupLabel(gn)),
-          el('small', { text: groupPlayers(gn).length + '명' + (cnt ? ' · 사진 ' + cnt : '') })
-        ));
-      })(g);
+    var tabs = null;
+    function drawGrid(li){
+      li = clamp(li, 0, rs.length - 1);
+      clear(grid);
+      var r = rs[li];
+      grid.setAttribute('data-letter', r.letter);
+      for (var g = r.from; g <= r.to; g++){
+        (function(gn){
+          var cnt = groupPhotoCount(gn);
+          var on = gn === S.activeGroup;
+          grid.appendChild(el('button', {
+            class: 'glist-item' + (on ? ' on' : ''), type: 'button', 'data-group': String(gn),
+            'aria-label': groupLabel(gn) + ' ' + groupPlayers(gn).length + '명' + (cnt ? ' 사진 ' + cnt + '장' : ''),
+            onclick: function(){ closeSheet(); setActiveGroup(gn); refresh(); }
+          },
+            el('span', null, (cnt ? '✓ ' : '') + groupLabel(gn)),
+            el('small', { text: groupPlayers(gn).length + '명' + (cnt ? ' · 사진 ' + cnt : '') })
+          ));
+        })(g);
+      }
+      if (tabs){
+        var tbs = tabs.querySelectorAll('.glist-tab');
+        for (var i = 0; i < tbs.length; i++){
+          var on = Number(tbs[i].getAttribute('data-letter-idx')) === li;
+          tbs[i].classList.toggle('on', on);
+          tbs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+        }
+      }
     }
+    if (rs.length > 1){
+      tabs = el('div', { class: 'glist-tabs', id: 'groupListTabs', role: 'tablist', 'aria-label': '조 목록 그룹 고르기' });
+      rs.forEach(function(r, i){
+        tabs.appendChild(el('button', {
+          class: 'glist-tab' + (i === curLetter ? ' on' : ''),
+          type: 'button', role: 'tab', 'data-letter': r.letter, 'data-letter-idx': String(i),
+          'aria-selected': i === curLetter ? 'true' : 'false',
+          'aria-label': r.letter + '그룹 ' + r.from + '~' + r.to + '조',
+          onclick: function(){ drawGrid(i); }
+        }, el('span', { text: r.letter + '그룹' }), el('small', { text: r.from + '~' + r.to + '조' })));
+      });
+    }
+    drawGrid(curLetter);
+    var subTxt = S.groupCount >= LETTER_GROUP_MIN
+      ? ('전체 ' + S.groupCount + '개 조 · A~' + rs[rs.length - 1].letter + ' ' + rs.length + '그룹 · 보고 싶은 조를 누르면 그 조로 바로 가요')
+      : ('전체 ' + S.groupCount + '개 조 · 보고 싶은 조를 누르면 그 조로 바로 가요');
     var node = el('div', { class: 'glist-sheet', id: 'groupListSheet' },
       el('div', { class: 'kp-head' },
         el('div', { class: 'kp-namebox' },
           el('div', { class: 'kp-title', text: '📋 조 목록' }),
-          el('div', { class: 'kp-sub', text: '전체 ' + S.groupCount + '개 조 · 보고 싶은 조를 누르면 그 조로 바로 가요' })
+          el('div', { class: 'kp-sub', text: subTxt })
         ),
         el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
       ),
+      tabs,
       grid
     );
     openSheet(node);
