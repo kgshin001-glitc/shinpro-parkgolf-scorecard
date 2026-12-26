@@ -1014,6 +1014,162 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
 .paper-pin-zoom{position:absolute;right:6px;bottom:6px;min-height:36px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(7,19,12,.75);color:#f6f1e4;font-family:inherit;font-size:13.5px;font-weight:800}
 .paper-pin-tip{margin:4px 2px 0;font-size:13.5px;color:var(--muted);line-height:1.35;text-align:center;word-break:keep-all}
 
+/* ---------- v55: 다음 코스 추가 · 컴팩트 표 · 조 목록 · 알람 4단계 · 캘린더 시트 · 구장 전국 구조 · 원정방 ---------- */
+/* V1: ＋ C코스 추가 · 27홀까지 */
+.course-slot.add-next{grid-column:1/-1;flex-direction:row;gap:4px;min-height:52px;border-style:dashed;border-color:var(--grass);background:var(--card);color:var(--grass);font-size:17.5px;font-weight:800;white-space:nowrap;letter-spacing:-.3px}
+.course-slot.add-next:active{transform:scale(.99);background:var(--card-2)}
+@media (prefers-color-scheme:dark){ .course-slot.add-next{color:var(--grass-2);border-color:var(--grass-2)} }
+/* V6: 한 조 5명 이상 컴팩트 표 */
+.compact-tip{margin:2px 2px 6px;font-size:16.5px;font-weight:800;color:var(--gold);line-height:1.4;text-align:center;word-break:keep-all}
+@media (prefers-color-scheme:dark){ .compact-tip{color:var(--gold-2)} }
+table.sgrid.compact th{font-size:13.5px;padding:6px 2px}
+table.sgrid.compact th .hname{max-width:44px;font-size:14px}
+table.sgrid.compact td{font-size:16px}
+table.sgrid.compact td.holecol{min-width:40px;font-size:15px;line-height:1.1;padding:2px 3px}
+table.sgrid.compact td.holecol .hp-par{display:block;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.1}
+table.sgrid.compact th.holecol{font-size:13px;padding:4px 2px}
+table.sgrid.compact .pcol{min-width:48px}
+table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
+/* V5: 조 목록 빠른 이동 */
+.group-row2{display:flex;justify-content:flex-end;margin-top:6px}
+.glist-btn{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;font-size:16px;font-weight:800}
+.glist-btn:active{background:var(--card-3)}
+.glist-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.glist-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:4px 2px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;font-size:19px;font-weight:800}
+.glist-item.on{background:linear-gradient(180deg,var(--sel-bg),var(--sel-bg-2));border-color:var(--sel-border);color:var(--sel-fg)}
+.glist-item small{font-size:12.5px;font-weight:700;color:var(--muted)}
+.glist-item.on small{color:var(--sel-fg);opacity:.8}
+/* V2: 알람 4단계 시트 */
+.alert-list{display:grid;gap:8px;margin-top:12px}
+.alert-opt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;min-height:66px;padding:10px 14px;border-radius:16px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;text-align:left}
+.alert-opt.on{border:2px solid var(--grass);background:var(--card)}
+.alert-opt .ao-main{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:20px;font-weight:800;line-height:1.25}
+.alert-opt .ao-check{font-size:18px;color:var(--grass);font-weight:900}
+@media (prefers-color-scheme:dark){ .alert-opt .ao-check{color:var(--grass-2)} }
+.alert-opt .ao-desc{font-size:15px;font-weight:600;color:var(--muted);line-height:1.4;word-break:keep-all}
+.alert-note{margin:10px 2px 0;font-size:15px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.paper-tools{flex-wrap:wrap}
+.paper-tools .ft-btn.ft-pin{flex:1 1 100%}
+@media (min-width:480px){ .paper-tools .ft-btn.ft-pin{flex:1 1 0} }
+/* V3: 내 캘린더에 넣기 시트 */
+.cal-ev-title{margin-top:12px;font-family:Jua,Pretendard,sans-serif;font-size:20px;line-height:1.3;color:var(--text);word-break:keep-all}
+.cal-note{margin:8px 0 0;padding:9px 11px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);font-size:14.5px;font-weight:600;line-height:1.5;color:var(--text);word-break:keep-all}
+.cal-btns{display:grid;gap:8px;margin-top:12px}
+.cal-btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 12px;border-radius:16px;border:2px solid var(--grass);background:var(--grass);color:#fbfff8;font-family:inherit;font-size:18.5px;font-weight:800;text-decoration:none;text-align:center;line-height:1.25;word-break:keep-all}
+.cal-btn.cal-google{border-color:var(--deep);background:var(--card);color:var(--text)}
+.cal-btn.cal-share{border-color:var(--line-2);background:var(--card-2);color:var(--text)}
+.cal-btn:active{transform:scale(.99)}
+.cal-status{margin:8px 2px 0;font-size:14.5px;font-weight:700;line-height:1.45;color:var(--grass);word-break:keep-all}
+@media (prefers-color-scheme:dark){ .cal-status{color:var(--grass-2)} }
+.cal-help{margin-top:10px;padding:10px 12px;border-radius:13px;background:var(--card-2);border:1px solid var(--line);display:grid;gap:4px;font-size:14px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.cal-close{width:100%;margin-top:10px;min-height:52px}
+.cal-btn-inline{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;min-height:56px;padding:6px 10px;border-radius:15px;border:1.5px solid var(--gold);background:var(--card-2);color:var(--text);font-family:inherit;font-size:16.5px;font-weight:800;line-height:1.3;word-break:keep-all}
+/* V9: 구장 전국 구조 */
+.v55-areas .v55-special{border-color:var(--gold);color:var(--text)}
+.chip-row-label{flex:0 0 auto;align-self:center;font-size:13.5px;font-weight:800;color:var(--muted);padding-right:2px}
+.course-chips[hidden]{display:none}
+.course-depth-tag{display:inline-block;margin-left:5px;padding:0 6px;border-radius:99px;background:var(--card-3);color:var(--muted);font-size:12.5px;font-weight:800}
+.course-badge.badge-honor{background:rgba(184,134,11,.16);color:var(--gold);border:1px solid rgba(184,134,11,.55)}
+.course-card-row{display:flex;align-items:flex-start;gap:6px}
+.course-card-row .course-card-main{flex:1 1 auto;min-width:0}
+.fav-btn{flex:0 0 auto;min-height:48px;min-width:48px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card);color:var(--muted);font-family:inherit;font-size:16px;font-weight:800;white-space:nowrap}
+.fav-btn.fav-star{font-size:22px;padding:0;line-height:1;color:var(--muted)}
+.fav-btn.on{border-color:var(--gold);color:var(--gold);background:rgba(232,196,104,.18)}
+.fav-btn.fav-detail{display:block;margin-top:8px;min-height:48px;padding:0 14px;font-size:16px}
+.course-more-btn{width:100%;margin-top:10px;min-height:52px;font-size:17px}
+.cd-rooms-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:10px;padding:6px 10px;border-radius:14px;border:1.5px solid var(--deep);background:var(--card);color:var(--text);font-family:inherit;font-size:17px;font-weight:800;line-height:1.3;word-break:keep-all}
+/* V4: 원정방 · 번개팅 */
+.rooms-entry{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:12px 14px;border-radius:18px;border:1.5px solid var(--gold);background:linear-gradient(135deg,#fff4cf,#f6df9a);color:#2b2003;text-align:left;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){ .rooms-entry{background:linear-gradient(135deg,#3e3212,#2b230c);color:#ffe9a8;border-color:#d9a92f} }
+.rooms-entry:active{transform:scale(.985)}
+.rooms-entry .re-ico{font-size:26px;line-height:1}
+.rooms-entry .re-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rooms-entry .re-main{font-family:Jua,Pretendard,sans-serif;font-size:20px;line-height:1.25}
+.rooms-entry .re-sub{font-size:14.5px;font-weight:700;line-height:1.35;opacity:.85;word-break:keep-all}
+.rooms-entry .re-go{font-size:26px;font-weight:800;line-height:1;opacity:.7}
+.rm-tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-bottom:9px}
+.rm-tab{min-height:56px;padding:4px 6px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;font-size:16.5px;font-weight:800;line-height:1.2;word-break:keep-all}
+.rm-tab.on{background:linear-gradient(180deg,var(--sel-bg),var(--sel-bg-2));border-color:var(--sel-border);color:var(--sel-fg);box-shadow:0 0 0 2px var(--sel-ring),0 2px 8px rgba(0,0,0,.28)}
+.rm-notice{margin-top:8px;padding:10px 12px;border-radius:14px;background:rgba(207,74,38,.10);border:1.5px solid rgba(207,74,38,.5);color:var(--text);font-size:15px;font-weight:800;line-height:1.5;word-break:keep-all}
+.rm-status{margin-top:8px;padding:8px 11px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);font-size:14.5px;font-weight:700;line-height:1.45;color:var(--text);word-break:keep-all}
+.rm-status.offline{border-color:var(--gold);background:rgba(232,196,104,.2)}
+.rm-tools{display:flex;gap:7px;margin-top:9px}
+.rm-tools .btn{flex:1 1 0;min-height:54px;font-size:17.5px;padding:0 8px}
+.rm-tools .rm-refresh{flex:0 0 auto}
+.rm-filterchip{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:6px 8px 6px 12px;border-radius:12px;background:var(--card-2);border:1.5px solid var(--grass);font-size:15.5px;font-weight:800;color:var(--text);word-break:keep-all}
+.rm-filterx{min-height:44px;min-width:44px;border-radius:11px;border:1.5px solid var(--line-2);background:var(--card);color:var(--text);font-size:17px;font-weight:800}
+.rm-card{margin-top:11px;padding:13px;border-radius:18px;border:1.5px solid var(--line-2);background:var(--card);box-shadow:var(--shadow)}
+.rm-card.closed{background:var(--card-2)}
+.rm-card.past{opacity:.82}
+.rm-card-top{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.rm-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:14px;font-weight:800;line-height:1.3;white-space:nowrap;background:var(--card-3);color:var(--text)}
+.rm-badge.dd-future{background:var(--deep);color:var(--gold-2)}
+.rm-badge.dd-today{background:var(--flag);color:#fff}
+.rm-badge.dd-past{background:var(--card-3);color:var(--muted)}
+.rm-badge.status-open{background:var(--grass);color:#fbfff8}
+.rm-badge.status-closed{background:var(--card-3);color:var(--muted)}
+.rm-badge.official{background:var(--gold-2);color:#3a2a05}
+.rm-badge.preview{background:var(--card-3);color:var(--muted)}
+.rm-title{margin:8px 0 0;font-family:Jua,Pretendard,sans-serif;font-size:22px;font-weight:400;line-height:1.3;color:var(--text);word-break:keep-all}
+.rm-line{margin-top:6px;font-size:16.5px;font-weight:700;line-height:1.5;color:var(--text);word-break:keep-all;white-space:pre-line}
+.rm-when{font-size:17.5px}
+.rm-sub{margin-top:2px;font-size:15px;color:var(--muted);line-height:1.45;word-break:keep-all}
+.rm-place{margin-top:2px}
+.rm-navrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.rm-navbtn{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px 3px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-size:14.5px;font-weight:800;text-decoration:none;white-space:nowrap;letter-spacing:-.4px}
+.rm-navbtn.tel{border-color:var(--gold);color:var(--text)}
+.rm-host{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding:8px 10px;border-radius:13px;background:var(--card-2);border:1px solid var(--line)}
+.rm-host .rm-line{margin-top:0;flex:1 1 auto;min-width:0}
+.rm-copyphone{flex:0 0 auto;min-height:44px;padding:0 10px;border-radius:11px;border:1.5px solid var(--line-2);background:var(--card);color:var(--text);font-family:inherit;font-size:14.5px;font-weight:800;white-space:nowrap}
+.rm-acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:10px}
+.rm-act{display:flex;align-items:center;justify-content:center;min-height:54px;padding:4px 6px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;font-size:15.5px;font-weight:800;line-height:1.2;text-align:center;text-decoration:none;word-break:keep-all}
+.rm-act.cal{border-color:var(--gold)}
+.rm-act.share{background:linear-gradient(180deg,#ffd166,#f4b942);border-color:#d9a92f;color:#1b2a0e}
+.rm-act.call{border-color:var(--grass);background:var(--grass);color:#fbfff8}
+.rm-act.sms{border-color:var(--deep);background:var(--deep);color:var(--on-deep)}
+.rm-act:active{transform:scale(.985)}
+.rm-apply{margin:9px 2px 0;font-size:16.5px;font-weight:800;color:var(--grass);text-align:center;line-height:1.4;word-break:keep-all}
+@media (prefers-color-scheme:dark){ .rm-apply{color:var(--grass-2)} }
+.rm-adminrow{display:flex;gap:7px;margin-top:9px}
+.rm-adminact{flex:1 1 0;min-height:48px;padding:4px 8px;border-radius:13px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;font-size:16px;font-weight:800}
+.rm-adminact.del{border-color:var(--over);color:var(--over)}
+.rm-adminbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:8px 12px;border-radius:13px;background:var(--deep);color:var(--on-deep);font-size:16px;font-weight:800}
+.rm-adminoff{min-height:44px;padding:0 12px;border-radius:11px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:var(--on-deep);font-family:inherit;font-size:15px;font-weight:800}
+.rm-safety{margin:12px 2px 0;font-size:15px;line-height:1.5;color:var(--muted);word-break:keep-all;text-align:center}
+.rm-foot{margin-top:10px;display:flex;justify-content:center}
+.rm-adminbtn{min-height:48px;padding:0 16px;border-radius:12px;border:1.5px dashed var(--line-2);background:var(--card);color:var(--muted);font-family:inherit;font-size:15.5px;font-weight:800}
+.rm-err{margin:8px 2px 0;font-size:15.5px;font-weight:800;line-height:1.45;color:var(--over);word-break:keep-all}
+.rm-label{display:block;margin:12px 2px 5px;font-size:15.5px;font-weight:800;color:var(--text)}
+.rm-inp{display:block;width:100%;min-height:50px;font-size:17.5px;font-weight:600}
+.rm-ta{display:block;width:100%;min-height:76px;padding:10px 11px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;font-size:17px;line-height:1.5;resize:vertical}
+.rm-ta::placeholder,.rm-inp::placeholder{color:var(--muted);font-weight:500;font-size:15.5px}
+.rm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.rm-chip{flex:0 0 auto;min-height:48px;padding:0 13px;font-size:17px;border-radius:12px}
+.rm-timerow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rm-timerow label{display:block;min-width:0}
+.rm-timerow .rm-time{width:100%;padding:0 6px;font-size:16px}
+.rm-tlbl{display:block;margin:0 2px 3px;font-size:13.5px;font-weight:800;color:var(--muted)}
+.rm-date{width:100%}
+.rm-quickdate{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.rm-quickdate .qbtn{height:44px;font-size:15.5px}
+.rm-picker{margin-top:7px;padding:10px;border-radius:14px;border:1.5px solid var(--line);background:var(--card-2)}
+.rm-picker[hidden]{display:none}
+.rm-picker-list{display:grid;gap:6px;max-height:260px;overflow-y:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
+.rm-pick-item{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;min-height:52px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card);color:var(--text);font-family:inherit;text-align:left}
+.rm-pick-item b{font-size:16.5px;font-weight:800;line-height:1.3}
+.rm-pick-item small{font-size:13px;color:var(--muted);font-weight:600;line-height:1.35;word-break:keep-all}
+.rm-pick-item.on{border-color:var(--grass);background:rgba(47,122,60,.10)}
+.rm-consent{display:flex;align-items:flex-start;gap:8px;margin-top:12px;padding:10px 12px;border-radius:13px;background:rgba(232,196,104,.2);border:1px solid rgba(184,134,11,.55);font-size:15.5px;font-weight:700;line-height:1.5;color:var(--text);word-break:keep-all}
+.rm-consent input{flex:0 0 auto;width:24px;height:24px;margin-top:1px}
+.rm-formbtns{display:grid;gap:8px;margin-top:12px}
+.rm-formbtns .btn{min-height:56px;font-size:18.5px}
+.rm-postbtns{display:grid;gap:8px;margin-top:12px}
+.rm-postbtns .btn{min-height:58px;font-size:19px}
+.rm-preview-wrap[hidden],.rm-form-wrap[hidden]{display:none}
+.rm-preview-note{margin:10px 2px 0;font-size:15px;font-weight:700;color:var(--muted);line-height:1.45;text-align:center;word-break:keep-all}
+.rm-posted .seg-pick-btns{margin-top:12px}
+.rm-adminlogin .rm-inp{margin-top:12px}
+
 </style>
 </head>
 <body>
@@ -1299,7 +1455,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
 
   /* ================= 파크골프장 정보 (v15: 공식 명칭·실제 구장만) ================= */
   /* ================= v45: 1단계 25개 구장 상세 안내 ================= */
-  var courseUi = { region: 'all', query: '', pick: {} };
+  var courseUi = { area: 'all', prov: 'all', region: 'all', query: '', pick: {}, special: '', limit: 30 };
   var UNKNOWN_TEXT = '미확인 (구장 전화 확인 권장)';
   var CUSTOM_COURSE = {
     id: 'custom', region: 'custom',
@@ -1319,6 +1475,66 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
   function regionLabel(id){
     for (var r = 0; r < COURSE_REGIONS.length; r++){ if (COURSE_REGIONS[r].id === id) return COURSE_REGIONS[r].label; }
     return '';
+  }
+
+  /* ================= v55(V9): 구장 목록 전국 구조 — 권역·시도·지역 · 즐겨찾기 · 검색 · 내 주변 ================= */
+  var COURSE_AREAS = ['수도권', '강원', '충청', '경상', '전라', '제주', '해외'];
+  var COURSE_PROVS = {
+    '수도권': ['서울', '경기', '인천'],
+    '강원': ['강원'],
+    '충청': ['충남', '충북', '대전', '세종'],
+    '경상': ['경북', '경남', '대구', '부산', '울산'],
+    '전라': ['전남', '전북', '광주'],
+    '제주': ['제주'],
+    '해외': ['해외']
+  };
+  /* 기존 25곳 데이터(COURSES)는 한 글자도 바꾸지 않고, 새 구조 필드(area 권역 · prov 시도 · city 시군구)를 id별로 붙인다 */
+  var COURSE_META = {
+    'ansan-singil': ['수도권', '경기', '안산시'],
+    'ansan-neongan-disabled': ['수도권', '경기', '안산시'],
+    'daebudo-resort': ['수도권', '경기', '안산시'],
+    'daebudo-badahyanggi': ['수도권', '경기', '안산시'],
+    'seonjaedo': ['수도권', '인천', '옹진군'],
+    'siheung-huimang': ['수도권', '경기', '시흥시'],
+    'siheung-janghyeon': ['수도권', '경기', '시흥시'],
+    'siheung-dani': ['수도권', '경기', '시흥시'],
+    'siheung-eungye': ['수도권', '경기', '시흥시'],
+    'bucheon-sangdong': ['수도권', '경기', '부천시'],
+    'bucheon-kkachiul': ['수도권', '경기', '부천시'],
+    'bucheon-jonghap': ['수도권', '경기', '부천시'],
+    'bucheon-nambu': ['수도권', '경기', '부천시'],
+    'hwaseong-dongtan': ['수도권', '경기', '화성시'],
+    'hwaseong-hyangnam': ['수도권', '경기', '화성시'],
+    'hwaseong-bongdam-screen': ['수도권', '경기', '화성시'],
+    'incheon-songdo': ['수도권', '인천', '연수구'],
+    'incheon-seonhak': ['수도권', '인천', '연수구'],
+    'incheon-cheongna': ['수도권', '인천', '서해구'],
+    'incheon-yeongjong-midan': ['수도권', '인천', '영종구'],
+    'incheon-jangsu': ['수도권', '인천', '남동구'],
+    'incheon-asiad': ['수도권', '인천', '서해구'],
+    'incheon-gyeyang': ['수도권', '인천', '계양구'],
+    'incheon-namdong': ['수도권', '인천', '남동구'],
+    'incheon-seunggicheon': ['수도권', '인천', '남동구']
+  };
+  /* 대표 구장 배지 자리 (v56 전국 데이터를 채울 때 각 구장 레코드에 honor 필드로 넣어도 된다) */
+  var COURSE_HONORS = { 'seonjaedo': '원정 명소', 'incheon-asiad': '대표' };
+  var COURSE_CHECKED_AT = '2026-12-24';
+  function courseInfo(c){
+    if (!c || !c.id || c.id === 'custom') return null;
+    var m = COURSE_META[c.id] || null;
+    return {
+      area: c.area || (m ? m[0] : ''),
+      prov: c.prov || (m ? m[1] : ''),
+      city: c.city || (m ? m[2] : ''),
+      depth: c.depth || (m ? '상세' : '기본'),
+      checkedAt: c.checkedAt || COURSE_CHECKED_AT,
+      honor: c.honor || COURSE_HONORS[c.id] || ''
+    };
+  }
+  function courseAreaLine(c){
+    var i = courseInfo(c);
+    if (!i) return '';
+    return [i.area, i.prov, i.city].filter(function(x){ return x; }).join(' · ');
   }
   /* v45: 1단계 25개 구장(안산 · 대부도·선재도 · 시흥 · 부천 · 화성 · 인천 주요) — 2026-12-24 조사 기준.
      공식 자료로 확인되지 않은 값은 화면에서 '미확인 (구장 전화 확인 권장)'으로 표시한다. */
@@ -1563,6 +1779,41 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
   }
   function setHomeRegion(id){
     if (id) lsSet(HOME_KEY, id); else lsDel(HOME_KEY);
+  }
+
+  /* v55(V9): ⭐ 즐겨찾기(fav.courses) · 📍 내 주변(거주지 기준 가까운 5곳, GPS 없이) */
+  var FAV_KEY = 'fav.courses';
+  function favList(){
+    try {
+      var a = JSON.parse(lsGet(FAV_KEY) || '[]');
+      return Array.isArray(a) ? a.filter(function(x){ return typeof x === 'string'; }) : [];
+    } catch (e) { return []; }
+  }
+  function isFavCourse(id){ return favList().indexOf(id) >= 0; }
+  function toggleFav(id){
+    var a = favList(); var k = a.indexOf(id);
+    if (k >= 0) a.splice(k, 1); else a.push(id);
+    lsSet(FAV_KEY, JSON.stringify(a));
+    return k < 0;
+  }
+  var HOME_GEO = {
+    ansan: [37.3219, 126.8309], siheung: [37.3801, 126.8029], bucheon: [37.4841, 126.7828],
+    hwaseong: [37.1995, 126.8314], incheon: [37.4563, 126.7052], other: [37.5665, 126.9780]
+  };
+  function geoDist(a, b){
+    var R = 6371, rad = Math.PI / 180;
+    var dLat = (b[0] - a[0]) * rad, dLon = (b[1] - a[1]) * rad;
+    var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
+  }
+  function nearbyCourses(n){
+    var hr = getHomeRegion();
+    var base = HOME_GEO[hr] || HOME_GEO.other;
+    var out = COURSES.filter(function(c){ return c.lat != null && c.lon != null; }).map(function(c){
+      return { c: c, d: geoDist(base, [c.lat, c.lon]) };
+    });
+    out.sort(function(a, b){ return a.d - b.d; });
+    return out.slice(0, n || 5);
   }
   function homeJudge(c, region){
     if (!c || !region) return null;
@@ -1848,11 +2099,20 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
   }
 
 
-  /* ================= v47: 현장 도구 · 되돌리기 · 길찾기 · 사진 고정 ================= */
-  var undoLast = null;          /* 직전 타수 입력 1회 되돌리기 */
+  /* ================= v47: 현장 도구 · 되돌리기 · 길찾기 · 사진 고정 (v55: 알람 4단계 · 되돌리기 10건) ================= */
+  var undoStack = [];           /* v55(V8): 최근 10건 되돌리기 스택 (참가자·홀·이전값) */
+  var UNDO_MAX = 10;
   var wakeLockOn = false, wakeLockSentinel = null;
-  var voiceOn = false;
-  var paperPinOn = false;
+  var alertMode = 'sound';      /* v55(V2): sound · vibrate · silent · off — cfg.alertMode에 저장 */
+  var ALERT_MODES = [
+    { id: 'sound', label: '소리', ico: '🔊', desc: '짧은 알림음(삐-) + 홀·타수를 읽어 줘요' },
+    { id: 'vibrate', label: '진동', ico: '📳', desc: '짧게 한 번 진동해요 (안드로이드)' },
+    { id: 'silent', label: '무음', ico: '🔇', desc: '소리·진동 없이 화면 표시만 해요' },
+    { id: 'off', label: '끄기', ico: '⛔', desc: '소리·진동·안내를 모두 꺼요' }
+  ];
+  var paperPinOn = null;        /* v55(V7): null = 사진 있는 조에 자동 ON, true/false = 사용자가 고른 값(cfg.paperPin) */
+  var audioCtx = null;
+  var pendingRevealCell = null;
   var scrollTopOnSheetBack = false;
   var ANSAN_GUIDE = {
     title: '🏠 안산 구장 이용 안내',
@@ -1949,25 +2209,107 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       btn.setAttribute('aria-pressed', wakeLockOn ? 'true' : 'false');
       var st = btn.querySelector('.ft-state'); if (st) st.textContent = wakeLockOn ? 'ON' : 'OFF';
     }
-    var vb = document.getElementById('ftVoice');
-    if (vb){
-      vb.classList.toggle('on', voiceOn);
-      vb.setAttribute('aria-pressed', voiceOn ? 'true' : 'false');
-      var vs = vb.querySelector('.ft-state'); if (vs) vs.textContent = voiceOn ? 'ON' : 'OFF';
+    var ab = document.getElementById('ftAlert');
+    if (ab){
+      var ai = alertModeInfo(alertMode);
+      ab.classList.toggle('on', alertMode === 'sound');
+      ab.setAttribute('aria-pressed', alertMode === 'sound' ? 'true' : 'false');
+      var as = ab.querySelector('.ft-state'); if (as) as.textContent = ai.label;
     }
   }
-  function speakScore(h, v){
-    if (!voiceOn || !hasSpeech()) return;
+  /* v55(V2): 알람 4단계 — 소리 · 진동 · 무음 · 끄기 (cfg.alertMode에 저장) */
+  function alertModeInfo(id){
+    for (var i = 0; i < ALERT_MODES.length; i++){ if (ALERT_MODES[i].id === id) return ALERT_MODES[i]; }
+    return ALERT_MODES[0];
+  }
+  function hasVibrate(){ return !!(typeof navigator !== 'undefined' && navigator.vibrate); }
+  function vibrateOnce(pattern){
+    if (!hasVibrate()) return false;
+    try { return navigator.vibrate(pattern); } catch (e) { return false; }
+  }
+  function playBeep(freq){
     try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(holeCode(h) + ' 홀 ' + v + '타');
-      u.lang = 'ko-KR'; u.rate = 1.05;
-      window.speechSynthesis.speak(u);
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && audioCtx.resume){ try { audioCtx.resume(); } catch (e) {} }
+      var t0 = audioCtx.currentTime;
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = freq || 880;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.22, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t0); o.stop(t0 + 0.18);
     } catch (e) {}
   }
+  function speakText(text){
+    if (!hasSpeech()) return false;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR'; u.rate = 1.05;
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+  function holeAllEntered(h){
+    if (S.playerCount < 1) return false;
+    for (var i = 1; i <= S.playerCount; i++){ if (getScore(i, h) === null) return false; }
+    return true;
+  }
+  function playAlert(h, v, isComplete){
+    if (alertMode === 'silent' || alertMode === 'off') return;
+    if (alertMode === 'vibrate'){ vibrateOnce(isComplete ? [70, 80, 70] : [70]); return; }
+    playBeep(isComplete ? 990 : 880);
+    speakText(isComplete ? (holeCode(h) + ' 홀 완성') : (holeCode(h) + ' 홀 ' + v + '타'));
+  }
+  function playClearCue(){
+    if (alertMode === 'vibrate'){ vibrateOnce([70]); return; }
+    if (alertMode === 'sound'){ playBeep(520); }
+  }
+  function openAlertSheet(){
+    var list = el('div', { class: 'alert-list' });
+    ALERT_MODES.forEach(function(m){
+      var on = m.id === alertMode;
+      list.appendChild(el('button', {
+        class: 'alert-opt' + (on ? ' on' : ''), type: 'button', 'data-mode': m.id, 'aria-pressed': on ? 'true' : 'false',
+        onclick: function(){
+          alertMode = m.id;
+          lsSet('cfg.alertMode', m.id);
+          closeSheet();
+          paintFieldTools();
+          if (S.tab === 'record' || S.tab === 'paper') refresh();
+          var tail = m.id === 'sound' ? ' · 타수를 넣으면 읽어 줘요' : (m.id === 'vibrate' ? ' · 타수를 넣으면 짧게 진동해요' : (m.id === 'silent' ? ' · 소리·진동 없이 조용히 기록해요' : ' · 소리·진동·안내를 모두 꺼요'));
+          toast('🔔 알람을 ' + m.ico + ' ' + m.label + '로 바꿨어요' + tail, 2400);
+        }
+      },
+        el('span', { class: 'ao-main' }, el('span', null, m.ico + ' ' + m.label), on ? el('span', { class: 'ao-check', text: '✓' }) : null),
+        el('span', { class: 'ao-desc', text: m.desc })
+      ));
+    });
+    var node = el('div', { class: 'alert-sheet', id: 'alertSheet' },
+      el('div', { class: 'kp-head' },
+        el('div', { class: 'kp-namebox' },
+          el('div', { class: 'kp-title', text: '🔔 알람' }),
+          el('div', { class: 'kp-sub', text: '타수를 저장할 때 소리·진동으로 알려 드려요 · 고른 단계는 기기에 저장돼요' })
+        ),
+        el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
+      ),
+      list,
+      hasVibrate() ? null : el('p', { class: 'alert-note', id: 'alertVibNote', text: '📳 이 기기에서는 진동이 안 돼요' }),
+      el('p', { class: 'alert-note', text: '정해진 시각에 울리는 알람은 휴대폰 캘린더에 일정을 넣어 보세요. 이 알람은 필드에서 타수를 넣을 때의 소리·진동이에요.' })
+    );
+    openSheet(node);
+  }
+  /* v55(V8): 되돌리기 최근 10건 스택 — 참가자·홀·이전값 */
+  function pushUndo(i, h, prev, value){
+    undoStack.push({ i: i, h: h, prev: (prev === undefined ? null : prev), value: value });
+    while (undoStack.length > UNDO_MAX) undoStack.shift();
+  }
   function undoLastScore(){
-    if (!undoLast){ toast('되돌릴 타수 입력이 없어요'); return; }
-    var u = undoLast; undoLast = null;
+    if (!undoStack.length){ toast('되돌릴 타수 입력이 없어요'); return; }
+    var u = undoStack.pop();
     if (u.prev === null || u.prev === undefined){
       delete S.scores[u.i + '.' + u.h];
       lsDel(LS.score(u.i, u.h));
@@ -1976,7 +2318,10 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       lsSet(LS.score(u.i, u.h), u.prev);
     }
     refresh();
-    toast('↩️ 되돌렸어요 · ' + playerName(u.i) + ' ' + holeCode(u.h) + ' 홀 ' + (u.prev === null || u.prev === undefined ? '입력 전으로' : u.prev + '타로'), 2200);
+    var what = (u.prev === null || u.prev === undefined)
+      ? (playerName(u.i) + ' ' + holeCode(u.h) + ' 홀 ' + ((u.value === undefined || u.value === null) ? '' : u.value + '타 ') + '입력 전으로 되돌림')
+      : (playerName(u.i) + ' ' + holeCode(u.h) + ' 홀 ' + u.prev + '타로 되돌림');
+    toast('↩️ ' + what + ' (남은 되돌리기 ' + undoStack.length + ')', 2400);
   }
   if (typeof document !== 'undefined' && document.addEventListener){
     document.addEventListener('visibilitychange', function(){
@@ -2034,8 +2379,21 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       el('button', { class: 'cd-back', type: 'button', onclick: function(){ openCoursesSheet(); } }, iconEl('back', 16), '구장 목록'),
       el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
     ));
-    body.appendChild(el('div', { class: 'kp-sub', text: isCustom ? '원하는 홀 수(9~72홀)와 코스별 파를 직접 정해 기록' : (regionLabel(c.region) + ' · 구장 상세 안내') }));
+    body.appendChild(el('div', { class: 'kp-sub', text: isCustom ? '원하는 홀 수(9~72홀)와 코스별 파를 직접 정해 기록' : ((courseAreaLine(c) ? courseAreaLine(c) + ' · ' : '') + '구장 상세 안내') }));
     body.appendChild(el('div', { class: 'cd-title', text: isCustom ? '직접 설정' : c.name }));
+    if (!isCustom){
+      var fi = isFavCourse(c.id);
+      body.appendChild(el('button', {
+        class: 'fav-btn fav-detail' + (fi ? ' on' : ''), id: 'cdFavBtn', type: 'button', 'data-fav': c.id, 'aria-pressed': fi ? 'true' : 'false',
+        onclick: function(e){
+          var now = toggleFav(c.id);
+          e.currentTarget.textContent = now ? '⭐ 즐겨찾기 해제' : '☆ 즐겨찾기에 추가';
+          e.currentTarget.classList.toggle('on', now);
+          e.currentTarget.setAttribute('aria-pressed', now ? 'true' : 'false');
+          toast(now ? '⭐ ' + c.name + '을(를) 즐겨찾기에 넣었어요' : '즐겨찾기에서 뺐어요', 1800);
+        }
+      }, fi ? '⭐ 즐겨찾기 해제' : '☆ 즐겨찾기에 추가'));
+    }
 
     if (!isCustom){
       var hreg = getHomeRegion();
@@ -2086,6 +2444,8 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       if (c.comp) infoRow('코스 구성', c.comp);
       infoRow('관리주체', fmtUnknown(c.operator));
       infoRow('연락처', c.phone ? (c.phone + (c.phoneAlt ? ' · ' + c.phoneAlt : '')) : UNKNOWN_TEXT);
+      var ci = courseInfo(c);
+      if (ci) infoRow('정보 기준', ci.checkedAt + ' · ' + (ci.depth === '상세' ? '상세 안내' : (ci.depth === '기본' ? '기본 정보' : '목록 정보')));
       body.appendChild(info);
 
       var quick = el('div', { class: 'cd-quick' });
@@ -2113,6 +2473,15 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
         el('button', { class: 'cd-map-btn cd-copy-btn', type: 'button', id: 'copyAddrBtn', 'aria-label': '주소 복사 ' + c.addr, onclick: function(){ copyCourseAddr(c); } }, '📋 주소 복사')
       ));
       body.appendChild(quick);
+
+      /* v55(V4): 이 구장 원정 일정 링크 (있을 때만) */
+      var crs = upcomingRoomsForCourse(c.id);
+      if (crs.length){
+        body.appendChild(el('button', {
+          class: 'cd-rooms-link', id: 'cdRoomsLink', type: 'button',
+          onclick: function(){ closeSheet(); roomFilterCourse = c.id; roomsState.kind = (crs[0].kind === 'meet') ? 'meet' : 'trip'; switchTab('rooms'); }
+        }, '🚌 이 구장 원정 일정 ' + crs.length + '건 보기'));
+      }
 
       /* v51: 현장 방문 팁(찾아가는 길·주차·식사 팁) — 직접 방문 확인 정보 */
       if (c.tips && c.tips.length){
@@ -2288,50 +2657,136 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       el('div', { class: 'kp-head' },
         el('div', { class: 'kp-namebox' },
           el('div', { class: 'kp-title', text: '⛳ 구장 · 코스 정보' }),
-          el('div', { class: 'kp-sub', text: '지역으로 찾고 구장을 누르면 출입·예약·요금·홀별 파까지 볼 수 있어요' })
+          el('div', { class: 'kp-sub', text: '권역·지역으로 찾고, 구장을 누르면 출입·예약·요금·홀별 파까지 볼 수 있어요' })
         ),
         el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
       )
     );
     var barHost = el('div', { class: 'home-bar-host' });
     root.appendChild(barHost);
-    root.appendChild(el('input', {
-      class: 'inp course-search', type: 'search', placeholder: '구장 이름·주소 검색 (예: 안산 신길)',
+    var searchTimer = 0;
+    var searchInp = el('input', {
+      class: 'inp course-search', id: 'courseSearch', type: 'search', placeholder: '구장 이름·주소 검색 (두 글자부터 · 예: 안산 신길)',
       'aria-label': '구장 검색', value: ui.query,
-      oninput: function(e){ ui.query = e.target.value || ''; renderList(); }
-    }));
-
-    var chipBox = el('div', { class: 'course-chips', role: 'group', 'aria-label': '지역 선택' });
-    COURSE_REGIONS.forEach(function(r){
-      chipBox.appendChild(el('button', {
-        class: 'chip-btn' + (r.id === ui.region ? ' on' : ''), type: 'button', text: r.label, 'data-region': r.id,
-        'aria-pressed': r.id === ui.region ? 'true' : 'false',
-        onclick: function(){ ui.region = r.id; renderList(); }
-      }));
+      oninput: function(e){
+        ui.query = e.target.value || '';
+        if (searchTimer) clearTimeout(searchTimer);
+        searchTimer = setTimeout(function(){ ui.limit = 30; renderList(); }, 150);
+      }
     });
+    root.appendChild(searchInp);
+    var searchHint = el('div', { class: 'course-count', id: 'courseSearchHint', style: 'margin-top:4px;padding:0' });
+    root.appendChild(searchHint);
+
+    /* v55(V9): 권역(1줄) → 시·도(2줄째) → 지역(수도권의 기존 7개 칩) */
+    var areaRow = el('div', { class: 'course-chips v55-areas', role: 'group', 'aria-label': '권역 선택', id: 'courseAreaRow' });
+    var provRow = el('div', { class: 'course-chips v55-provs', role: 'group', 'aria-label': '시·도 선택', id: 'courseProvRow' });
+    var chipBox = el('div', { class: 'course-chips', role: 'group', 'aria-label': '지역 선택', id: 'courseRegionRow' });
+    root.appendChild(areaRow);
+    root.appendChild(provRow);
     root.appendChild(chipBox);
 
-    var countLine = el('div', { class: 'course-count' });
+    var countLine = el('div', { class: 'course-count', id: 'courseCount' });
     root.appendChild(countLine);
     var listBox = el('div', null);
     root.appendChild(listBox);
     root.appendChild(el('p', { class: 'hint', text: '※ 운영 시간·요금·월 휴장일은 구장 사정으로 바뀔 수 있으니 방문 전에 전화나 지도로 한 번 더 확인해 주세요.' }));
 
-    function matches(c){
+    function effectiveQuery(){
+      var raw = String(ui.query || '').replace(/^\s+|\s+$/g, '');
+      return raw.length >= 2 ? raw : '';
+    }
+    function inArea(c){
+      var i = courseInfo(c);
+      if (ui.area !== 'all' && (!i || i.area !== ui.area)) return false;
+      if (ui.prov !== 'all' && (!i || i.prov !== ui.prov)) return false;
       if (ui.region !== 'all' && c.region !== ui.region) return false;
-      var toks = String(ui.query || '').toLowerCase().split(/\s+/).filter(function(t){ return t; });
-      if (!toks.length) return true;
-      var hay = (c.name + ' ' + (c.aliases ? c.aliases.join(' ') : '') + ' ' + c.addr + ' ' + (c.district || '') + ' ' + regionLabel(c.region)).toLowerCase().replace(/\s+/g, '');
-      for (var i = 0; i < toks.length; i++){ if (hay.indexOf(toks[i]) < 0) return false; }
       return true;
+    }
+    function matches(c){
+      var q = effectiveQuery();
+      var toks = q.toLowerCase().split(/\s+/).filter(function(t){ return t; });
+      if (!toks.length) return true;
+      var info = courseInfo(c);
+      var hay = (c.name + ' ' + (c.aliases ? c.aliases.join(' ') : '') + ' ' + (c.addr || '') + ' ' + (c.district || '') + ' ' + regionLabel(c.region) + ' ' + (info ? (info.area + ' ' + info.prov + ' ' + info.city) : '')).toLowerCase().replace(/\s+/g, '');
+      for (var i = 0; i < toks.length; i++){ if (hay.indexOf(toks[i].replace(/\s+/g, '')) < 0) return false; }
+      return true;
+    }
+    function currentList(){
+      if (ui.special === 'fav'){
+        var favs = favList();
+        return COURSES.filter(function(c){ return favs.indexOf(c.id) >= 0 && matches(c); });
+      }
+      if (ui.special === 'near'){
+        return nearbyCourses(5).map(function(o){ return o.c; }).filter(matches);
+      }
+      return COURSES.filter(function(c){ return inArea(c) && matches(c); });
+    }
+
+    function paintAreaChips(){
+      clear(areaRow);
+      var favN = favList().length;
+      areaRow.appendChild(el('button', {
+        class: 'chip-btn v55-special' + (ui.special === 'fav' ? ' on' : ''), type: 'button', 'data-area': 'fav', 'aria-pressed': ui.special === 'fav' ? 'true' : 'false',
+        text: '⭐ 즐겨찾기 (' + favN + ')',
+        onclick: function(){ ui.special = (ui.special === 'fav') ? '' : 'fav'; ui.limit = 30; renderList(); }
+      }));
+      areaRow.appendChild(el('button', {
+        class: 'chip-btn v55-special' + (ui.special === 'near' ? ' on' : ''), type: 'button', 'data-area': 'near', 'aria-pressed': ui.special === 'near' ? 'true' : 'false',
+        text: '📍 내 주변',
+        onclick: function(){ ui.special = (ui.special === 'near') ? '' : 'near'; ui.limit = 30; renderList(); }
+      }));
+      [{ id: 'all', label: '전체' }].concat(COURSE_AREAS.map(function(a){ return { id: a, label: a }; })).forEach(function(r){
+        var on = (ui.special !== 'fav' && ui.special !== 'near' && r.id === ui.area);
+        areaRow.appendChild(el('button', {
+          class: 'chip-btn' + (on ? ' on' : ''), type: 'button', 'data-area': r.id, text: r.label, 'aria-pressed': on ? 'true' : 'false',
+          onclick: function(){ ui.special = ''; ui.area = r.id; ui.prov = 'all'; ui.region = 'all'; ui.limit = 30; renderList(); }
+        }));
+      });
+    }
+    function paintProvChips(){
+      clear(provRow);
+      provRow.hidden = (ui.area === 'all' || ui.special);
+      if (provRow.hidden) return;
+      provRow.appendChild(el('span', { class: 'chip-row-label', text: '시·도' }));
+      ['all'].concat(COURSE_PROVS[ui.area] || []).forEach(function(p){
+        provRow.appendChild(el('button', {
+          class: 'chip-btn' + (ui.prov === p ? ' on' : ''), type: 'button', 'data-prov': p, text: p === 'all' ? (ui.area + ' 전체') : p,
+          'aria-pressed': ui.prov === p ? 'true' : 'false',
+          onclick: function(){ ui.special = ''; ui.prov = p; ui.region = 'all'; ui.limit = 30; renderList(); }
+        }));
+      });
+    }
+    function paintRegionChips(){
+      clear(chipBox);
+      var show = (ui.area === '수도권' && !ui.special);
+      chipBox.hidden = !show;
+      if (!show) return;
+      chipBox.appendChild(el('span', { class: 'chip-row-label', text: '지역' }));
+      COURSE_REGIONS.forEach(function(r){
+        if (r.id !== 'all'){
+          var any = COURSES.some(function(c){
+            var i = courseInfo(c);
+            return c.region === r.id && (ui.prov === 'all' || (i && i.prov === ui.prov));
+          });
+          if (!any) return;
+        }
+        chipBox.appendChild(el('button', {
+          class: 'chip-btn' + (r.id === ui.region ? ' on' : ''), type: 'button', text: r.label, 'data-region': r.id, 'aria-pressed': r.id === ui.region ? 'true' : 'false',
+          onclick: function(){ ui.special = ''; ui.region = r.id; ui.limit = 30; renderList(); }
+        }));
+      });
     }
 
     function courseCard(c){
       var isCustom = c.id === 'custom';
       var isCur = cur.id === c.id;
+      var info = courseInfo(c);
+      var fav = isFavCourse(c.id);
       var card = el('div', { class: 'course-item' + (isCur ? ' on' : ''), 'data-course-id': c.id });
       var nameRow = el('div', { class: 'course-name-row' },
         el('span', { class: 'course-name', text: c.name }),
+        (info && info.honor) ? el('span', { class: 'course-badge badge-honor', text: (info.honor === '원정 명소' ? '⭐ ' : '🏅 ') + info.honor }) : null,
         isCustom ? el('span', { class: 'course-badge', text: '자유 설정' }) : null,
         (!isCustom && c.badge) ? el('span', { class: 'course-badge ' + (c.badgeKind === 'warn' ? 'badge-warn' : 'badge-limit'), text: c.badge }) : null,
         isCur ? el('span', { class: 'course-badge badge-cur', text: '사용 중' }) : null
@@ -2339,13 +2794,16 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       var meta2 = null;
       if (!isCustom){
         meta2 = el('div', { class: 'course-meta2' });
-        var mb = [c.holes ? (c.holes + '홀') : '스크린 1면'];
+        var mb = [];
+        if (info) mb.push([info.area, info.prov, info.city].filter(function(x){ return x; }).join(' '));
+        mb.push(c.holes ? (c.holes + '홀') : '스크린 1면');
         if (c.feeShort && !isUnknownText(c.feeShort)) mb.push(c.feeShort);
         meta2.appendChild(document.createTextNode(mb.join(' · ')));
         if (c.phone){
           meta2.appendChild(document.createTextNode(' · '));
           meta2.appendChild(el('span', { class: 'nowrap', text: '☎ ' + c.phone }));
         }
+        if (info) meta2.appendChild(el('span', { class: 'course-depth-tag', text: info.depth }));
       }
       var txt = el('div', { class: 'course-card-text' }, nameRow);
       if (!isCustom){
@@ -2357,10 +2815,17 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       }
       txt.appendChild(el('div', { class: 'course-meta', text: isCustom ? c.desc : ('📍 ' + c.addr) }));
       if (meta2) txt.appendChild(meta2);
-      card.appendChild(el('button', {
-        class: 'course-card-main', type: 'button', 'aria-label': c.name + ' 상세 보기',
-        onclick: function(){ openCourseDetail(c); }
-      }, txt, iconEl('chev-right', 18)));
+      card.appendChild(el('div', { class: 'course-card-row' },
+        el('button', {
+          class: 'course-card-main', type: 'button', 'aria-label': c.name + ' 상세 보기',
+          onclick: function(){ openCourseDetail(c); }
+        }, txt, iconEl('chev-right', 18)),
+        isCustom ? null : el('button', {
+          class: 'fav-btn fav-star' + (fav ? ' on' : ''), type: 'button', 'data-fav': c.id, 'aria-pressed': fav ? 'true' : 'false',
+          'aria-label': c.name + (fav ? ' 즐겨찾기 해제' : ' 즐겨찾기에 추가'),
+          onclick: function(){ var now = toggleFav(c.id); toast(now ? '⭐ ' + c.name + '을(를) 즐겨찾기에 넣었어요' : '즐겨찾기에서 뺐어요', 1600); renderList(); }
+        }, fav ? '⭐' : '☆')
+      ));
       card.appendChild(el('button', {
         class: 'btn course-detail-btn', type: 'button',
         onclick: function(){ openCourseDetail(c); }
@@ -2369,23 +2834,38 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     }
 
     function renderList(){
-      var chips = chipBox.children;
-      for (var i = 0; i < chips.length; i++){
-        var on = COURSE_REGIONS[i] && COURSE_REGIONS[i].id === ui.region;
-        chips[i].className = 'chip-btn' + (on ? ' on' : '');
-        chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-      }
+      paintAreaChips(); paintProvChips(); paintRegionChips();
       clear(listBox);
-      var q = String(ui.query || '').replace(/\s+/g, '');
-      var showCustom = ui.region === 'all' && !q;
-      var list = COURSES.filter(matches);
-      countLine.textContent = (ui.region === 'all' ? '전체' : regionLabel(ui.region)) + ' 구장 ' + list.length + '곳' + (showCustom ? ' · 직접 설정 1개' : '') + (q ? ' (검색 결과)' : '');
+      var q = effectiveQuery();
+      var rawQ = String(ui.query || '').replace(/^\s+|\s+$/g, '');
+      var showCustom = (ui.area === 'all' && !ui.special && !q);
+      var list = currentList();
+      var label;
+      if (ui.special === 'fav') label = '⭐ 즐겨찾기';
+      else if (ui.special === 'near') label = '📍 내 주변 · ' + (getHomeRegion() ? (homeRegionLabel(getHomeRegion()) + ' 기준 가까운 순') : '거주지 미설정(서울 기준) · 홈에서 내 거주지를 고르면 더 정확해져요');
+      else if (ui.area === 'all') label = '전체';
+      else label = [ui.area, ui.prov !== 'all' ? ui.prov : '', (ui.area === '수도권' && ui.region !== 'all') ? regionLabel(ui.region) : ''].filter(function(x){ return x; }).join(' · ');
+      countLine.textContent = label + ' 구장 ' + list.length + '곳' + (showCustom ? ' · 직접 설정 1개' : '') + (q ? ' (검색 결과)' : '');
+      searchHint.textContent = (rawQ.length === 1) ? '한 글자 더 입력하면 검색돼요' : (q ? ('검색어: ' + q) : '');
       if (showCustom) listBox.appendChild(courseCard(CUSTOM_COURSE));
       if (!list.length){
-        listBox.appendChild(el('div', { class: 'empty-note', style: 'margin-top:10px;padding:14px;font-size:16.5px' }, '찾는 구장이 없어요. 지역 칩을 바꾸거나 다른 이름으로 검색해 보세요.'));
+        var selName = '';
+        if (ui.area !== 'all') selName = (ui.region !== 'all') ? regionLabel(ui.region) : ((ui.prov !== 'all') ? ui.prov : ui.area);
+        var emptyMsg = (ui.special === 'fav' && !favList().length)
+          ? '아직 즐겨찾기한 구장이 없어요. 구장 카드 오른쪽 ☆를 누르면 여기에 모여요.'
+          : (q ? '찾는 구장이 없어요. 다른 이름으로 검색하거나 칩을 바꿔 보세요.'
+          : (selName ? (selName + ' 구장은 아직 자료를 준비하고 있어요 · 다음 업데이트에 채워요.') : '찾는 구장이 없어요. 지역 칩을 바꾸거나 다른 이름으로 검색해 보세요.'));
+        listBox.appendChild(el('div', { class: 'empty-note', style: 'margin-top:10px;padding:14px;font-size:16.5px' }, emptyMsg));
         return;
       }
-      list.forEach(function(c){ listBox.appendChild(courseCard(c)); });
+      var lim = ui.limit || 30;
+      list.slice(0, lim).forEach(function(c){ listBox.appendChild(courseCard(c)); });
+      if (list.length > lim){
+        listBox.appendChild(el('button', {
+          class: 'btn wide course-more-btn', id: 'coursesMoreBtn', type: 'button',
+          onclick: function(){ ui.limit = lim + 30; renderList(); }
+        }, '더 보기 · ' + (list.length - lim) + '곳 남음'));
+      }
     }
 
     barHost.appendChild(homeRegionBar('sheet', function(){ renderList(); }));
@@ -2520,8 +3000,13 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     loadGroups();
     var uh = parseInt(lsGet(LS.uiHole), 10);
     if (isFinite(uh)) S.hole = clamp(uh, 1, S.holeCount);
+    var am = lsGet('cfg.alertMode');
+    if (am === 'sound' || am === 'vibrate' || am === 'silent' || am === 'off') alertMode = am;
+    var pp = lsGet('cfg.paperPin');
+    if (pp === '1') paperPinOn = true;
+    else if (pp === '0') paperPinOn = false;
     var tab = ssGet('ui.tab');
-    if (['home', 'record', 'result', 'paper'].indexOf(tab) >= 0) S.tab = tab;
+    if (['home', 'record', 'result', 'paper', 'rooms'].indexOf(tab) >= 0) S.tab = tab;
   }
 
   function applyDemo(){
@@ -3187,18 +3672,21 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     leaveDemo();
     if (!S.roundDate){ S.roundDate = todayISO(); lsSet(LS.date, S.roundDate); }
     v = clamp(Math.round(v), 0, MAX_SCORE);
-    undoLast = { i: i, h: h, prev: getScore(i, h) };   /* v47: 직전 입력 1회 되돌리기용 */
+    var prev = getScore(i, h);
+    var wasAll = holeAllEntered(h);
+    pushUndo(i, h, prev, v);                           /* v55(V8): 되돌리기 스택에 쌓기 */
     S.scores[i + '.' + h] = v;
     if (!lsSet(LS.score(i, h), v)) toast('이 화면에서는 저장되지 않아요');
-    speakScore(h, v);                                   /* v47: 🔊 음성 ON이면 짧게 읽어 줌 */
+    playAlert(h, v, !wasAll && holeAllEntered(h));     /* v55(V2): 알람 4단계 · 한 홀을 다 적으면 'A1 홀 완성' */
     refresh();
   }
   function clearScore(i, h){
     leaveDemo();
     var _prev = getScore(i, h);
-    if (_prev !== null) undoLast = { i: i, h: h, prev: _prev };
+    if (_prev !== null) pushUndo(i, h, _prev, null);
     delete S.scores[i + '.' + h];
     lsDel(LS.score(i, h));
+    playClearCue();                                    /* v55(V2): 진동 단계면 한 번 진동 */
     refresh();
   }
   function setPar(h, p){
@@ -3277,17 +3765,17 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     if (next > MAX_HOLES) next = MAX_HOLES;
     return next;
   }
-  function extendHoles(extra, goRecord){
+  function extendHoles(extra, goRecord, after){
     if (S.holeCount >= MAX_HOLES){ toast('최대 ' + MAX_HOLES + '홀까지 기록할 수 있어요'); return; }
     var prev = S.holeCount;
     if (demoMode) leaveDemo();
     var next = nextHoleCount(extra);
     if (next <= prev) return;
     var oldCnt = countEnteredInRange(prev + 1, next);
-    if (oldCnt > 0){ openExtendHolesSheet(prev, next, goRecord, oldCnt); return; }
-    applyExtendHoles(prev, next, goRecord, false);
+    if (oldCnt > 0){ openExtendHolesSheet(prev, next, goRecord, oldCnt, after); return; }
+    applyExtendHoles(prev, next, goRecord, false, after);
   }
-  function applyExtendHoles(prev, next, goRecord, cleared){
+  function applyExtendHoles(prev, next, goRecord, cleared, after){
     S.holeCount = next;
     lsSet(LS.holeCount, next);
     var eh = prev + 1, found = false;
@@ -3307,13 +3795,14 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     } else {
       refresh();
     }
+    if (typeof after === 'function'){ after(cleared); return; }
     if (cleared){
       toast('🧹 예전 타수 비우고 ' + next + '홀까지 늘렸어요 · ' + holeCode(S.hole) + ' 홀부터 새로 적으세요', 3200);
     } else {
       toast(prev + '홀까지 적은 그대로 두고 ' + next + '홀까지 늘렸어요 · ' + holeCode(S.hole) + ' 홀부터');
     }
   }
-  function openExtendHolesSheet(prev, next, goRecord, cnt){
+  function openExtendHolesSheet(prev, next, goRecord, cnt, after){
     var c1 = holeCode(prev + 1), c2 = holeCode(next);
     var addN = next - prev;
     var box = el('div', null,
@@ -3328,20 +3817,51 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     );
     box.appendChild(el('button', {
       class: 'cleanrem-opt rec', type: 'button', 'data-opt': 'clear',
-      onclick: function(){ closeSheet(); clearScoresInRange(prev + 1, next); applyExtendHoles(prev, next, goRecord, true); }
+      onclick: function(){ closeSheet(); clearScoresInRange(prev + 1, next); applyExtendHoles(prev, next, goRecord, true, after); }
     },
       el('span', { class: 'co-main' }, el('span', { class: 'co-tag', text: '추천' }), '예전 타수 지우고 ' + c1 + '~' + c2 + ' 새로 시작'),
       el('span', { class: 'co-sub', text: '이름·파·조 편성은 그대로, ' + c1 + '~' + c2 + ' 타수만 비우고 ' + c1 + ' 홀부터 새로 적어요' })
     ));
     box.appendChild(el('button', {
       class: 'cleanrem-opt', type: 'button', 'data-opt': 'keep',
-      onclick: function(){ closeSheet(); applyExtendHoles(prev, next, goRecord, false); }
+      onclick: function(){ closeSheet(); applyExtendHoles(prev, next, goRecord, false, after); }
     },
       el('span', { class: 'co-main', text: '예전 타수 그대로 두고 이어서 치기' }),
       el('span', { class: 'co-sub', text: c1 + '~' + c2 + ' 타수를 그대로 보여 줘요' })
     ));
     box.appendChild(el('button', { class: 'btn ghost cleanrem-cancel', type: 'button', text: '취소', onclick: closeSheet }));
     openSheet(box, { center: true });
+  }
+  /* v55(V1): 종이카드 정산의 '＋ C코스 추가 · 27홀까지' — 홀 수를 9홀 늘리고 지금 조의 선택 코스를 새 코스로 옮김 */
+  function addNextCourseFromPaper(){
+    if (demoMode) leaveDemo();
+    if (S.holeCount >= MAX_HOLES){ toast('최대 ' + MAX_HOLES + '홀까지 기록할 수 있어요'); return; }
+    var prev = S.holeCount;
+    var next = nextHoleCount(9);
+    if (next <= prev) return;
+    var after = function(cleared){
+      var seg = Math.ceil(S.holeCount / 9);
+      var g = S.activeGroup;
+      var G = S.groups[g];
+      if (G){ G.photoSeg = seg; lsSet(LS.activeSeg, seg); }
+      refresh();
+      if (window.requestAnimationFrame){
+        window.requestAnimationFrame(function(){
+          var cp = document.querySelector('.col-photo');
+          if (cp && cp.scrollIntoView){ try { cp.scrollIntoView({ block: 'start' }); } catch (e) {} }
+          else scrollTopSoon();
+        });
+      } else scrollTopSoon();
+      var r = segRange(seg);
+      var cLbl = courseLabel(r.start);
+      var msg = '＋ ' + cLbl + '(' + S.holeCount + '홀)를 추가했어요 · ' + holeCode(r.start) + '~' + holeCode(r.end) + ' 사진을 찍거나 앨범에서 골라 주세요';
+      if (S.groupCount > 1) msg += ' · 전체 ' + S.groupCount + '개 조가 ' + S.holeCount + '홀로 늘어나요';
+      if (cleared) msg += ' · 예전 타수 비움';
+      toast(msg, 4600);
+    };
+    var oldCnt = countEnteredInRange(prev + 1, next);
+    if (oldCnt > 0){ openExtendHolesSheet(prev, next, false, oldCnt, after); return; }
+    applyExtendHoles(prev, next, false, false, after);
   }
   function setPlayerCount(v){
     var left = leaveDemo();
@@ -3390,7 +3910,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       for (var _d = 0; _d < _del.length; _d++) localStorage.removeItem(_del[_d]);
     } catch (e) {}
     S.scores = {};
-    undoLast = null;
+    undoStack = [];
     /* 참가자는 앱 최초 기본 상태(기본 4명 · 기본 이름 · 출생연도 없음)로 되돌림 */
     S.playerCount = 4;
     lsSet(LS.playerCount, 4);
@@ -4680,7 +5200,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     var inner = el('div', { class: 'tabbar-inner' });
     tabs.forEach(function(t){
       inner.appendChild(el('button', {
-        class: 'tabbtn' + (t.id === 'academy' ? ' tab-academy' : '') + (S.tab === t.id ? ' active' : ''),
+        class: 'tabbtn' + (t.id === 'academy' ? ' tab-academy' : '') + (S.tab === t.id || (t.id === 'home' && S.tab === 'rooms') ? ' active' : ''),
         type: 'button',
         'aria-label': t.label,
         onclick: function(){ switchTab(t.id); }
@@ -4707,6 +5227,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     if (S.tab === 'record') node = viewRecord();
     else if (S.tab === 'result') node = viewResult();
     else if (S.tab === 'paper') node = viewPaper();
+    else if (S.tab === 'rooms') node = viewRooms();
     else if (S.tab === 'history') node = viewHistory();
     else if (S.tab === 'academy') node = viewAcademy();
     else node = viewHome();
@@ -4718,10 +5239,41 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
     var gw = document.querySelector('.grid-wrap');
     var gt = gw ? gw.scrollTop : 0, gl = gw ? gw.scrollLeft : 0;
+    var gs = document.querySelector('.group-strip');
+    var gsL = gs ? gs.scrollLeft : 0;
+    var fp = document.querySelector('.filter-pills');
+    var fpL = fp ? fp.scrollLeft : 0;
     renderHeader();
     renderView();
     var gw2 = document.querySelector('.grid-wrap');
     if (gw2){ gw2.scrollTop = gt; gw2.scrollLeft = gl; }
+    /* v55(V5): 조 스트립·조 필터 스트립의 가로 스크롤을 기억하고, 고른 칩을 가운데로 */
+    var gs2 = document.querySelector('.group-strip');
+    if (gs2){
+      gs2.scrollLeft = gsL;
+      var gon = gs2.querySelector('.group-pill.on');
+      if (gon && typeof gon.scrollIntoView === 'function'){
+        try { gon.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { try { gon.scrollIntoView(); } catch (e2) {} }
+      }
+    }
+    var fp2 = document.querySelector('.filter-pills');
+    if (fp2){
+      fp2.scrollLeft = fpL;
+      var fon = fp2.querySelector('.filter-pill.on');
+      if (fon && typeof fon.scrollIntoView === 'function'){
+        try { fon.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { try { fon.scrollIntoView(); } catch (e2) {} }
+      }
+    }
+    /* v55(V6): 8명 이상 컴팩트 표 — 방금 누른 칸이 보이게 가로 스크롤을 맞춤 */
+    if (pendingRevealCell && S.tab === 'paper'){
+      var cellKey = pendingRevealCell; pendingRevealCell = null;
+      var cellBtn = document.querySelector('.col-grid .cellbtn[data-cell="' + cellKey + '"]');
+      var cellWrap = (cellBtn && cellBtn.closest) ? cellBtn.closest('.grid-wrap') : null;
+      if (cellBtn && cellWrap){
+        var br = cellBtn.getBoundingClientRect(), wr = cellWrap.getBoundingClientRect();
+        if (br.left < wr.left || br.right > wr.right) cellWrap.scrollLeft += (br.left - wr.left) - (wr.width - br.width) / 2;
+      }
+    }
     window.scrollTo(0, sy);
   }
 
@@ -4804,6 +5356,19 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       )
     );
     frag.appendChild(qgrid);
+
+    /* v55(V4): 🚌 원정방 · ⚡ 번개팅 입구 (하단 탭은 4개 그대로) */
+    frag.appendChild(el('button', {
+      class: 'rooms-entry', id: 'roomsEntryBtn', type: 'button', 'aria-label': '원정방 · 번개팅 방 열기',
+      onclick: function(){ roomFilterCourse = ''; switchTab('rooms'); }
+    },
+      el('span', { class: 're-ico', 'aria-hidden': 'true', text: '🚌' }),
+      el('span', { class: 're-text' },
+        el('span', { class: 're-main', text: '원정방 · ⚡ 번개팅' }),
+        el('span', { class: 're-sub', text: '함께 가는 원정, 가까운 구장·스크린 번개 모집 · 캘린더 저장 · 주최자 전화' })
+      ),
+      el('span', { class: 're-go', 'aria-hidden': 'true', text: '›' })
+    ));
 
     var setup = el('section', { class: 'card', style: 'margin-top:10px' });
     setup.appendChild(el('h2', { class: 'card-title', text: '라운드 준비' }));
@@ -4936,17 +5501,12 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
       ));
     }
     tools.appendChild(el('button', {
-      class: 'ft-btn' + (voiceOn ? ' on' : ''), id: 'ftVoice', type: 'button',
-      'aria-pressed': voiceOn ? 'true' : 'false', 'aria-label': '음성 안내 ' + (voiceOn ? '켜짐' : '꺼짐'),
-      onclick: function(){
-        voiceOn = !voiceOn;
-        if (!voiceOn && hasSpeech()){ try { window.speechSynthesis.cancel(); } catch (e) {} }
-        paintFieldTools();
-        toast(voiceOn ? '🔊 음성 ON · 타수를 넣으면 짧게 읽어 줘요' : '🔊 음성 OFF', 1700);
-      }
+      class: 'ft-btn' + (alertMode === 'sound' ? ' on' : ''), id: 'ftAlert', type: 'button',
+      'aria-pressed': alertMode === 'sound' ? 'true' : 'false', 'aria-label': '알람 ' + alertModeInfo(alertMode).label + ' · 눌러서 바꾸기',
+      onclick: openAlertSheet
     },
-      el('span', { class: 'ft-lbl', text: '🔊 음성' }),
-      el('span', { class: 'ft-state', text: voiceOn ? 'ON' : 'OFF' })
+      el('span', { class: 'ft-lbl', text: '🔔 알람' }),
+      el('span', { class: 'ft-state', text: alertModeInfo(alertMode).label })
     ));
     tools.appendChild(el('button', {
       class: 'ft-btn', id: 'ftUndo', type: 'button', 'aria-label': '직전 타수 입력 되돌리기',
@@ -5361,8 +5921,11 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     frag.appendChild(el('div', { class: 'group-panel' },
       el('div', { class: 'group-row' },
         gPills,
-        el('button', { class: 'add-group-btn', type: 'button', onclick: addGroup, 'aria-label': '다음 조 추가' }, '➕ 다음 조 추가')
+        el('button', { class: 'add-group-btn', type: 'button', onclick: addGroup, 'aria-label': '다음 조 추가' }, '➕ 조 추가')
       ),
+      multi ? el('div', { class: 'group-row2' },
+        el('button', { class: 'glist-btn', id: 'groupListBtn', type: 'button', onclick: openGroupListSheet }, '📋 조 목록 · 빠른 이동')
+      ) : null,
       multi ? el('p', { class: 'group-hint', text: '조를 누르면 그 조 사진과 참가자만 보고 적을 수 있어요. 모든 조가 한 대회 순위로 합쳐집니다.' }) : null
     ));
 
@@ -5381,6 +5944,37 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     var selLabel = segLabel(selSeg);
     var selCourse = courseLabel(segRange(selSeg).start);
     var cardBadge = groupLabel(grp) + ' · ' + selLabel;
+
+    /* v55(V7): 정산 화면 도구 줄 — 🔔 알람 · ↩️ 되돌리기 · 📷 사진 보면서 입력(사진 있는 조만) */
+    var pinOn = (paperPinOn === null) ? !!curPhoto : !!paperPinOn;
+    var paperTools = el('div', { class: 'fieldtools paper-tools', id: 'paperTools', role: 'toolbar', 'aria-label': '정산 도구' },
+      el('button', { class: 'ft-btn' + (alertMode === 'sound' ? ' on' : ''), id: 'ftAlertP', type: 'button', 'aria-label': '알람 ' + alertModeInfo(alertMode).label + ' · 눌러서 바꾸기', onclick: openAlertSheet },
+        el('span', { class: 'ft-lbl', text: '🔔 알람' }),
+        el('span', { class: 'ft-state', text: alertModeInfo(alertMode).label })
+      ),
+      el('button', { class: 'ft-btn', id: 'ftUndoP', type: 'button', 'aria-label': '직전 타수 입력 되돌리기', onclick: function(){ undoLastScore(); } },
+        el('span', { class: 'ft-lbl', text: '↩️ 되돌리기' })
+      ),
+      curPhoto ? el('button', {
+        class: 'ft-btn ft-pin' + (pinOn ? ' on' : ''), id: 'paperPinToggle', type: 'button', 'aria-pressed': pinOn ? 'true' : 'false',
+        onclick: function(){
+          paperPinOn = !pinOn;
+          lsSet('cfg.paperPin', paperPinOn ? '1' : '0');
+          refresh();
+          if (paperPinOn && window.requestAnimationFrame){
+            window.requestAnimationFrame(function(){
+              var pg = document.getElementById('paperPin');
+              if (pg && pg.scrollIntoView) pg.scrollIntoView({ block: 'start' });
+            });
+          }
+          toast(paperPinOn ? '📷 사진을 표 위에 고정했어요 · 사진 보면서 타수를 적으세요' : '📷 사진 고정을 껐어요 · 꺼 둔 상태는 이 기기에 저장돼요', 2400);
+        }
+      },
+        el('span', { class: 'ft-lbl', text: '📷 사진 보면서 입력' }),
+        el('span', { class: 'ft-state', text: pinOn ? 'ON' : 'OFF' })
+      ) : null
+    );
+    frag.appendChild(paperTools);
 
     colPhoto.appendChild(el('div', { class: 'photo-badge' + (curPhoto ? '' : ' is-empty') },
       el('div', { class: 'pb-main', text: cardBadge }),
@@ -5407,6 +6001,15 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
         ));
       })(sl);
     }
+    if (S.holeCount < MAX_HOLES){
+      var nextHcPaper = nextHoleCount(9);
+      var nextCSlot = courseLabel(segRange(Math.ceil(nextHcPaper / 9)).start);
+      slotRow.appendChild(el('button', {
+        class: 'course-slot add-next', id: 'addNextCourseBtn', type: 'button',
+        'aria-label': nextCSlot + ' 추가 · ' + nextHcPaper + '홀까지',
+        onclick: addNextCourseFromPaper
+      }, '＋ ' + nextCSlot + ' 추가 · ' + nextHcPaper + '홀까지'));
+    }
     colPhoto.appendChild(slotRow);
 
     var nextNeeded = 0;
@@ -5418,7 +6021,7 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
         el('div', { class: 'paper-guide-steps' },
           el('div', { class: 'paper-step' }, el('b', { text: '1' }), el('span', null, '사진을 크게 보려면 \'크게 보기\'를 누르세요. 창을 닫으면 이 화면으로 돌아와요.')),
           el('div', { class: 'paper-step' }, el('b', { text: '2' }), el('span', null, '사진을 보면서 아래 표를 눌러 ', el('strong', { text: '홀별 타수' }), '를 순서대로 적으세요.')),
-          el('div', { class: 'paper-step' }, el('b', { text: '3' }), el('span', null, '다른 조는 위 ', el('strong', { text: '➕ 다음 조 추가' }), '로 조를 만들고 그 조 사진을 올려 똑같이 적으면 한 대회로 합쳐져요.')),
+          el('div', { class: 'paper-step' }, el('b', { text: '3' }), el('span', null, '다른 조는 위 ', el('strong', { text: '➕ 조 추가' }), '로 조를 만들고 그 조 사진을 올려 똑같이 적으면 한 대회로 합쳐져요.')),
           el('div', { class: 'paper-step' }, el('b', { text: '4' }), el('span', null, '다 적으면 ', el('strong', { text: '전체 대회 순위 보기' }), '를 눌러 모든 조의 등수를 확인하세요.'))
         )
       );
@@ -5494,12 +6097,13 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
 
     /* v20: 표에는 지금 고른 조의 참가자만 (참가자가 많아도 읽기 쉽게) */
     var gPlayers = groupPlayers(grp);
-    var gridWrap = el('div', { class: 'grid-wrap' });
-    var table = el('table', { class: 'sgrid' });
+    var compactPaper = gPlayers.length >= 5;   /* v55(V6): 한 조 5명 이상이면 컴팩트 표(파 열 없이 홀 칸에 파를 함께) */
+    var gridWrap = el('div', { class: 'grid-wrap' + (compactPaper ? ' compact-wrap' : ''), id: 'paperGridWrap' });
+    var table = el('table', { class: 'sgrid' + (compactPaper ? ' compact' : ''), 'data-compact': compactPaper ? '1' : '0' });
     var thead = el('thead');
     var hr = el('tr');
-    hr.appendChild(el('th', { class: 'holecol', text: '홀' }));
-    hr.appendChild(el('th', { class: 'parcol', text: '파' }));
+    hr.appendChild(el('th', { class: 'holecol', text: compactPaper ? '홀·파' : '홀' }));
+    if (!compactPaper) hr.appendChild(el('th', { class: 'parcol', text: '파' }));
     gPlayers.forEach(function(pp){
       hr.appendChild(el('th', { class: 'pcol' },
         el('span', { class: 'hdot', style: 'background:' + pcolor(pp) }),
@@ -5513,16 +6117,21 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     for (var h = 1; h <= S.holeCount; h++){
       (function(hh){
         var tr = el('tr');
-        tr.appendChild(el('td', { class: 'holecol', text: holeCode(hh) }));
-        tr.appendChild(el('td', { class: 'parcol', text: String(getPar(hh)) }));
+        if (compactPaper){
+          tr.appendChild(el('td', { class: 'holecol' }, holeCode(hh), el('small', { class: 'hp-par', text: '파' + getPar(hh) })));
+        } else {
+          tr.appendChild(el('td', { class: 'holecol', text: holeCode(hh) }));
+          tr.appendChild(el('td', { class: 'parcol', text: String(getPar(hh)) }));
+        }
         gPlayers.forEach(function(qq){
           var v = getScore(qq, hh);
           var td = el('td');
           td.appendChild(el('button', {
             class: 'cellbtn' + (v === null ? ' empty' : ''), type: 'button',
+            'data-cell': qq + '-' + hh,
             'aria-label': groupLabel(grp) + ' ' + playerName(qq) + ' ' + holeCode(hh) + ' 홀',
             text: v === null ? '·' : String(v),
-            onclick: function(){ openKeypadFor(qq, hh); }
+            onclick: function(){ pendingRevealCell = qq + '-' + hh; openKeypadFor(qq, hh); }
           }));
           tr.appendChild(td);
         });
@@ -5531,27 +6140,13 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     }
     table.appendChild(tbody);
     gridWrap.appendChild(table);
-    /* v47: 📷 사진 보면서 입력 — 사진을 표 위에 고정해 사진과 점수 표를 한눈에 */
+    /* v47: 📷 사진 보면서 입력 — 사진을 표 위에 고정해 사진과 점수 표를 한눈에 (v55(V7): 상태 저장·사진 있는 조 자동 ON) */
     var colGrid = el('div', { class: 'col-grid' });
+    if (gPlayers.length >= 8){
+      colGrid.appendChild(el('p', { class: 'compact-tip', id: 'compactTip', text: '👉 표를 옆으로 넘겨 보세요 · ' + gPlayers.length + '명이라 오른쪽으로 이어져요' }));
+    }
     if (curPhoto){
-      var pinWrap = el('div', { class: 'paper-pin' + (paperPinOn ? ' on' : ''), id: 'paperPin' });
-      pinWrap.appendChild(el('button', {
-        class: 'paper-pin-toggle', id: 'paperPinToggle', type: 'button', 'aria-pressed': paperPinOn ? 'true' : 'false',
-        onclick: function(){
-          paperPinOn = !paperPinOn;
-          refresh();
-          if (paperPinOn && window.requestAnimationFrame){
-            window.requestAnimationFrame(function(){
-              var pg = document.getElementById('paperPin');
-              if (pg && pg.scrollIntoView) pg.scrollIntoView({ block: 'start' });
-            });
-          }
-          toast(paperPinOn ? '📷 사진을 표 위에 고정했어요 · 사진 보면서 타수를 적으세요' : '📷 사진 고정을 껐어요', 2000);
-        }
-      },
-        el('span', { class: 'ft-lbl', text: '📷 사진 보면서 입력' }),
-        el('span', { class: 'ft-state', text: paperPinOn ? 'ON' : 'OFF' })
-      ));
+      var pinWrap = el('div', { class: 'paper-pin' + (pinOn ? ' on' : ''), id: 'paperPin' });
       pinWrap.appendChild(el('div', { class: 'paper-pin-view', id: 'paperPinView' },
         el('div', { class: 'paper-pin-frame' },
           el('img', { src: curPhoto, alt: '고정해 둔 종이 스코어카드 ' + groupLabel(grp) + ' ' + selLabel + ' 사진', onclick: openPhotoViewer }),
@@ -5675,6 +6270,11 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     sch.appendChild(el('p', { class: 'ed-notice', text: '※ 수업 및 실습과 라운딩시간은 날씨와 현장여건에 따라 변경될 수 있음을 알려 드립니다.' }));
     sch.appendChild(el('h3', { class: 'ed-mini', text: '8회 수업 일정' }));
     sch.appendChild(sessTable());
+    /* v55(V3): 📅 다음 개강 8회 일정 캘린더에 넣기 (삼성 .ics · 구글 캘린더) */
+    sch.appendChild(el('button', {
+      class: 'cal-btn-inline', id: 'academyCalBtn', type: 'button',
+      onclick: function(){ openCalendarSheet(academyEvent()); }
+    }, '📅 다음 개강 8회(매주 화요일 14~16시) 캘린더에 넣기'));
     frag.appendChild(sch);
 
     /* 준비물 · 안내사항 */
@@ -6129,6 +6729,1136 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     ));
   }
 
+
+  /* ================= v55(V3): 📅 내 캘린더에 넣기 — 휴대폰(삼성) 캘린더 .ics + 구글 캘린더 ================= */
+  function icsPad(n){ return (n < 10 ? '0' : '') + n; }
+  function icsUtc(d){ return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z'); }
+  function icsLocalToUtc(dateStr, timeStr){
+    var d = String(dateStr || '').slice(0, 10).split('-');
+    var t = String(timeStr || '09:00').split(':');
+    var ms = Date.UTC(parseInt(d[0], 10), parseInt(d[1], 10) - 1, parseInt(d[2], 10), parseInt(t[0], 10) - 9, parseInt(t[1], 10) || 0, 0);
+    return icsUtc(new Date(ms));
+  }
+  function icsEsc(s){
+    return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+  /* RFC 5545: 한 줄 75바이트(UTF-8) 넘지 않게 접기 — 이어지는 줄은 공백으로 시작 */
+  function icsFold(line){
+    var out = [], cur = '', curBytes = 0, limit = 75;
+    for (var i = 0; i < line.length; i++){
+      var cp = line.codePointAt ? line.codePointAt(i) : line.charCodeAt(i);
+      var ch = String.fromCodePoint ? String.fromCodePoint(cp) : line.charAt(i);
+      if (ch.length === 2) i++;
+      var b = cp < 0x80 ? 1 : (cp < 0x800 ? 2 : (cp < 0x10000 ? 3 : 4));
+      if (curBytes + b > limit){ out.push(cur); cur = ' ' + ch; curBytes = 1 + b; limit = 75; }
+      else { cur += ch; curBytes += b; }
+    }
+    if (cur) out.push(cur);
+    return out.join('\r\n');
+  }
+  function addHoursHM(hhmm, hours){
+    var t = String(hhmm || '09:00').split(':');
+    var m = parseInt(t[0], 10) * 60 + parseInt(t[1], 10) + hours * 60;
+    m = ((m % 1440) + 1440) % 1440;
+    return icsPad(Math.floor(m / 60)) + ':' + icsPad(m % 60);
+  }
+  function buildICS(ev){
+    var dates = (ev.dates && ev.dates.length) ? ev.dates : [ev.date];
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ShinPro//ILoveParkGolf//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-TIMEZONE:Asia/Seoul'];
+    var stamp = icsUtc(new Date());
+    dates.forEach(function(dstr, idx){
+      lines.push('BEGIN:VEVENT');
+      lines.push('UID:' + icsEsc(String(ev.id || 'shinpro') + (dates.length > 1 ? ('-' + (idx + 1)) : '') + '@kgshin001-glitc.github.io'));
+      lines.push('DTSTAMP:' + stamp);
+      lines.push('DTSTART:' + icsLocalToUtc(dstr, ev.start));
+      lines.push('DTEND:' + icsLocalToUtc(dstr, ev.end));
+      lines.push('SUMMARY:' + icsEsc(ev.summary));
+      if (ev.location) lines.push('LOCATION:' + icsEsc(ev.location));
+      if (ev.geo && ev.geo[0] != null && ev.geo[1] != null) lines.push('GEO:' + ev.geo[0] + ';' + ev.geo[1]);
+      if (ev.description) lines.push('DESCRIPTION:' + icsEsc(ev.description));
+      if (ev.alarmMin){
+        lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT' + ev.alarmMin + 'M', 'DESCRIPTION:' + icsEsc(ev.alarmText || ev.summary), 'END:VALARM');
+      }
+      lines.push('END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    return lines.map(icsFold).join('\r\n') + '\r\n';
+  }
+  function gcalUrl(ev){
+    var dates = (ev.dates && ev.dates.length) ? ev.dates : [ev.date];
+    var s = icsLocalToUtc(dates[0], ev.start), e = icsLocalToUtc(dates[0], ev.end);
+    var p = ['action=TEMPLATE', 'text=' + encodeURIComponent(ev.summary), 'dates=' + s + '/' + e,
+      'details=' + encodeURIComponent(ev.description || ''), 'location=' + encodeURIComponent(ev.location || ''), 'ctz=Asia/Seoul'];
+    if (ev.gcalRecur) p.push('recur=' + encodeURIComponent(ev.gcalRecur));
+    return 'https://calendar.google.com/calendar/render?' + p.join('&');
+  }
+  function icsFileName(ev){ return ev.filename || ('shinpro-' + String(ev.date || 'event').replace(/-/g, '') + '.ics'); }
+  function makeICSFile(ev){
+    var name = icsFileName(ev);
+    try { return new File([buildICS(ev)], name, { type: 'text/calendar' }); } catch (e) { return null; }
+  }
+  function canShareICS(ev){
+    try {
+      if (!navigator.canShare) return false;
+      var f = makeICSFile(ev);
+      return !!(f && navigator.canShare({ files: [f] }));
+    } catch (e) { return false; }
+  }
+  function shareICS(ev){
+    try {
+      var f = makeICSFile(ev);
+      if (f && navigator.share) navigator.share({ files: [f], title: ev.summary }).catch(function(){});
+    } catch (e) {}
+  }
+  function downloadICS(ev){
+    try {
+      var name = icsFileName(ev);
+      var blob = new Blob([buildICS(ev)], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = el('a', { href: url, download: name, style: 'display:none' });
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 6000);
+      return name;
+    } catch (e) { return ''; }
+  }
+  function calDateRangeText(ev){
+    var dates = (ev.dates && ev.dates.length) ? ev.dates : [ev.date];
+    var d = String(dates[0] || '').slice(0, 10).split('-');
+    if (d.length < 3) return '';
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][new Date(Number(d[0]), Number(d[1]) - 1, Number(d[2])).getDay()];
+    var txt = Number(d[1]) + '월 ' + Number(d[2]) + '일 (' + wd + ') ' + ev.start + '~' + ev.end;
+    if (dates.length > 1) txt += ' · 매주 같은 시각 ' + dates.length + '회';
+    return txt;
+  }
+  function openCalendarSheet(ev){
+    var statusLine = el('p', { class: 'cal-status', id: 'calStatus', role: 'status' });
+    var node = el('div', { class: 'cal-sheet', id: 'calSheet' },
+      el('div', { class: 'kp-head' },
+        el('div', { class: 'kp-namebox' },
+          el('div', { class: 'kp-title', text: '📅 내 캘린더에 넣기' }),
+          el('div', { class: 'kp-sub', text: calDateRangeText(ev) })
+        ),
+        el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
+      ),
+      el('div', { class: 'cal-ev-title', text: ev.summary }),
+      ev.note ? el('p', { class: 'cal-note', id: 'calNote', text: ev.note }) : null,
+      el('div', { class: 'cal-btns' },
+        el('button', { class: 'cal-btn cal-phone', id: 'calIcsBtn', type: 'button', onclick: function(){
+            var name = downloadICS(ev);
+            statusLine.textContent = name
+              ? ('내려받은 파일: ' + name + ' · 알림을 누르거나 캘린더 앱 → ☰ → 일정 가져오기')
+              : '이 화면에서는 파일을 내려받지 못해요 · 다른 브라우저(크롬·삼성 인터넷)로 열어 눌러 주세요';
+          } }, '📱 휴대폰 캘린더(삼성)에 넣기'),
+        el('a', { class: 'cal-btn cal-google', id: 'calGoogleBtn', href: gcalUrl(ev), target: '_blank', rel: 'noopener' }, '🟩 구글 캘린더에 넣기'),
+        canShareICS(ev) ? el('button', { class: 'cal-btn cal-share', id: 'calShareBtn', type: 'button', onclick: function(){ shareICS(ev); } }, '📤 다른 앱으로 보내기(파일 공유)') : null
+      ),
+      statusLine,
+      el('div', { class: 'cal-help' },
+        el('div', null, '① 휴대폰 캘린더: 내려받은 파일을 누르거나 캘린더 앱 → ☰ → 일정 가져오기'),
+        el('div', null, '② 구글 캘린더: 열린 화면에서 저장을 한 번 눌러 주세요 (구글 로그인 필요)'),
+        el('div', null, '③ 파일이 안 열리면 오른쪽 위 ⋮ → 다른 브라우저로 열기(크롬·삼성 인터넷) 후 눌러 주세요')
+      ),
+      el('button', { class: 'btn ghost cal-close', type: 'button', onclick: closeSheet }, '닫기')
+    );
+    openSheet(node);
+  }
+
+  /* ================= v55(V4): 🚌 원정방 · ⚡ 번개팅 방 — Supabase 무료 서버 + 오프라인 미리보기 ================= */
+  var ROOM_LINK_BASE = 'https://kgshin001-glitc.github.io/shinpro-parkgolf-scorecard/';
+  var ROOM_NOTICE = '파크골프 원정, 동반 라운딩, 번개팅과 관련 없는 내용 및 광고성 글은 관계자가 예고 없이 삭제합니다. (광고성 글 게재 금지)';
+  var ROOM_SAFETY = '공유받은 카드는 앱이 자동으로 확인하지 않아요. 모임 전에 주최자에게 전화로 한 번 확인해 주세요.';
+  var ROOM_CONSENT = '공유하면 주최자 성명·전화번호가 모든 사용자에게 표시됩니다. 공개해도 되는 연락처만 적어 주세요.';
+  /* Supabase 무료 프로젝트 — 공개용 publishable(anon) 키만 들어감. 비어 있으면 이 기기 미리보기 모드. */
+  var ROOMS_API = { url: 'https://lcbleaigpykqmufwwozg.supabase.co', anon: 'sb_publishable_pbs2E1mH4IVWkhvHg4gGLQ_jjgxsnXT' };
+  var roomsState = {
+    kind: 'trip', list: [], loaded: false, loading: false,
+    source: 'none',     /* 'server' | 'cache' | 'preview' | 'none' */
+    offline: false, error: '', writeMode: 'open',
+    admin: false, adminPw: '', lastLoadedAt: 0
+  };
+  var roomFilterCourse = '';
+  var ROOMS_CACHE_KEY = 'rooms.cache';
+  var LOCAL_ROOMS_KEY = 'rooms.local';
+
+  function roomsConnected(){ return !!(ROOMS_API.url && ROOMS_API.anon && typeof fetch === 'function'); }
+  function fmtPhone(v){
+    var d = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+    if (d.length === 11 && d.slice(0, 2) === '02') return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6);
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10 && d.slice(0, 2) === '02') return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    if (d.length === 9 && d.slice(0, 2) === '02') return d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5);
+    if (d.length === 8) return d.slice(0, 4) + '-' + d.slice(4);
+    return d || String(v || '');
+  }
+  function holeCourseLetters(h){
+    var n = Math.ceil((parseInt(h, 10) || 0) / 9);
+    if (n < 1) return '';
+    var out = [];
+    for (var i = 0; i < n && i < COURSE_LETTERS.length; i++) out.push(COURSE_LETTERS.charAt(i));
+    return out.join('·');
+  }
+  function weekdayOf(iso){
+    var a = String(iso).slice(0, 10).split('-');
+    if (a.length < 3) return '';
+    return ['일', '월', '화', '수', '목', '금', '토'][new Date(Number(a[0]), Number(a[1]) - 1, Number(a[2])).getDay()];
+  }
+  function fmtRoomDate(iso){
+    var a = String(iso || '').slice(0, 10).split('-');
+    if (a.length < 3) return String(iso || '');
+    return a[0] + '-' + a[1] + '-' + a[2] + ' (' + weekdayOf(iso) + ')';
+  }
+  function ddayInfo(r){
+    var t = todayISO();
+    var d = String(r.event_date || '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return { key: '', text: '' };
+    if (d < t) return { key: 'past', text: '지남' };
+    if (d === t) return { key: 'today', text: '오늘' };
+    var diff = Math.round((new Date(d + 'T00:00:00') - new Date(t + 'T00:00:00')) / 86400000);
+    return { key: 'future', text: 'D-' + diff };
+  }
+  function roomCostText(r){
+    var t = String(r.cost_text || '').trim();
+    if (!t) return r.cost_type === 'free' ? '무료' : '';
+    return t + (r.cost_note ? ' · ' + r.cost_note : '');
+  }
+  function roomCarpoolText(r){
+    if (!r.carpool_ok) return '카풀 불가';
+    return '카풀 가능' + (r.carpool_seats ? ' · ' + r.carpool_seats : '') + (r.carpool_pick ? ' · ' + r.carpool_pick : '');
+  }
+  function normalizeRoom(r){
+    var o = {};
+    for (var k in r) o[k] = r[k];
+    o.kind = r.kind || 'trip';
+    o.status = r.status || 'open';
+    o.holes = (r.holes === null || r.holes === undefined || r.holes === '') ? null : parseInt(r.holes, 10);
+    o.carpool_ok = !!r.carpool_ok;
+    o.is_official = !!r.is_official;
+    o.title = r.title || '';
+    o.place = r.place || '';
+    if (o.event_date) o.event_date = String(o.event_date).slice(0, 10);
+    return o;
+  }
+  function localRooms(){
+    try { var a = JSON.parse(lsGet(LOCAL_ROOMS_KEY) || '[]'); return Array.isArray(a) ? a.map(normalizeRoom) : []; } catch (e) { return []; }
+  }
+  function saveLocalRooms(a){ lsSet(LOCAL_ROOMS_KEY, JSON.stringify(a)); }
+  function previewSampleRooms(){
+    var t = todayISO();
+    return [
+      normalizeRoom({
+        id: 'sample-trip', kind: 'trip', status: 'open', is_official: true,
+        title: '선재도 파크골프장 봄 원정',
+        host_org: '스.파.클 (스마일 파크골프 클럽)', host_name: '신재균', host_phone: '01090947247',
+        event_date: '2027-03-14', gather_time: '08:00', start_time: '09:00', end_time: '12:00',
+        place: '선재도 파크골프장', address: '인천광역시 옹진군 영흥면 선재로226번길 164', course_id: 'seonjaedo', nav: '선재도 낚시공원',
+        holes: 27, format: '3인 1조 원정 라운드', who: '클럽 회원 + 동반', capacity: '모집 12명 (3팀)',
+        how: '08:00 상가 뒤편 주차장 집결 → 식당 점심 예약(이용권 수령) → 09:00 스타트', why: '3월 봄나들이 친목 원정',
+        cost_type: 'fee', cost_text: '회비 1인 30,000원 (이용권·점심 포함)', cost_note: '교통비 별도',
+        carpool_ok: true, carpool_seats: '4명 가능', carpool_pick: '안산 고잔동 시청 앞 07:20',
+        memo: '장갑·개인 채 지참 · 우천 시 전날 18시 공지'
+      }),
+      normalizeRoom({
+        id: 'sample-meet', kind: 'meet', status: 'open', is_official: true,
+        title: '오늘 오후 2시 상동 스크린 3명',
+        host_org: '스.파.클 (스마일 파크골프 클럽)', host_name: '신재균', host_phone: '01090947247',
+        event_date: t, gather_time: '13:50', start_time: '14:00', end_time: '16:00',
+        place: '휘닉스스크린 파크골프', address: '안산시 단원구 원포공원1로 35 제일프라자 401호', course_id: '', nav: '휘닉스스크린 파크골프',
+        holes: 18, format: '스크린 3인 라운드', who: '누구나 (동반 환영)', capacity: '3명',
+        how: '13:50 모여서 14:00 스타트 · 스크린 2시간', why: '오늘 가볍게 스크린 한 판',
+        cost_type: 'per', cost_text: '1인 예상 15,000원', cost_note: '스크린 이용료',
+        carpool_ok: false, carpool_seats: '', carpool_pick: '', memo: ''
+      })
+    ];
+  }
+  function previewRooms(){ return previewSampleRooms().concat(localRooms()); }
+  function readRoomsCache(){
+    try {
+      var raw = lsGet(ROOMS_CACHE_KEY); if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !Array.isArray(o.rooms)) return null;
+      return { at: o.at || 0, rooms: o.rooms.map(normalizeRoom) };
+    } catch (e) { return null; }
+  }
+  function allKnownRooms(){
+    if (roomsState.list && roomsState.list.length) return roomsState.list;
+    if (!roomsConnected()) return previewRooms();
+    var c = readRoomsCache();
+    return c ? c.rooms : [];
+  }
+  function upcomingRoomsForCourse(id){
+    if (!id) return [];
+    var t = todayISO();
+    return allKnownRooms().filter(function(r){ return r.course_id === id && String(r.event_date || '') >= t; });
+  }
+  function roomsHttp(path, opts){
+    opts = opts || {};
+    var base = String(ROOMS_API.url || '').replace(/\/+$/, '');
+    var headers = { apikey: ROOMS_API.anon, Authorization: 'Bearer ' + ROOMS_API.anon };
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    return fetch(base + path, { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined, cache: 'no-store' }).then(function(res){
+      return res.text().then(function(txt){
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+        if (!res.ok){
+          var msg = (data && (data.message || data.error_description || data.hint || data.error)) || ('서버 오류 (' + res.status + ')');
+          var err = new Error(msg); err.status = res.status; throw err;
+        }
+        return data;
+      });
+    });
+  }
+  function roomsRpc(name, body){ return roomsHttp('/rest/v1/rpc/' + name, { method: 'POST', body: body || {} }); }
+  function roomErrMsg(err){
+    var m = (err && err.message) || '';
+    if (/violates check constraint|invalid input syntax|violates not-null|null value in column/i.test(m)) return '입력한 내용 중 형식이나 글자 수가 맞지 않는 항목이 있어요 · 다시 확인해 주세요';
+    if (/Failed to fetch|NetworkError|Load failed|network/i.test(m)) return '인터넷에 연결하지 못했어요 · 연결을 확인하고 다시 시도해 주세요';
+    return m || '알 수 없는 오류가 났어요';
+  }
+  function loadWriteMode(){
+    if (!roomsConnected()){ roomsState.writeMode = 'open'; return; }
+    roomsHttp('/rest/v1/app_settings?select=key,value&key=eq.write_mode').then(function(rows){
+      var v = (rows && rows[0] && rows[0].value) || 'open';
+      roomsState.writeMode = (v === 'code') ? 'code' : 'open';
+    }, function(){ /* 권한·테이블이 없으면 open으로 둔다 */ });
+  }
+  function loadRooms(opts){
+    opts = opts || {};
+    if (roomsState.loading) return;
+    if (!roomsConnected()){
+      roomsState.source = 'preview'; roomsState.offline = false; roomsState.loaded = true; roomsState.error = '';
+      roomsState.list = previewRooms();
+      if (S.tab === 'rooms' && !opts.silent) refresh();
+      return;
+    }
+    roomsState.loading = true; roomsState.error = '';
+    if (S.tab === 'rooms' && !opts.silent) refresh();
+    roomsHttp('/rest/v1/rooms?select=*&order=event_date.asc&limit=500').then(function(rows){
+      roomsState.loading = false;
+      roomsState.list = (rows || []).map(normalizeRoom);
+      roomsState.source = 'server'; roomsState.offline = false; roomsState.loaded = true;
+      roomsState.lastLoadedAt = Date.now();
+      try { lsSet(ROOMS_CACHE_KEY, JSON.stringify({ at: roomsState.lastLoadedAt, rooms: roomsState.list })); } catch (e) {}
+      loadWriteMode();
+      if (S.tab === 'rooms') refresh();
+    }, function(err){
+      roomsState.loading = false;
+      var c = readRoomsCache();
+      if (c){ roomsState.list = c.rooms; roomsState.source = 'cache'; roomsState.offline = true; roomsState.lastLoadedAt = c.at; }
+      else { roomsState.list = []; roomsState.source = 'none'; roomsState.offline = true; }
+      roomsState.error = roomErrMsg(err);
+      roomsState.loaded = !opts.silent;
+      if (S.tab === 'rooms') refresh();
+    });
+  }
+  function createRoomApi(card, code){
+    var payload = { p: card, p_code: (code && String(code).trim()) ? String(code).trim() : null };
+    return roomsRpc('create_room', payload);
+  }
+  function deleteRoomApi(id, pw){
+    if (!roomsConnected()){   /* 미리보기: 이 기기에 저장한 카드만 삭제 */
+      saveLocalRooms(localRooms().filter(function(r){ return String(r.id) !== String(id); }));
+      return Promise.resolve(true);
+    }
+    return roomsRpc('delete_room', { p_id: id, p_pw: pw }).then(function(){ return true; });
+  }
+  function setRoomStatusApi(id, status, pw){
+    if (!roomsConnected()){
+      var a = localRooms();
+      for (var i = 0; i < a.length; i++){ if (String(a[i].id) === String(id)) a[i].status = status; }
+      saveLocalRooms(a);
+      return Promise.resolve(true);
+    }
+    return roomsRpc('set_room_status', { p_id: id, p_status: status, p_pw: pw }).then(function(){ return true; });
+  }
+  function verifyAdminPw(pw){
+    /* delete_room(-1, pw): 없는 id라 삭제는 없고 비밀번호만 검사된다 (틀리면 서버가 오류) */
+    return roomsRpc('delete_room', { p_id: -1, p_pw: pw }).then(function(){ return { ok: true }; }, function(err){
+      var m = (err && err.message) || '';
+      return { ok: false, msg: (m.indexOf('비밀번호') >= 0) ? m : ('관리자 비밀번호를 확인하지 못했어요 · ' + roomErrMsg(err)) };
+    });
+  }
+  function sortRooms(list){
+    var t = todayISO();
+    function bucket(r){
+      var d = String(r.event_date || '').slice(0, 10);
+      if (d && d < t) return 2;
+      return r.status === 'closed' ? 1 : 0;
+    }
+    return list.slice().sort(function(a, b){
+      var ba = bucket(a), bb = bucket(b);
+      if (ba !== bb) return ba - bb;
+      var da = String(a.event_date || ''), db = String(b.event_date || '');
+      if (ba === 2) return da < db ? 1 : (da > db ? -1 : 0);   /* 지난 일정은 최근 것부터 */
+      if (da !== db) return da < db ? -1 : 1;
+      return String(a.id) > String(b.id) ? 1 : (String(a.id) < String(b.id) ? -1 : 0);
+    });
+  }
+  function roomEvent(r){
+    var kindLbl = (r.kind === 'meet') ? '번개' : '원정';
+    var date = String(r.event_date || '').slice(0, 10);
+    var start = r.gather_time || r.start_time || '09:00';
+    var end = r.end_time || addHoursHM(start, 4);
+    var course = r.course_id ? courseById(r.course_id) : null;
+    var desc = [];
+    var tm = [];
+    if (r.gather_time) tm.push(r.gather_time + ' 집결');
+    if (r.start_time) tm.push(r.start_time + ' 스타트');
+    if (r.end_time) tm.push(r.end_time + ' 종료');
+    if (tm.length) desc.push(tm.join(' · '));
+    var what = [];
+    if (r.holes) what.push(r.holes + '홀' + (holeCourseLetters(r.holes) ? '(' + holeCourseLetters(r.holes) + ')' : ''));
+    if (r.format) what.push(r.format);
+    if (r.who || r.capacity) what.push([r.who, r.capacity].filter(function(x){ return x; }).join(' · '));
+    if (what.length) desc.push(what.join(' · '));
+    if (r.why) desc.push('목적: ' + r.why);
+    var cost = roomCostText(r); if (cost) desc.push('비용: ' + cost);
+    desc.push('이동: ' + roomCarpoolText(r));
+    if (r.how) desc.push('진행: ' + r.how);
+    if (r.memo) desc.push('메모: ' + r.memo);
+    desc.push('주최: ' + [r.host_org, r.host_name].filter(function(x){ return !!x; }).join(' · ') + (r.host_phone ? ' ' + fmtPhone(r.host_phone) : ''));
+    if (r.id != null && /^\d+$/.test(String(r.id)) && roomsConnected()) desc.push('카드 보기: ' + ROOM_LINK_BASE + '#room=' + r.id);
+    return {
+      id: 'room-' + (r.id != null ? r.id : 'new') + '-' + date.replace(/-/g, ''),
+      summary: '[' + kindLbl + '] ' + r.title,
+      date: date, start: start, end: end,
+      location: [r.place, r.address].filter(function(x){ return !!x; }).join(', '),
+      geo: (course && course.lat != null && course.lon != null) ? [course.lat, course.lon] : null,
+      description: desc.join('\n'),
+      alarmMin: 90, alarmText: kindLbl + ' 출발 준비',
+      filename: 'shinpro-' + (r.kind === 'meet' ? 'meet' : 'trip') + '-' + date.replace(/-/g, '') + '.ics'
+    };
+  }
+  /* 아카데미 8회 일정: 매월 홀수달 첫 주 화요일 개강 · 매주 화요일 14:00~16:00 · 8회 → 2027년 1월은 1월 5일(화) */
+  function academyDates(){
+    var out = [];
+    var d = new Date(2027, 0, 5);
+    for (var i = 0; i < 8; i++){
+      out.push(d.getFullYear() + '-' + icsPad(d.getMonth() + 1) + '-' + icsPad(d.getDate()));
+      d.setDate(d.getDate() + 7);
+    }
+    return out;
+  }
+  function academyEvent(){
+    var dates = academyDates();
+    return {
+      id: 'academy-2027-0105',
+      summary: '[아카데미] 27년 신프로 아카데미 파크골프교실 (8회)',
+      dates: dates, date: dates[0], start: '14:00', end: '16:00',
+      location: '휘닉스스크린 파크골프, 안산시 단원구 원포공원1로 35 제일프라자 401호',
+      description: ['매주 화요일 14:00~16:00 · 총 8회 (실습·신프로 동반 라운딩 포함)',
+        '회차: ' + dates.map(function(x){ var a = x.split('-'); return Number(a[1]) + '/' + Number(a[2]); }).join(', '),
+        '1강 개강식 ~ 8강 시상 및 졸업식',
+        '수업료: 입문과정 1달 4회 10만 원 · 2달 8회(필드 2회 포함)',
+        '문의: 신프로 아카데미 010-9094-7247'].join('\n'),
+      alarmMin: 60, alarmText: '아카데미 수업 준비',
+      gcalRecur: 'RRULE:FREQ=WEEKLY;COUNT=8',
+      filename: 'shinpro-academy-20270105.ics',
+      note: '포스터 규칙(매월 홀수달 첫 주 화요일 개강 · 매주 화요일 14:00~16:00 · 8회)으로 계산하면 2027년 1월 개강은 1월 5일(화)이에요. 실제 개강일 공지가 다르면 알려 주세요.'
+    };
+  }
+  function roomShareText(r){
+    var lines = [];
+    lines.push((r.kind === 'meet' ? '⚡ [번개팅] ' : '🚌 [원정방] ') + r.title);
+    var dt = '📅 ' + fmtRoomDate(r.event_date);
+    if (r.gather_time) dt += ' ' + r.gather_time + ' 집결';
+    if (r.start_time) dt += ' · ' + r.start_time + ' 스타트';
+    if (r.end_time) dt += ' · ' + r.end_time + ' 종료';
+    lines.push(dt);
+    lines.push('📍 ' + r.place + (r.address ? ' (' + r.address + ')' : ''));
+    var what = [];
+    if (r.holes) what.push(r.holes + '홀' + (holeCourseLetters(r.holes) ? '(' + holeCourseLetters(r.holes) + ')' : ''));
+    if (r.format) what.push(r.format);
+    if (r.who) what.push(r.who);
+    if (r.capacity) what.push(r.capacity);
+    if (what.length) lines.push('⛳ ' + what.join(' · '));
+    if (r.why) lines.push('🎯 ' + r.why);
+    var cost = roomCostText(r); if (cost) lines.push('💰 ' + cost);
+    lines.push('🚗 ' + roomCarpoolText(r));
+    lines.push('👤 주최: ' + [r.host_org, r.host_name].filter(function(x){ return !!x; }).join(' · ') + (r.host_phone ? ' ☎ ' + fmtPhone(r.host_phone) : ''));
+    var memo = [r.how, r.memo].filter(function(x){ return !!x; }).join(' · ');
+    if (memo) lines.push('📝 ' + memo);
+    if (r.id != null && /^\d+$/.test(String(r.id)) && roomsConnected()) lines.push('👉 카드 보기·캘린더 저장: ' + ROOM_LINK_BASE + '#room=' + r.id);
+    return lines.join('\n');
+  }
+  function shareRoomText(r){
+    var txt = roomShareText(r);
+    var title = (r.kind === 'meet' ? '⚡ ' : '🚌 ') + r.title;
+    function doCopy(){
+      var ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(function(){ toast('📋 안내문을 복사했어요 · 카톡에 붙여넣기 해 주세요', 3200); }, function(){ copyFallback(); });
+          return;
+        }
+      } catch (e) {}
+      copyFallback();
+    }
+    function copyFallback(){
+      if (tryLegacyCopy(txt)) toast('📋 안내문을 복사했어요 · 카톡에 붙여넣기 해 주세요', 3200);
+      else openTextSheet(txt, false);
+    }
+    try {
+      if (navigator.share){
+        navigator.share({ title: title, text: txt }).catch(function(err){
+          if (err && err.name === 'AbortError') return;
+          doCopy();
+        });
+        return;
+      }
+    } catch (e) {}
+    doCopy();
+  }
+  function roomCardNode(r, opts){
+    opts = opts || {};
+    var isMeet = r.kind === 'meet';
+    var dd = ddayInfo(r);
+    var past = (dd.key === 'past');
+    var card = el('article', { class: 'rm-card' + (past ? ' past' : '') + (r.status === 'closed' ? ' closed' : ''), 'data-room-id': String(r.id) });
+    var top = el('div', { class: 'rm-card-top' });
+    if (dd.text) top.appendChild(el('span', { class: 'rm-badge dd-' + dd.key, text: dd.text }));
+    if (r.is_official) top.appendChild(el('span', { class: 'rm-badge official', text: '🎓 공식' }));
+    if (past) top.appendChild(el('span', { class: 'rm-badge status-past', text: '지난 일정' }));
+    else if (r.status === 'closed') top.appendChild(el('span', { class: 'rm-badge status-closed', text: '마감' }));
+    else top.appendChild(el('span', { class: 'rm-badge status-open', text: '모집중' }));
+    if (opts.preview || (!opts.inSheet && roomsState.source === 'preview' && !past)) top.appendChild(el('span', { class: 'rm-badge preview', text: '미리보기' }));
+    card.appendChild(top);
+    card.appendChild(el('h3', { class: 'rm-title', text: (isMeet ? '⚡ ' : '🚌 ') + r.title }));
+
+    var whenTxt = '📅 ' + fmtRoomDate(r.event_date);
+    if (r.gather_time) whenTxt += ' · ' + r.gather_time + ' 집결';
+    if (r.start_time) whenTxt += ' · ' + r.start_time + ' 스타트';
+    if (r.end_time) whenTxt += ' · ' + r.end_time + ' 종료';
+    card.appendChild(el('div', { class: 'rm-line rm-when', text: whenTxt }));
+
+    var placeBox = el('div', { class: 'rm-place' },
+      el('div', { class: 'rm-line rm-where', text: '📍 ' + r.place }),
+      r.address ? el('div', { class: 'rm-sub', text: r.address }) : null
+    );
+    var navQ = r.nav || r.place;
+    var course = r.course_id ? courseById(r.course_id) : null;
+    var kakaoHref = (course && course.lat != null && course.lon != null)
+      ? ('https://map.kakao.com/link/to/' + encodeURIComponent(r.nav || course.navName || course.name) + ',' + course.lat + ',' + course.lon)
+      : ('https://map.kakao.com/link/search/' + encodeURIComponent(navQ + (r.address ? ' ' + r.address : '')));
+    var naverHref = 'https://map.naver.com/p/search/' + encodeURIComponent(navQ || r.address || r.place);
+    var navRow = el('div', { class: 'rm-navrow' },
+      el('a', { class: 'rm-navbtn kakao', href: kakaoHref, target: '_blank', rel: 'noopener' }, '🧭 카카오 길찾기'),
+      el('a', { class: 'rm-navbtn naver', href: naverHref, target: '_blank', rel: 'noopener' }, '🗺️ 네이버지도')
+    );
+    if (course && course.phone) navRow.appendChild(el('a', { class: 'rm-navbtn tel', href: 'tel:' + String(course.phone).replace(/[^0-9]/g, ''), 'aria-label': '구장 전화 ' + course.phone }, '☎ 구장 전화'));
+    placeBox.appendChild(navRow);
+    card.appendChild(placeBox);
+
+    var what = [];
+    if (r.holes) what.push(r.holes + '홀' + (holeCourseLetters(r.holes) ? '(' + holeCourseLetters(r.holes) + ')' : ''));
+    if (r.format) what.push(r.format);
+    if (r.who) what.push(r.who);
+    if (r.capacity) what.push(r.capacity);
+    if (what.length) card.appendChild(el('div', { class: 'rm-line rm-what', text: '⛳ ' + what.join(' · ') }));
+    if (r.why) card.appendChild(el('div', { class: 'rm-line rm-why', text: '🎯 ' + r.why }));
+    if (r.how) card.appendChild(el('div', { class: 'rm-line rm-how', text: '📝 ' + r.how }));
+    if (r.memo) card.appendChild(el('div', { class: 'rm-line rm-memo', text: '📝 ' + r.memo }));
+    var costTxt = roomCostText(r);
+    if (costTxt) card.appendChild(el('div', { class: 'rm-line rm-cost', text: '💰 ' + costTxt }));
+    card.appendChild(el('div', { class: 'rm-line rm-car', text: '🚗 ' + roomCarpoolText(r) }));
+
+    var phoneDigits = String(r.host_phone || '').replace(/[^0-9]/g, '');
+    card.appendChild(el('div', { class: 'rm-host' },
+      el('div', { class: 'rm-line rm-hostline', text: '👤 주최: ' + [r.host_org, r.host_name].filter(function(x){ return !!x; }).join(' · ') + (phoneDigits ? ' · ☎ ' + fmtPhone(phoneDigits) : '') }),
+      phoneDigits ? el('button', { class: 'rm-copyphone', type: 'button', onclick: function(){
+          var t = fmtPhone(phoneDigits);
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText){
+              navigator.clipboard.writeText(phoneDigits).then(function(){ toast('📋 주최자 번호를 복사했어요 · ' + t, 2400); }, function(){ toast('번호를 복사하지 못했어요 · ' + t, 3000); });
+              return;
+            }
+          } catch (e) {}
+          if (tryLegacyCopy(phoneDigits)) toast('📋 주최자 번호를 복사했어요 · ' + t, 2400);
+          else toast('번호를 복사하지 못했어요 · ' + t, 3000);
+        } }, '📋 번호 복사') : null
+    ));
+
+    var smsBody = '안녕하세요, ' + (isMeet ? '번개팅' : '원정방') + ' 카드 [' + r.title + '] 보고 연락드려요. 참여 가능한지 문의드립니다.';
+    card.appendChild(el('div', { class: 'rm-acts' },
+      el('button', { class: 'rm-act cal', type: 'button', onclick: function(){ openCalendarSheet(roomEvent(r)); } }, '📅 내 캘린더에 넣기'),
+      el('button', { class: 'rm-act share', type: 'button', onclick: function(){ shareRoomText(r); } }, '📤 카톡으로 안내문 공유하기'),
+      phoneDigits ? el('a', { class: 'rm-act call', href: 'tel:' + phoneDigits }, '📞 주최자에게 전화하기') : null,
+      phoneDigits ? el('a', { class: 'rm-act sms', href: 'sms:' + phoneDigits + '?body=' + encodeURIComponent(smsBody) }, '💬 주최자에게 문자하기') : null
+    ));
+    card.appendChild(el('p', { class: 'rm-apply', text: '신청·문의: 주최자에게 ' + (phoneDigits ? '📞 전화 / 💬 문자' : '연락') }));
+
+    if (roomsState.admin && !opts.noAdmin){
+      var adminRow = el('div', { class: 'rm-adminrow' });
+      if (!past){
+        adminRow.appendChild(el('button', { class: 'rm-adminact switch', type: 'button', onclick: function(){
+            var next = (r.status === 'closed') ? 'open' : 'closed';
+            setRoomStatusApi(r.id, next, roomsState.adminPw).then(function(){
+              r.status = next;
+              if (!roomsConnected()){
+                var la = localRooms(); for (var li = 0; li < la.length; li++){ if (String(la[li].id) === String(r.id)) la[li].status = next; }
+                saveLocalRooms(la);
+              }
+              refresh(); toast(next === 'closed' ? '마감으로 바꿨어요' : '모집중으로 바꿨어요');
+            }, function(err){ toast('상태를 바꾸지 못했어요 · ' + roomErrMsg(err)); });
+          } }, r.status === 'closed' ? '🔁 모집중으로' : '🔁 마감으로'));
+      }
+      adminRow.appendChild(el('button', { class: 'rm-adminact del', id: 'roomDelBtn', type: 'button', onclick: function(){
+          openConfirm('글 삭제', '이 글을 모든 사용자 화면에서 삭제할까요?', '삭제', function(){
+            deleteRoomApi(r.id, roomsState.adminPw).then(function(){
+              roomsState.list = roomsState.list.filter(function(x){ return String(x.id) !== String(r.id); });
+              saveLocalRooms(localRooms().filter(function(x){ return String(x.id) !== String(r.id); }));
+              if (opts.onDeleted) opts.onDeleted();
+              refresh(); toast('🗑 글을 삭제했어요');
+            }, function(err){ toast('삭제하지 못했어요 · ' + roomErrMsg(err)); });
+          });
+        } }, '🗑 삭제'));
+      card.appendChild(adminRow);
+    }
+    return card;
+  }
+  function viewRooms(){
+    if (!roomsState.loaded && !roomsState.loading) loadRooms();
+    var frag = el('div', { class: 'view-rooms' });
+    frag.appendChild(el('div', { class: 'paper-head' },
+      el('button', { class: 'backbtn', type: 'button', onclick: function(){ switchTab('home'); } }, iconEl('back', 16), '홈'),
+      el('div', { class: 'paper-title', text: '🚌 원정방 · ⚡ 번개팅' })
+    ));
+    if (roomsState.admin){
+      frag.appendChild(el('div', { class: 'rm-adminbar', id: 'roomsAdminBar' },
+        el('span', { text: '🔑 관리자 모드 (재균 님)' }),
+        el('button', { class: 'rm-adminoff', type: 'button', onclick: function(){ roomsState.admin = false; roomsState.adminPw = ''; refresh(); toast('관리자 모드를 끝냈어요'); } }, '🔒 관리자 종료')
+      ));
+    }
+    frag.appendChild(el('div', { class: 'rm-tabs', role: 'tablist', 'aria-label': '원정방·번개팅 구분' },
+      el('button', { class: 'rm-tab' + (roomsState.kind !== 'meet' ? ' on' : ''), type: 'button', role: 'tab', 'data-kind': 'trip', 'aria-selected': roomsState.kind !== 'meet' ? 'true' : 'false',
+        onclick: function(){ roomsState.kind = 'trip'; roomFilterCourse = ''; refresh(); } }, '🚌 원정방(함께가요)'),
+      el('button', { class: 'rm-tab' + (roomsState.kind === 'meet' ? ' on' : ''), type: 'button', role: 'tab', 'data-kind': 'meet', 'aria-selected': roomsState.kind === 'meet' ? 'true' : 'false',
+        onclick: function(){ roomsState.kind = 'meet'; roomFilterCourse = ''; refresh(); } }, '⚡ 번개팅 방(스크린·가까운 구장)')
+    ));
+    frag.appendChild(el('div', { class: 'rm-notice', id: 'roomsNotice', role: 'note', text: '📢 ' + ROOM_NOTICE }));
+    if (!roomsConnected()){
+      frag.appendChild(el('div', { class: 'rm-status preview', id: 'roomsStatus', text: '🔧 무료 서버 연결 전 미리보기예요 · 지금 만든 카드는 이 기기에만 저장되고, 서버를 연결하면 모든 폰의 원정방에 보여요.' }));
+    } else if (roomsState.offline){
+      frag.appendChild(el('div', { class: 'rm-status offline', id: 'roomsStatus', text: '📴 오프라인 · 마지막으로 받은 목록' + (roomsState.lastLoadedAt ? (' (' + fmtDateDots(new Date(roomsState.lastLoadedAt).toISOString().slice(0, 10)) + ' 기준)') : '') }));
+    } else if (roomsState.loading){
+      frag.appendChild(el('div', { class: 'rm-status', id: 'roomsStatus', text: '🔄 원정방 목록을 불러오는 중이에요…' }));
+    }
+    frag.appendChild(el('div', { class: 'rm-tools' },
+      el('button', { class: 'btn rm-refresh', id: 'roomsRefreshBtn', type: 'button', onclick: function(){
+          roomsState.loaded = false; roomsState.loading = false; loadRooms();
+          if (!roomsConnected()) toast('미리보기 목록을 새로 불러왔어요', 1600);
+        } }, '🔄 새로고침'),
+      el('button', { class: 'btn primary rm-new', id: 'roomsNewBtn', type: 'button', onclick: function(){ openRoomForm(roomsState.kind); } }, '＋ 새 카드 만들기')
+    ));
+    if (roomFilterCourse){
+      var fc = courseById(roomFilterCourse);
+      frag.appendChild(el('div', { class: 'rm-filterchip', id: 'roomsFilterChip' },
+        el('span', { text: '📍 ' + (fc ? fc.name : roomFilterCourse) + ' 일정만' }),
+        el('button', { class: 'rm-filterx', type: 'button', 'aria-label': '구장 필터 끄기', onclick: function(){ roomFilterCourse = ''; refresh(); } }, '✕')
+      ));
+    }
+    var listBox = el('div', { class: 'rm-list', id: 'roomsList' });
+    if (roomsState.source === 'none' && !roomsState.loading){
+      listBox.appendChild(el('div', { class: 'empty-note', style: 'margin-top:10px;padding:16px' },
+        el('div', { style: 'font-weight:800;margin-bottom:4px', text: '서버에 연결하지 못했어요' }),
+        '인터넷 연결을 확인하고 🔄 새로고침을 눌러 주세요.' + (roomsState.error ? ' (' + roomsState.error + ')' : '')));
+    } else if (roomsState.loading && !roomsState.list.length){
+      listBox.appendChild(el('div', { class: 'empty-note', style: 'margin-top:10px;padding:16px' }, '목록을 불러오는 중이에요…'));
+    } else {
+      var list = (roomsState.list || []).filter(function(r){ return (r.kind || 'trip') === roomsState.kind; });
+      if (roomFilterCourse) list = list.filter(function(r){ return r.course_id === roomFilterCourse; });
+      list = sortRooms(list);
+      if (!list.length){
+        listBox.appendChild(el('div', { class: 'empty-note', style: 'margin-top:10px;padding:16px' },
+          roomsState.kind === 'meet' ? '아직 번개팅 카드가 없어요. ＋ 새 카드 만들기로 첫 카드를 올려 보세요.' : '아직 원정방 카드가 없어요. ＋ 새 카드 만들기로 첫 카드를 올려 보세요.'));
+      }
+      list.forEach(function(r){ listBox.appendChild(roomCardNode(r)); });
+    }
+    frag.appendChild(listBox);
+    frag.appendChild(el('p', { class: 'rm-safety', text: '🛡️ ' + ROOM_SAFETY }));
+    frag.appendChild(el('div', { class: 'rm-foot' },
+      el('button', { class: 'rm-adminbtn', id: 'roomsAdminBtn', type: 'button', onclick: roomsState.admin ? function(){ roomsState.admin = false; roomsState.adminPw = ''; refresh(); toast('관리자 모드를 끝냈어요'); } : openAdminSheet }, roomsState.admin ? '🔑 관리자 모드 켜짐' : '🔑 관리자')
+    ));
+    return frag;
+  }
+  function openAdminSheet(){
+    if (!roomsConnected()){
+      openConfirm('관리자 모드 (미리보기)', '무료 서버에 연결하기 전이라 비밀번호 확인 없이 이 기기에 저장한 카드만 지우거나 마감할 수 있어요.', '관리자 모드 시작', function(){
+        roomsState.admin = true; roomsState.adminPw = ''; refresh(); toast('🔑 미리보기 관리자 모드 · 이 기기의 카드만 바꿀 수 있어요');
+      });
+      return;
+    }
+    var pwInp = el('input', { class: 'inp rm-inp', id: 'adminPwInput', type: 'password', autocomplete: 'off', placeholder: '관리자 비밀번호', 'aria-label': '관리자 비밀번호' });
+    var errEl = el('p', { class: 'rm-err', id: 'adminPwErr', role: 'alert' });
+    var okBtn = el('button', { class: 'btn primary wide', id: 'adminLoginBtn', type: 'button', onclick: function(){
+        var pw = pwInp.value || '';
+        if (!pw){ errEl.textContent = '⚠️ 비밀번호를 입력해 주세요'; return; }
+        okBtn.disabled = true; errEl.textContent = '';
+        verifyAdminPw(pw).then(function(res){
+          okBtn.disabled = false;
+          if (!res.ok){ errEl.textContent = '⚠️ ' + res.msg; return; }
+          roomsState.admin = true; roomsState.adminPw = pw;
+          closeSheet(); refresh(); toast('🔑 관리자 모드 · 카드마다 🗑 삭제 버튼이 보여요');
+        });
+      } }, '확인');
+    var node = el('div', { class: 'rm-adminlogin', id: 'adminLoginSheet' },
+      el('div', { class: 'kp-head' },
+        el('div', { class: 'kp-namebox' },
+          el('div', { class: 'kp-title', text: '🔑 관리자' }),
+          el('div', { class: 'kp-sub', text: '광고·무관한 글을 삭제하려면 관리자 비밀번호를 넣어 주세요' })
+        ),
+        el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
+      ),
+      pwInp, errEl, okBtn,
+      el('p', { class: 'hint', text: '비밀번호는 앱에 저장하지 않고 이 화면에서만 씁니다. 관리자 모드를 켜면 카드마다 🗑 삭제·🔁 마감 버튼이 보여요.' })
+    );
+    openSheet(node, { center: true });
+  }
+  function saveRoomHostPref(card){
+    try { lsSet('rooms.host', JSON.stringify({ org: card.host_org || '', name: card.host_name || '', phone: fmtPhone(card.host_phone) })); } catch (e) {}
+  }
+  function roomFormError(f){
+    var title = String(f.title || '').trim();
+    if (title.length < 2 || title.length > 60) return '제목을 2~60글자로 적어 주세요';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(f.event_date || ''))) return '날짜를 골라 주세요';
+    if (!String(f.place || '').trim()) return '장소를 적어 주세요';
+    if (!String(f.host_org || '').trim()) return '주최 상호(동아리명)를 적어 주세요';
+    if (!String(f.host_name || '').trim()) return '주최자 성명을 적어 주세요';
+    var ph = String(f.host_phone || '').replace(/[^0-9]/g, '');
+    if (ph.length < 9 || ph.length > 11) return '연락처를 정확히 적어 주세요 (숫자 10~11자리)';
+    if (!f.agreed) return '공개 동의에 체크해 주세요';
+    if (String(f.how || '').length > 600) return '진행 방식은 600글자까지 적을 수 있어요';
+    if (String(f.why || '').length > 200) return '목적은 200글자까지 적을 수 있어요';
+    if (String(f.memo || '').length > 600) return '메모는 600글자까지 적을 수 있어요';
+    var holes = f.holes === 'direct' ? parseInt(f.holesDirect, 10) : parseInt(f.holes, 10);
+    if (!isFinite(holes) || holes < 9 || holes > 90) return '홀 수는 9~90 사이로 정해 주세요';
+    if (roomsConnected() && roomsState.writeMode === 'code' && !String(f.code || '').trim()) return '승인코드를 적어 주세요';
+    return '';
+  }
+  function roomFromForm(f){
+    var holes = f.holes === 'direct' ? parseInt(f.holesDirect, 10) : parseInt(f.holes, 10);
+    return {
+      kind: f.kind, status: 'open',
+      title: String(f.title || '').trim(), host_org: String(f.host_org || '').trim(), host_name: String(f.host_name || '').trim(),
+      host_phone: String(f.host_phone || '').replace(/[^0-9]/g, ''),
+      event_date: f.event_date, gather_time: f.gather_time || '', start_time: f.start_time || '', end_time: f.end_time || '',
+      place: String(f.place || '').trim(), address: String(f.address || '').trim(), course_id: f.course_id || '', nav: String(f.nav || '').trim(),
+      holes: isFinite(holes) ? holes : null,
+      format: String(f.format || '').trim(), who: String(f.who || '').trim(), capacity: String(f.capacity || '').trim(),
+      how: String(f.how || '').trim(), why: String(f.why || '').trim(),
+      cost_type: f.cost_type || 'fee', cost_text: String(f.cost_text || '').trim(), cost_note: String(f.cost_note || '').trim(),
+      carpool_ok: !!f.carpool_ok, carpool_seats: f.carpool_ok ? String(f.carpool_seats || '').trim() : '', carpool_pick: f.carpool_ok ? String(f.carpool_pick || '').trim() : '',
+      memo: String(f.memo || '').trim(), is_official: false
+    };
+  }
+  function openRoomPostedSheet(r){
+    var node = el('div', { class: 'rm-posted', id: 'roomPostedSheet' },
+      el('div', { class: 'seg-pick-title', text: '✅ ' + (r.kind === 'meet' ? '번개 카드' : '원정 카드') + '가 올라갔어요' }),
+      el('p', { class: 'seg-pick-sub', text: '카드를 목록 맨 위에 올려 두었어요. 카톡으로 안내문을 보내거나 캘린더에 넣어 보세요.' }),
+      el('div', { class: 'seg-pick-btns' },
+        el('button', { class: 'btn primary', type: 'button', onclick: function(){ closeSheet(); shareRoomText(r); } }, '📤 카톡으로 안내문 공유하기'),
+        el('button', { class: 'btn', type: 'button', onclick: function(){ openCalendarSheet(roomEvent(r)); } }, '📅 내 캘린더에 넣기'),
+        el('button', { class: 'btn ghost', type: 'button', onclick: closeSheet }, '닫기')
+      )
+    );
+    openSheet(node, { center: true });
+  }
+  function openRoomForm(kind){
+    var f = {
+      kind: (kind === 'meet') ? 'meet' : 'trip',
+      title: '', event_date: ((kind === 'meet') ? todayISO() : ''), gather_time: '', start_time: '', end_time: '',
+      place: '', address: '', course_id: '', nav: '',
+      holes: 18, holesDirect: '', format: '', who: '', capacity: '',
+      how: '', why: '', cost_type: 'fee', cost_text: '', cost_note: '',
+      carpool_ok: false, carpool_seats: '', carpool_pick: '', memo: '',
+      host_org: '', host_name: '', host_phone: '', agreed: false, code: ''
+    };
+    var host = {};
+    try { host = JSON.parse(lsGet('rooms.host') || '{}') || {}; } catch (e) {}
+    f.host_org = host.org || '';
+    f.host_name = host.name || '신재균';
+    f.host_phone = host.phone || '010-9094-7247';
+
+    function isoAdd(days){
+      var n = new Date(); n.setDate(n.getDate() + days);
+      return n.getFullYear() + '-' + icsPad(n.getMonth() + 1) + '-' + icsPad(n.getDate());
+    }
+    function weekendISO(){
+      var n = new Date(); var wd = n.getDay();
+      var add = (wd === 6 || wd === 0) ? 0 : (6 - wd);
+      n.setDate(n.getDate() + add);
+      return n.getFullYear() + '-' + icsPad(n.getMonth() + 1) + '-' + icsPad(n.getDate());
+    }
+    function scrollSheetTop(){
+      var p = document.querySelector('#sheetRoot .sheet-panel');
+      if (p) p.scrollTop = 0;
+      try { window.scrollTo(0, 0); } catch (e) {}
+    }
+    function txtInp(id, val, maxlen, ph, fld){
+      return el('input', { class: 'inp rm-inp', id: id, type: 'text', maxlength: maxlen, value: val, placeholder: ph, 'aria-label': ph, oninput: function(e){ f[fld] = e.target.value; } });
+    }
+    function taInp(id, val, maxlen, ph, fld){
+      var t = el('textarea', { class: 'rm-ta', id: id, maxlength: maxlen, rows: 2, placeholder: ph, 'aria-label': ph }, val || '');
+      t.addEventListener('input', function(){ f[fld] = t.value; });
+      return t;
+    }
+
+    var errEl = el('p', { class: 'rm-err', id: 'roomFormErr', role: 'alert' });
+    var formWrap = el('div', { class: 'rm-form-wrap', id: 'roomFormWrap' });
+    var prevWrap = el('div', { class: 'rm-preview-wrap', id: 'roomPreviewWrap', hidden: true });
+
+    /* 구분 */
+    var kindBox = el('div', { class: 'rm-chips', role: 'group', 'aria-label': '구분' });
+    function paintKind(){
+      for (var i = 0; i < kindBox.children.length; i++){
+        var b = kindBox.children[i]; var on = b.getAttribute('data-val') === f.kind;
+        b.className = 'chip-btn rm-chip' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    [{ v: 'trip', t: '🚌 원정' }, { v: 'meet', t: '⚡ 번개' }].forEach(function(o){
+      kindBox.appendChild(el('button', { class: 'chip-btn rm-chip', type: 'button', 'data-val': o.v, text: o.t, onclick: function(){ f.kind = o.v; paintKind(); } }));
+    });
+    paintKind();
+
+    /* 제목 */
+    var titleInp = txtInp('rmTitle', f.title, 60, '예: 선재도 파크골프장 봄 원정 · 오늘 오후 2시 상동 스크린 3명', 'title');
+
+    /* 날짜 · 시각 */
+    var dateInp = el('input', { class: 'inp rm-inp rm-date', id: 'rmDate', type: 'date', value: f.event_date, 'aria-label': '날짜', oninput: function(e){ f.event_date = e.target.value; paintQDate(); }, onchange: function(e){ f.event_date = e.target.value; paintQDate(); } });
+    var qDateBox = el('div', { class: 'rm-quickdate', role: 'group', 'aria-label': '날짜 빠른 선택' });
+    function qDateIso(name){ return name === '오늘' ? todayISO() : (name === '내일' ? isoAdd(1) : weekendISO()); }
+    ['오늘', '내일', '이번 주말'].forEach(function(name){
+      qDateBox.appendChild(el('button', { class: 'qbtn rm-qdate', type: 'button', 'data-qd': name, text: name, onclick: function(){ f.event_date = qDateIso(name); dateInp.value = f.event_date; paintQDate(); } }));
+    });
+    function paintQDate(){
+      for (var i = 0; i < qDateBox.children.length; i++){
+        var b = qDateBox.children[i];
+        b.className = 'qbtn rm-qdate' + (qDateIso(b.getAttribute('data-qd')) === f.event_date ? ' on' : '');
+      }
+    }
+    paintQDate();
+    var gInp = el('input', { class: 'inp rm-inp rm-time', id: 'rmGather', type: 'time', value: f.gather_time, 'aria-label': '집결 시각', oninput: function(e){ f.gather_time = e.target.value; } });
+    var sInp = el('input', { class: 'inp rm-inp rm-time', id: 'rmStart', type: 'time', value: f.start_time, 'aria-label': '시작 시각', oninput: function(e){ f.start_time = e.target.value; } });
+    var eInp = el('input', { class: 'inp rm-inp rm-time', id: 'rmEnd', type: 'time', value: f.end_time, 'aria-label': '끝 시각 (선택)', oninput: function(e){ f.end_time = e.target.value; } });
+    var timeRow = el('div', { class: 'rm-timerow' },
+      el('label', null, el('span', { class: 'rm-tlbl', text: '집결 시각' }), gInp),
+      el('label', null, el('span', { class: 'rm-tlbl', text: '시작 시각' }), sInp),
+      el('label', null, el('span', { class: 'rm-tlbl', text: '끝 시각 (선택)' }), eInp)
+    );
+
+    /* 장소 */
+    var placeInp = el('input', { class: 'inp rm-inp', id: 'rmPlace', type: 'text', maxlength: 60, value: f.place, placeholder: '예: 선재도 파크골프장 · 휘닉스스크린 파크골프', 'aria-label': '장소 이름', oninput: function(e){ f.place = e.target.value; } });
+    var addrInp = el('input', { class: 'inp rm-inp', id: 'rmAddress', type: 'text', maxlength: 120, value: f.address, placeholder: '주소 (구장을 고르면 자동으로 채워져요)', 'aria-label': '주소', oninput: function(e){ f.address = e.target.value; } });
+    var navInp = el('input', { class: 'inp rm-inp', id: 'rmNav', type: 'text', maxlength: 60, value: f.nav, placeholder: '길찾기 검색어 (예: 선재도 낚시공원)', 'aria-label': '길찾기 검색어', oninput: function(e){ f.nav = e.target.value; } });
+    var pickKind = 'near';
+    var pickTabs = el('div', { class: 'rm-chips', role: 'group', 'aria-label': '장소 고르기 종류' });
+    var pickList = el('div', { class: 'rm-picker-list', id: 'rmPickerList' });
+    var pickerBox = el('div', { class: 'rm-picker', id: 'rmPicker', hidden: true });
+    function paintPickTabs(){
+      for (var i = 0; i < pickTabs.children.length; i++){
+        var b = pickTabs.children[i]; var on = b.getAttribute('data-pk') === pickKind;
+        b.className = 'chip-btn rm-chip' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    function paintPickList(){
+      clear(pickList);
+      var arr = [];
+      if (pickKind === 'near') arr = nearbyCourses(5).map(function(o){ return o.c; });
+      else if (pickKind === 'screen') arr = COURSES.filter(function(c){ return String(c.name).indexOf('스크린') >= 0; });
+      else arr = COURSES.slice();
+      if (!arr.length){
+        pickList.appendChild(el('p', { class: 'hint', text: '목록에 있는 구장이 없어요 · 위 장소 칸에 직접 적어 주세요' }));
+        return;
+      }
+      arr.forEach(function(c){
+        pickList.appendChild(el('button', {
+          class: 'rm-pick-item' + (f.course_id === c.id ? ' on' : ''), type: 'button', 'data-course-id': c.id,
+          onclick: function(){
+            f.place = c.name; f.address = c.addr || ''; f.course_id = c.id; f.nav = c.navName || c.name;
+            placeInp.value = f.place; addrInp.value = f.address; navInp.value = f.nav;
+            pickerBox.hidden = true;
+            toast('📍 ' + c.name + ' 선택 · 주소·길찾기 검색어를 채웠어요', 2000);
+          }
+        }, el('b', { text: c.name }), el('small', { text: (c.holes ? (c.holes + '홀') : '스크린 1면') + ' · ' + (c.addr || '') })));
+      });
+    }
+    [{ k: 'near', t: '📍 가까운 구장 5곳' }, { k: 'screen', t: '🖥 스크린 매장' }, { k: 'all', t: '⛳ 전체 구장' }].forEach(function(o){
+      pickTabs.appendChild(el('button', { class: 'chip-btn rm-chip', type: 'button', 'data-pk': o.k, text: o.t, onclick: function(){ pickKind = o.k; paintPickTabs(); paintPickList(); } }));
+    });
+    paintPickTabs();
+    pickerBox.appendChild(pickTabs);
+    pickerBox.appendChild(pickList);
+    pickerBox.appendChild(el('button', { class: 'btn ghost', type: 'button', style: 'width:100%;margin-top:8px', onclick: function(){ pickerBox.hidden = true; } }, '장소 고르기 닫기'));
+
+    /* 홀 수 · 무엇을 */
+    var holesChips = el('div', { class: 'rm-chips', role: 'group', 'aria-label': '홀 수' });
+    var holesDirectInp = el('input', { class: 'inp rm-inp rm-date', id: 'rmHolesDirect', type: 'number', inputmode: 'numeric', min: '9', max: '90', value: f.holesDirect, placeholder: '홀 수 직접 입력 (9~90)', style: 'margin-top:6px', 'aria-label': '홀 수 직접 입력', oninput: function(e){ f.holesDirect = e.target.value; } });
+    holesDirectInp.hidden = true;
+    function paintHoles(){
+      for (var i = 0; i < holesChips.children.length; i++){
+        var b = holesChips.children[i]; var on = String(b.getAttribute('data-val')) === String(f.holes);
+        b.className = 'chip-btn rm-chip' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      holesDirectInp.hidden = (f.holes !== 'direct');
+    }
+    [9, 18, 27, 36, 54, 72, 'direct'].forEach(function(v){
+      holesChips.appendChild(el('button', { class: 'chip-btn rm-chip', type: 'button', 'data-val': String(v), text: v === 'direct' ? '직접' : (v + '홀'), onclick: function(){ f.holes = v; paintHoles(); } }));
+    });
+    paintHoles();
+    var fmtInp = txtInp('rmFormat', f.format, 60, '예: 3인 1조 원정 라운드 · 스크린 3인 라운드', 'format');
+    var whoInp = txtInp('rmWho', f.who, 60, '예: 클럽 회원 + 동반 · 누구나', 'who');
+    var capInp = txtInp('rmCapacity', f.capacity, 40, '예: 모집 12명 (3팀) · 3명', 'capacity');
+    var capQuick = el('div', { class: 'rm-quickdate', role: 'group', 'aria-label': '모집 인원 빠른 선택' });
+    ['1명', '2명', '3명', '상관없음'].forEach(function(t){
+      capQuick.appendChild(el('button', { class: 'qbtn', type: 'button', text: t, onclick: function(){ f.capacity = (t === '상관없음') ? '인원 상관없음' : (t + ' 모집'); capInp.value = f.capacity; } }));
+    });
+    var howTa = taInp('rmHow', f.how, 600, '예: 08:00 상가 뒤편 주차장 집결 → 식당 점심 예약 → 09:00 스타트 · 장갑·개인 채 지참', 'how');
+    var whyInp = txtInp('rmWhy', f.why, 200, '예: 3월 봄나들이 친목 원정', 'why');
+
+    /* 비용 */
+    var costChips = el('div', { class: 'rm-chips', role: 'group', 'aria-label': '비용 구분' });
+    function paintCost(){
+      for (var i = 0; i < costChips.children.length; i++){
+        var b = costChips.children[i]; var on = b.getAttribute('data-val') === f.cost_type;
+        b.className = 'chip-btn rm-chip' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    [{ v: 'fee', t: '회비' }, { v: 'per', t: '1인 예상' }, { v: 'free', t: '무료' }].forEach(function(o){
+      costChips.appendChild(el('button', { class: 'chip-btn rm-chip', type: 'button', 'data-val': o.v, text: o.t, onclick: function(){ f.cost_type = o.v; paintCost(); } }));
+    });
+    paintCost();
+    var costTextInp = txtInp('rmCostText', f.cost_text, 80, '예: 회비 1인 30,000원 (이용권·점심 포함)', 'cost_text');
+    var costNoteInp = txtInp('rmCostNote', f.cost_note, 80, '예: 교통비 별도', 'cost_note');
+
+    /* 카풀 */
+    var carChips = el('div', { class: 'rm-chips', role: 'group', 'aria-label': '카풀 가능 여부' });
+    var carSeatsInp = txtInp('rmCarSeats', f.carpool_seats, 40, '예: 4명 가능', 'carpool_seats');
+    var carPickInp = txtInp('rmCarPick', f.carpool_pick, 80, '예: 안산 고잔동 시청 앞 07:20', 'carpool_pick');
+    var carExtra = el('div', null, el('div', { class: 'rm-label', text: '카풀 가능 인원' }), carSeatsInp, el('div', { class: 'rm-label', text: '승차 위치 · 시각' }), carPickInp);
+    function paintCar(){
+      for (var i = 0; i < carChips.children.length; i++){
+        var b = carChips.children[i]; var on = (b.getAttribute('data-val') === 'yes') === !!f.carpool_ok;
+        b.className = 'chip-btn rm-chip' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      carExtra.hidden = !f.carpool_ok;
+    }
+    [{ v: 'yes', t: '가능' }, { v: 'no', t: '불가' }].forEach(function(o){
+      carChips.appendChild(el('button', { class: 'chip-btn rm-chip', type: 'button', 'data-val': o.v, text: o.t, onclick: function(){ f.carpool_ok = (o.v === 'yes'); paintCar(); } }));
+    });
+    paintCar();
+    var memoTa = taInp('rmMemo', f.memo, 600, '예: 장갑·개인 채 지참 · 우천 시 전날 18시 공지', 'memo');
+
+    /* 누가 */
+    var orgInp = txtInp('rmOrg', f.host_org, 40, '예: 스.파.클 (스마일 파크골프 클럽)', 'host_org');
+    var nameInp = txtInp('rmHostName', f.host_name, 20, '예: 신재균', 'host_name');
+    var phoneInp = el('input', { class: 'inp rm-inp', id: 'rmPhone', type: 'tel', inputmode: 'tel', maxlength: 20, value: f.host_phone, placeholder: '예: 010-9094-7247', 'aria-label': '연락처', oninput: function(e){ f.host_phone = e.target.value; } });
+    var agreeInp = el('input', { type: 'checkbox', id: 'rmAgree', onchange: function(e){ f.agreed = !!e.target.checked; } });
+    agreeInp.checked = !!f.agreed;
+    var codeWrap = null;
+    if (roomsConnected() && roomsState.writeMode === 'code'){
+      codeWrap = el('div', null,
+        el('div', { class: 'rm-label', text: '승인코드 (지금은 승인코드를 아는 분만 올릴 수 있어요)' }),
+        el('input', { class: 'inp rm-inp', id: 'rmCode', type: 'password', autocomplete: 'off', placeholder: '승인코드', 'aria-label': '승인코드', oninput: function(e){ f.code = e.target.value; } })
+      );
+    }
+
+    function renderRoomPreview(card){
+      clear(prevWrap);
+      var r = normalizeRoom(card); r.id = null;
+      prevWrap.appendChild(el('p', { class: 'rm-preview-note', text: '아래는 다른 분들에게 보여질 카드 모습이에요. 확인 후 [올리기]를 눌러 주세요.' }));
+      prevWrap.appendChild(roomCardNode(r, { noAdmin: true, preview: true }));
+      var postErr = el('p', { class: 'rm-err', role: 'alert' });
+      var postBtn = el('button', { class: 'btn primary', id: 'roomPostBtn', type: 'button', onclick: function(){
+          if (postBtn.disabled) return;
+          postBtn.disabled = true; postErr.textContent = '';
+          var payload = roomFromForm(f);
+          saveRoomHostPref(payload);
+          if (roomsConnected()){
+            createRoomApi(payload, f.code).then(function(created){
+              var r2 = normalizeRoom(created || payload);
+              roomsState.kind = r2.kind;
+              roomsState.loaded = false;
+              closeSheet();
+              loadRooms();
+              toast(r2.kind === 'meet' ? '⚡ 번개 카드가 올라갔어요' : '🚌 원정 카드가 올라갔어요', 2400);
+              setTimeout(function(){ openRoomPostedSheet(r2); }, 350);
+            }, function(err){
+              postBtn.disabled = false;
+              postErr.textContent = '⚠️ ' + roomErrMsg(err);
+            });
+          } else {
+            var local = localRooms();
+            payload.id = 'local-' + Date.now();
+            local.unshift(payload);
+            saveLocalRooms(local);
+            roomsState.list = previewRooms();
+            roomsState.kind = payload.kind;
+            roomsState.loaded = true; roomsState.source = 'preview';
+            closeSheet();
+            refresh();
+            window.scrollTo(0, 0);
+            toast((payload.kind === 'meet' ? '⚡ 번개 카드가 올라갔어요' : '🚌 원정 카드가 올라갔어요') + ' · 미리보기라 이 기기에만 저장돼요', 3200);
+            setTimeout(function(){ openRoomPostedSheet(payload); }, 350);
+          }
+        } }, '✅ 올리기');
+      prevWrap.appendChild(el('div', { class: 'rm-postbtns' },
+        postErr, postBtn,
+        el('button', { class: 'btn', type: 'button', onclick: function(){ prevWrap.hidden = true; formWrap.hidden = false; scrollSheetTop(); } }, '✏️ 고치기'),
+        el('button', { class: 'btn ghost', type: 'button', onclick: closeSheet }, '닫기')
+      ));
+    }
+    var previewBtn = el('button', { class: 'btn primary', id: 'roomPreviewBtn', type: 'button', onclick: function(){
+        errEl.textContent = '';
+        var msg = roomFormError(f);
+        if (msg){ errEl.textContent = '⚠️ ' + msg; return; }
+        renderRoomPreview(roomFromForm(f));
+        formWrap.hidden = true; prevWrap.hidden = false;
+        scrollSheetTop();
+      } }, '👀 미리보기');
+
+    /* 폼 조립 */
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '구분' }));
+    formWrap.appendChild(kindBox);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '제목 (필수 · 2~60글자)' }));
+    formWrap.appendChild(titleInp);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '날짜 (필수)' }));
+    formWrap.appendChild(dateInp);
+    formWrap.appendChild(qDateBox);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '시각 (집결·시작은 필수 아님 · 끝 시각은 선택)' }));
+    formWrap.appendChild(timeRow);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '장소 이름 (필수)' }));
+    formWrap.appendChild(placeInp);
+    formWrap.appendChild(el('button', { class: 'btn wide', id: 'rmPickOpenBtn', type: 'button', style: 'width:100%;margin-top:6px', onclick: function(){ pickerBox.hidden = !pickerBox.hidden; if (!pickerBox.hidden) paintPickList(); } }, '📍 구장 목록에서 고르기 (가까운 구장 · 스크린 매장)'));
+    formWrap.appendChild(pickerBox);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '주소' }));
+    formWrap.appendChild(addrInp);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '길찾기 검색어 (내비)' }));
+    formWrap.appendChild(navInp);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '홀 수' }));
+    formWrap.appendChild(holesChips);
+    formWrap.appendChild(holesDirectInp);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '모임 성격 · 원정팀 정보 (무엇을)' }));
+    formWrap.appendChild(fmtInp);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '모집 대상' }));
+    formWrap.appendChild(whoInp);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '모집 인원' }));
+    formWrap.appendChild(capInp);
+    formWrap.appendChild(capQuick);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '진행 순서 · 집결 장소 · 준비물 (어떻게)' }));
+    formWrap.appendChild(howTa);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '모임 목적 (왜)' }));
+    formWrap.appendChild(whyInp);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '비용 구분' }));
+    formWrap.appendChild(costChips);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '비용 한 줄' }));
+    formWrap.appendChild(costTextInp);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '포함 · 별도 내역' }));
+    formWrap.appendChild(costNoteInp);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '카풀 (이동)' }));
+    formWrap.appendChild(carChips);
+    formWrap.appendChild(carExtra);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '메모 (준비물 · 유의사항)' }));
+    formWrap.appendChild(memoTa);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '주최 상호 (동아리명) (필수 · 누가)' }));
+    formWrap.appendChild(orgInp);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '주최자 성명 (필수)' }));
+    formWrap.appendChild(nameInp);
+    formWrap.appendChild(el('div', { class: 'rm-label', text: '연락처 (필수 · 숫자만 저장돼요)' }));
+    formWrap.appendChild(phoneInp);
+    formWrap.appendChild(el('label', { class: 'rm-consent', for: 'rmAgree' }, agreeInp, el('span', { text: ROOM_CONSENT })));
+    if (codeWrap) formWrap.appendChild(codeWrap);
+    formWrap.appendChild(errEl);
+    formWrap.appendChild(el('div', { class: 'rm-formbtns' }, previewBtn,
+      el('button', { class: 'btn ghost', type: 'button', onclick: closeSheet }, '닫기')));
+
+    var node = el('div', { class: 'rm-form', id: 'roomForm' },
+      el('div', { class: 'kp-head' },
+        el('div', { class: 'kp-namebox' },
+          el('div', { class: 'kp-title', text: '＋ 새 카드 만들기' }),
+          el('div', { class: 'kp-sub', text: '6하원칙(언제·어디서·누가·무엇을·어떻게·왜)대로 적으면 카톡 안내문과 캘린더 파일이 자동으로 만들어져요' })
+        ),
+        el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
+      ),
+      el('div', { class: 'rm-notice', id: 'roomFormNotice', role: 'note', text: '📢 ' + ROOM_NOTICE }),
+      formWrap,
+      prevWrap
+    );
+    openSheet(node);
+  }
+  function openRoomFromHash(){
+    var m = /[#&]room=([^&]+)/.exec(String(location.hash || ''));
+    if (!m) return;
+    var id = decodeURIComponent(m[1]);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    function show(found){
+      var r = found || null;
+      if (!r){
+        var list = roomsState.list || [];
+        for (var i = 0; i < list.length; i++){ if (String(list[i].id) === String(id)){ r = list[i]; break; } }
+      }
+      if (!r){ toast('카드를 찾을 수 없어요 · 이미 지워졌거나 목록에서 내려갔어요', 3400); return; }
+      roomsState.kind = r.kind || 'trip';
+      roomsState.loaded = false; roomsState.loading = false;
+      S.tab = 'rooms'; ssSet('ui.tab', 'rooms');
+      render();
+      var node = el('div', { class: 'rm-detail', id: 'roomDetailSheet' },
+        el('div', { class: 'kp-head' },
+          el('div', { class: 'kp-namebox' },
+            el('div', { class: 'kp-title', text: '공유받은 카드' }),
+            el('div', { class: 'kp-sub', text: '모임 전에 주최자에게 전화로 한 번 확인해 주세요' })
+          ),
+          el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
+        ),
+        roomCardNode(r, { inSheet: true })
+      );
+      openSheet(node);
+    }
+    if (!roomsConnected()){
+      roomsState.list = previewRooms(); roomsState.source = 'preview'; roomsState.loaded = true;
+      show(); return;
+    }
+    roomsHttp('/rest/v1/rooms?select=*&id=eq.' + encodeURIComponent(id) + '&limit=1').then(function(rows){
+      show(rows && rows.length ? normalizeRoom(rows[0]) : null);
+    }, function(){
+      var c = readRoomsCache();
+      roomsState.list = c ? c.rooms : (roomsState.list || []);
+      show(null);
+    });
+  }
+  if (typeof window !== 'undefined' && window.addEventListener){
+    window.addEventListener('hashchange', function(){ openRoomFromHash(); });   /* 앱이 열린 채 #room= 링크로 이동한 경우 */
+  }
+  /* v55(V5·U2): 조가 많을 때 빠른 이동 — 큰 버튼 그리드 */
+  function openGroupListSheet(){
+    var grid = el('div', { class: 'glist-grid', id: 'groupListGrid' });
+    for (var g = 1; g <= S.groupCount; g++){
+      (function(gn){
+        var cnt = groupPhotoCount(gn);
+        var on = gn === S.activeGroup;
+        grid.appendChild(el('button', {
+          class: 'glist-item' + (on ? ' on' : ''), type: 'button', 'data-group': String(gn),
+          'aria-label': groupLabel(gn) + ' ' + groupPlayers(gn).length + '명' + (cnt ? ' 사진 ' + cnt + '장' : ''),
+          onclick: function(){ closeSheet(); setActiveGroup(gn); refresh(); }
+        },
+          el('span', null, (cnt ? '✓ ' : '') + groupLabel(gn)),
+          el('small', { text: groupPlayers(gn).length + '명' + (cnt ? ' · 사진 ' + cnt : '') })
+        ));
+      })(g);
+    }
+    var node = el('div', { class: 'glist-sheet', id: 'groupListSheet' },
+      el('div', { class: 'kp-head' },
+        el('div', { class: 'kp-namebox' },
+          el('div', { class: 'kp-title', text: '📋 조 목록' }),
+          el('div', { class: 'kp-sub', text: '전체 ' + S.groupCount + '개 조 · 보고 싶은 조를 누르면 그 조로 바로 가요' })
+        ),
+        el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
+      ),
+      grid
+    );
+    openSheet(node);
+  }
+
   /* ================= init ================= */
   function bindInputs(){
     bindApplyForm();
@@ -6174,6 +7904,15 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
     renderPartners();
     renderFeedback();
     render();
+    /* v55: #room=<id> 공유 링크로 들어오면 그 카드를 열어 준다 */
+    openRoomFromHash();
+    /* v55: 원정방 목록을 미리 받아 둔다 (구장 상세의 '이 구장 원정 일정' 링크·오프라인 대비) */
+    if (roomsConnected()) setTimeout(function(){ loadRooms({ silent: true }); }, 700);
+    /* v55(V2): 알람 기본값 안내 — 첫 실행 한 번만 */
+    if (!lsGet('cfg.alertMode') && !lsGet('cfg.alertHint')){
+      lsSet('cfg.alertHint', '1');
+      setTimeout(function(){ toast('🔔 알람 기본값은 소리예요 · 🔔 알람 버튼을 눌러 소리·진동·무음·끄기로 바꿀 수 있어요', 4200); }, 2600);
+    }
   }
 
   boot();
