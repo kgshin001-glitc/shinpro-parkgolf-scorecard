@@ -6882,6 +6882,7 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
   var LOCAL_ROOMS_KEY = 'rooms.local';
 
   function roomsConnected(){ return !!(ROOMS_API.url && ROOMS_API.anon && typeof fetch === 'function'); }
+  function isMiniApp(){ return !document.getElementById('fileCamera'); }   /* 피클 미니앱 화면(카메라 입력 없음) — sms: 링크가 안 열려 문자 문구를 보여 준다 */
   function fmtPhone(v){
     var d = String(v == null ? '' : v).replace(/[^0-9]/g, '');
     if (d.length === 11 && d.slice(0, 2) === '02') return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6);
@@ -7284,7 +7285,9 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
       el('button', { class: 'rm-act cal', type: 'button', onclick: function(){ openCalendarSheet(roomEvent(r)); } }, '📅 내 캘린더에 넣기'),
       el('button', { class: 'rm-act share', type: 'button', onclick: function(){ shareRoomText(r); } }, '📤 카톡으로 안내문 공유하기'),
       phoneDigits ? el('a', { class: 'rm-act call', href: 'tel:' + phoneDigits }, '📞 주최자에게 전화하기') : null,
-      phoneDigits ? el('a', { class: 'rm-act sms', href: 'sms:' + phoneDigits + '?body=' + encodeURIComponent(smsBody) }, '💬 주최자에게 문자하기') : null
+      phoneDigits ? (isMiniApp()
+        ? el('button', { class: 'rm-act sms', type: 'button', onclick: function(){ openTextSheet('문자 받을 번호: ' + fmtPhone(phoneDigits) + '\n\n' + smsBody, false); } }, '💬 주최자에게 문자하기')
+        : el('a', { class: 'rm-act sms', href: 'sms:' + phoneDigits + '?body=' + encodeURIComponent(smsBody) }, '💬 주최자에게 문자하기')) : null
     ));
     card.appendChild(el('p', { class: 'rm-apply', text: '신청·문의: 주최자에게 ' + (phoneDigits ? '📞 전화 / 💬 문자' : '연락') }));
 
