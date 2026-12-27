@@ -74,6 +74,7 @@ img.brand-mark{display:block;object-fit:cover;padding:0}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .chips.two{grid-template-columns:repeat(2,1fr)}
 .chips.two .chip-btn{font-size:18px;padding:0 4px}
+.chips.two.repeat-par .chip-btn{font-size:17px;letter-spacing:-.2px;padding:0 2px}
 .stepper{display:flex;align-items:center;gap:10px}
 .stepbtn{flex:0 0 56px;height:56px;border-radius:16px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-size:29px;font-weight:600;line-height:1;display:grid;place-items:center;-webkit-user-select:none;user-select:none}
 .stepbtn:active{transform:scale(.96)}
@@ -1453,12 +1454,58 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
     var cs = ca === cb ? (ca + '코스') : (ca + '·' + cb + '코스');
     return holeCode(a) + ' ~ ' + holeCode(b) + ' (' + cs + ')';
   }
-  /* 9홀 코스를 여러 바퀴 돌 때(예: 9홀×4 = 36홀) 파를 9홀 단위로 똑같이 맞춤 */
-  function setRepeatPar(on){
-    S.repeatPar = !!on;
-    lsSet(LS.repeatPar, S.repeatPar ? '1' : '0');
-    refresh();
-    toast(S.repeatPar ? '9홀마다 파를 똑같이 맞춰요' : '홀마다 파를 따로 적어요');
+  /* v58: 파 반복 단위 — '9' 9홀마다 · '18' 18홀마다 · '36' 36홀마다 · 'none' 홀마다 따로.
+     예전 저장값('1' = 9홀마다, '0' = 홀마다 따로)과 호환한다. */
+  function normRepeatPar(v){
+    if (v === '18' || v === 18) return '18';
+    if (v === '36' || v === 36) return '36';
+    if (v === false || v === '0' || v === 'false' || v === 0 || v === 'none' || v === '') return 'none';
+    return '9';   /* true · '1' · '9' · 그 밖 = 예전 기본값(9홀마다) */
+  }
+  function repeatSpan(mode){
+    var m = normRepeatPar(mode === undefined ? S.repeatPar : mode);
+    return m === 'none' ? 0 : parseInt(m, 10);
+  }
+  /* 지금 설정에서 h 홀의 실제 파(반복 단위를 바꾸기 전 값) */
+  function curParFor(h){
+    if (S.pars[h]) return S.pars[h];
+    var span = repeatSpan();
+    if (span){
+      var base = ((h - 1) % span) + 1;
+      if (S.pars[base]) return S.pars[base];
+    }
+    return defaultPar(h);
+  }
+  function repeatParHint(mode){
+    mode = normRepeatPar(mode);
+    if (mode === '18') return '18홀(A·B코스)을 여러 바퀴 도실 때(예: 36홀, 54홀, 72홀), A1~B9에서 정한 파가 C·D, E·F, G·H코스에 그대로 들어갑니다.';
+    if (mode === '36') return '36홀(A~D코스)을 두 바퀴(72홀) 도실 때, A1~D9에서 정한 파가 E~H코스에도 그대로 들어갑니다.';
+    if (mode === 'none') return '모든 홀의 파를 각각 다르게 정해요. 예: A1은 파3, B1은 파4처럼 홀마다 파를 따로 정합니다.';
+    return '9홀 코스를 여러 바퀴 도실 때(예: 36홀, 54홀, 72홀), A1~A9에서 정한 파가 B·C·D 등 뒤 코스에도 그대로 들어갑니다.';
+  }
+  /* v58: 반복 단위를 고르면 지금 파를 앞 9·18·36홀 기준으로 모든 홀에 즉시 복사한다.
+     이후 파를 바꾸면 같은 idx % 단위의 홀에 함께 반영된다. */
+  function setRepeatPar(mode){
+    mode = normRepeatPar(mode);
+    var span = mode === 'none' ? 0 : parseInt(mode, 10);
+    if (span){
+      var base = {}, k, hh;
+      for (k = 1; k <= span; k++) base[k] = curParFor(k);
+      S.repeatPar = mode;
+      lsSet(LS.repeatPar, mode);
+      for (hh = 1; hh <= MAX_HOLES; hh++){
+        var p = base[((hh - 1) % span) + 1];
+        S.pars[hh] = p;
+        lsSet(LS.par(hh), p);
+      }
+      refresh();
+      toast(span + '홀마다 파를 똑같이 맞췄어요');
+    } else {
+      S.repeatPar = 'none';
+      lsSet(LS.repeatPar, 'none');
+      refresh();
+      toast('홀마다 파를 따로 적어요');
+    }
   }
   var LS = {
     started: 'round.started',
@@ -3015,7 +3062,7 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
     names: DEFAULT_NAMES.slice(),
     years: ['', '', '', ''],
     pars: {},
-    repeatPar: true,
+    repeatPar: '9',               /* v58: '9' · '18' · '36' · 'none' */
     scores: {},
     groups: {},
     groupCount: 1,
@@ -3051,7 +3098,8 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
       var y = lsGet(LS.year(i));
       if (y && /^\d{4}$/.test(y)) S.years[i - 1] = y;
     }
-    if (lsGet(LS.repeatPar) === '0') S.repeatPar = false;
+    var rp = lsGet(LS.repeatPar);   /* v58: '1' → '9', '0' → 'none' · 저장값 없으면 9홀마다 */
+    S.repeatPar = rp === null ? '9' : normRepeatPar(rp);
     for (h = 1; h <= MAX_HOLES; h++){
       var p = parseInt(lsGet(LS.par(h)), 10);
       if (p >= 2 && p <= 8) S.pars[h] = p;
@@ -3142,8 +3190,9 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
   }
   function getPar(h){
     if (S.pars[h]) return S.pars[h];
-    if (S.repeatPar){
-      var base = ((h - 1) % 9) + 1;
+    var span = repeatSpan();                 /* v58: 9 · 18 · 36 홀 단위 */
+    if (span){
+      var base = ((h - 1) % span) + 1;
       if (S.pars[base]) return S.pars[base];
     }
     return defaultPar(h);
@@ -3762,14 +3811,15 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
   }
   function setPar(h, p){
     leaveDemo();
-    if (S.repeatPar){
+    var span = repeatSpan();                 /* v58: 9 · 18 · 36 홀 단위 — 같은 idx % 단위 홀에 함께 반영 */
+    if (span){
       for (var hh = 1; hh <= MAX_HOLES; hh++){
-        if (((hh - 1) % 9) === ((h - 1) % 9)){
+        if (((hh - 1) % span) === ((h - 1) % span)){
           S.pars[hh] = p;
           lsSet(LS.par(hh), p);
         }
       }
-      toast(holeCode(h) + ' 홀 파를 9홀마다 똑같이 맞췄어요');
+      toast(holeCode(h) + ' 홀 파를 ' + span + '홀마다 똑같이 맞췄어요');
     } else {
       S.pars[h] = p;
       lsSet(LS.par(h), p);
@@ -5859,19 +5909,20 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
       }))
     ));
 
-    setup.appendChild(el('div', { class: 'field' },
-      el('label', { class: 'field-label', text: '같은 9홀을 여러 바퀴 도시나요?' }),
-      el('div', { class: 'chips two' },
-        el('button', {
-          class: 'chip-btn' + (S.repeatPar ? ' on' : ''), type: 'button', text: '9홀마다 파 똑같이',
-          onclick: function(){ setRepeatPar(true); }
-        }),
-        el('button', {
-          class: 'chip-btn' + (S.repeatPar ? '' : ' on'), type: 'button', text: '홀마다 따로',
-          onclick: function(){ setRepeatPar(false); }
+    /* v58: 같은 코스를 여러 바퀴 돌 때 파를 똑같이 맞출 단위 — 9홀 · 18홀 · 36홀 · 홀마다 따로 (2×2) */
+    var rpMode = normRepeatPar(S.repeatPar);
+    setup.appendChild(el('div', { class: 'field', id: 'repeatParField' },
+      el('label', { class: 'field-label', text: '같은 코스를 여러 바퀴 도시나요?' }),
+      el('div', { class: 'chips two repeat-par' },
+        [['9', '9홀마다 파 똑같이'], ['18', '18홀마다 파 똑같이'], ['36', '36홀마다 파 똑같이'], ['none', '홀마다 따로']].map(function(it){
+          return el('button', {
+            class: 'chip-btn' + (rpMode === it[0] ? ' on' : ''), type: 'button', 'data-repeat-mode': it[0],
+            'aria-pressed': rpMode === it[0] ? 'true' : 'false', text: it[1],
+            onclick: function(){ setRepeatPar(it[0]); }
+          });
         })
       ),
-      el('p', { class: 'hint', text: '예를 들어 9홀 코스를 네 바퀴(36홀), 일곱 바퀴(63홀), 여덟 바퀴(72홀) 도시면, A1 홀에서 정한 파가 B1·C1·D1 홀에도 그대로 들어가요.' })
+      el('p', { class: 'hint', id: 'repeatParHint', text: repeatParHint(rpMode) })
     ));
 
     setup.appendChild(el('div', { class: 'field' },
