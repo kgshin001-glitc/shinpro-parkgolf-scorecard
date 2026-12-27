@@ -993,6 +993,29 @@ table.ed-sess td.no small{display:block;margin-top:1px;font-size:14px;font-weigh
 .home-bar.compact .home-chips-wrap{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
 .home-bar.compact .home-chips-wrap[hidden]{display:none}
 .home-bar.compact .home-chips{margin-top:0}
+/* ---------- v59: 내 거주지 → 지역 규정·구장·⛳ 게임하기 시트 · 📍 내 위치로 구장 찾기 ---------- */
+.home-locate-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;min-height:56px;margin-top:8px;padding:7px 12px;border-radius:14px;border:1.5px solid var(--grass);background:var(--card-2);color:var(--text);font-family:inherit;line-height:1.25;text-align:center}
+.home-locate-btn:active{transform:scale(.99);background:var(--card-3)}
+.home-locate-btn .hl-main{font-size:17.5px;font-weight:900;color:var(--text)}
+.home-locate-btn .hl-sub{font-size:13.5px;font-weight:700;color:var(--muted);word-break:keep-all}
+@media (prefers-color-scheme:dark){ .home-locate-btn{border-color:var(--grass-2)} }
+.home-guide{margin-top:10px;padding:11px 12px;border-radius:15px;border:1.5px solid var(--grass);background:rgba(47,122,60,.10)}
+@media (prefers-color-scheme:dark){ .home-guide{background:rgba(63,145,73,.16);border-color:var(--grass-2)} }
+.home-guide .hg-head{font-family:Jua,Pretendard,sans-serif;font-size:18px;line-height:1.3;color:var(--text)}
+.home-guide .hg-list{margin:6px 0 0;padding-left:19px;font-size:15px;line-height:1.48;color:var(--text);word-break:keep-all}
+.home-guide .hg-list li + li{margin-top:5px}
+.home-guide .hg-foot{margin-top:6px;font-size:13px;line-height:1.4;color:var(--muted);word-break:keep-all}
+.home-guide.note{border-color:var(--line-2);background:var(--card-2);font-size:15px;line-height:1.48;color:var(--text);word-break:keep-all}
+.home-course-sheet .hcs-count{font-size:15px;font-weight:700;color:var(--muted);margin-top:9px;padding:0 2px}
+.home-course-sheet .hcs-hint{margin-top:6px;padding:7px 10px;border-radius:11px;border:1.5px dashed var(--line-2);background:var(--card-2);font-size:14.5px;line-height:1.42;color:var(--muted);word-break:keep-all}
+.home-course-card .hc-dist{display:inline-flex;align-items:center;margin-top:5px;padding:3px 9px;border-radius:99px;background:var(--deep);color:var(--gold-2);font-size:14.5px;font-weight:800;line-height:1.3}
+.home-course-card .hc-hours{margin-top:4px;font-size:14.5px;line-height:1.42;color:var(--muted);word-break:keep-all}
+.hc-actions,.course-card-actions{display:flex;gap:7px;margin-top:9px}
+.hc-actions .btn,.course-card-actions .btn{min-height:50px;padding:0 8px;font-size:16.5px;line-height:1.2;white-space:nowrap}
+.hc-play-btn,.course-play-btn{flex:1 1 auto;min-width:0;font-weight:900}
+.hc-detail-btn,.course-card-actions .course-detail-btn{flex:0 0 auto;width:auto;margin-top:0;padding:0 13px;font-size:15.5px}
+.home-course-sheet .hcs-foot{margin:10px 2px 0;font-size:13.5px;line-height:1.45;color:var(--muted);word-break:keep-all}
+.home-course-sheet .hcs-more{width:100%;margin-top:9px}
 /* 4) 기록 화면: 현장 도구 바 · 숫자판 열림 시 토스트 상단 */
 .fieldtools{display:flex;gap:6px;margin:0 0 8px}
 .ft-btn{flex:1 1 0;min-width:0;min-height:46px;padding:4px 3px;border-radius:13px;border:1.5px solid var(--line-2);background:var(--card);color:var(--text);font-family:inherit;font-size:clamp(12.5px,3.6vw,14.5px);font-weight:800;line-height:1.15;display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;letter-spacing:-.4px}
@@ -1933,6 +1956,261 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
     if (r.all) return r.all;
     return (r.city && r.city === region) ? r.in : r.out;
   }
+  /* ================= v59: 홈 내 거주지 → 지역 규정·구장·⛳ 게임하기 시트 · 📍 내 위치로 구장 찾기 ================= */
+  var HOME_REGION_COURSES = {
+    ansan: ['ansan', 'daebudo'],
+    siheung: ['siheung'],
+    bucheon: ['bucheon'],
+    hwaseong: ['hwaseong'],
+    incheon: ['incheon']
+  };
+  /* 지역별 관내 이용 규정 요약 — HOME_JUDGE·COURSES(2026-12-24 조사)에 확인된 사실만 적는다(없는 규정 지어내지 않음) */
+  var HOME_REGION_GUIDE = {
+    ansan: {
+      lines: [
+        '신길공원(18홀): 안산도시공사 통합대관 온라인 추첨 · 관내 1차 매월 1일 10:00~3일 23:59 · 2차 8일 10:00~10일 23:59 · 잔여석 14일 10:00~',
+        '관내 1팀(최대 4인) 1,000원 / 관외는 2차 추첨부터 팀당 2,000원 · 장비 대여 1,000원',
+        '신길공원 운영 4~12월(동절기 휴장) · 매월 첫째 주 화요일 휴장 · 1부 08:00~11:00 / 2부 11:15~14:15 / 3부 14:30~17:30',
+        '안산시 파크골프협회 등록 회원은 회원의 날(월·목·토) 제한 없이 이용',
+        '능안운동장(9홀)은 안산시 관내 장애인 전용 · 대부도파크골프리조트는 거주지 제한 없는 민간 유료(1인 15,000원) · 선재도는 식당 점심 예약 시 이용권 제공'
+      ]
+    },
+    siheung: {
+      lines: [
+        '희망공원(18홀): 관내 평일 3,000원·주말 4,000원 / 관외 평일 4,500원·주말 6,000원 · 만 19세 이상 · 카드결제만',
+        '희망공원은 시흥도시공사 통합예약(sportsapp.shsi.or.kr) 회원가입 후 회차별 현장 선착순(부별 80명)',
+        '장현(9홀)·다니(9홀)·은계(9홀): 무료 · 사전 예약 없이 현장 이용 · 골프채 대여 없음 · 관외 이용 조건은 031-310-3159 전화 확인 권장',
+        '네 곳 모두 매주 월요일 휴장 · 희망공원 평일 08:00~21:30 / 주말·공휴일 08:00~18:00 · 장현 06:00~18:00 · 다니·은계 09:00~18:00 (폭염특보 시 12:00~16:00 미운영)'
+      ]
+    },
+    bucheon: {
+      lines: [
+        '상동(18홀)·까치울정수장(9홀)·남부수자원생태공원(9홀): 무료 · 현장 이용으로 안내 (부천시 공공서비스예약에 파크골프 전용 예약 항목 미확인)',
+        '상동은 부천시파크골프협회 등록·클럽 가입 회원 중심 이용으로 보도 · 공식 출입 자격 미확인 → 부천시 체육진흥과 032-625-2504 전화 확인 권장',
+        '부천종합운동장(9홀)은 장애인 전용으로 보도 · 일반 개인 이용 가능 여부 확인 필요',
+        '운영시간·휴장일 공식 공지 미확인 (민간 집계: 상동 9~6월 07:30~16:30 / 7~8월 06:30~20:00, 까치울 10:00~17:00, 남부수자원 오전 07:00~12:00 · 상동·까치울 월요일, 남부수자원 일요일 휴무)'
+      ]
+    },
+    hwaseong: {
+      lines: [
+        '화성시 체육시설 조례: 1인 9홀 평일 3,000원 / 공휴일·토요일 4,000원 · 65세 이상·장애인·국가유공자·기초수급자 50% 감면 (카드결제만, 비공식)',
+        '동탄2수질복원센터(18홀): 화성시민 현장 선착순 · 관외는 전화 예약(이용 전날 15:00~18:00, 하루 40명) 안내(비공식) · 매주 월요일 휴장(비공식) · 봄 잔디 생육 휴장 사례(2026년 3/2~4/30)',
+        '향남오음공원(9홀): 예약 방법·운영시간·요금(관내 2,000원 안내 상충) 031-8059-5983 전화 확인 권장',
+        '봉담다목적체육관 스크린(실내 1면): 화성특례시 통합예약시스템 온라인 예약(유료, 금액 미확인)'
+      ]
+    },
+    incheon: {
+      lines: [
+        '인천시설공단·인천시체육회 구장: 1회 2시간 2,200원 (65세 이상·장애인·국가유공자 등 50% 감면 1,100원) · 장비 대여 1,100원',
+        '온라인 예약은 인천시민만 · 2부~ 현장 접수는 지역 제한 없이 가능(정원 제한) · 대부분 매주 월요일 14:00에 그 주 화~일 이용분 오픈 (송도달빛공원은 당일 07:00 오픈 안내)',
+        '송도달빛공원(18홀)·청라(18홀)·영종 미단시티(18홀)·계양(18홀)·장수(18홀)·아시아드(36홀)·선학(9홀)·남동(9홀)·승기천(9홀)',
+        '매주 월요일 휴장 · 송도달빛공원·선학·승기천은 동절기 휴장(승기천 12~2월, 선학 2027-04-01 재개 예정) · 남동은 1~3월 휴장 가능 · 승기천은 연수구민 온라인 2,000원 / 그 외 현장 3,000원 · 장수는 장애인 체육인 대상 시설(확인 필요)'
+      ]
+    }
+  };
+  function homeRegionCourses(regionId){
+    var want = HOME_REGION_COURSES[regionId];
+    if (!want) return [];
+    return COURSES.filter(function(c){ return c.lat != null && c.lon != null && want.indexOf(c.region) >= 0; });
+  }
+  function fmtDistKm(d){
+    if (d == null || !isFinite(d)) return '';
+    if (d < 1) return '약 ' + Math.max(10, Math.round(d * 100) * 10) + 'm';
+    if (d < 10) return '약 ' + d.toFixed(1) + 'km';
+    return '약 ' + Math.round(d) + 'km';
+  }
+  function shortCourseHours(c){
+    var t = fmtUnknown(c && c.hours);
+    if (!t) return UNKNOWN_TEXT;
+    if (t.length <= 62) return t;
+    var cut = -1;
+    for (var i = 0; i < t.length; i++){
+      var ch = t.charAt(i);
+      if ((ch === '.' || ch === '。') && i >= 12){ cut = i; break; }
+    }
+    if (cut > 0 && cut + 1 <= 70) return t.slice(0, cut + 1);
+    return t.slice(0, 60).replace(/\s+\S*$/, '') + '…';
+  }
+  function coursesByDistance(base){
+    return COURSES.filter(function(c){ return c.lat != null && c.lon != null; }).map(function(c){
+      return { c: c, d: geoDist(base, [c.lat, c.lon]) };
+    }).sort(function(a, b){ return a.d - b.d; });
+  }
+  var homeGpsBusy = false;
+  function findNearbyByGps(){
+    if (homeGpsBusy) return;
+    var hr = getHomeRegion();
+    var baseRegion = (hr && hr !== 'other') ? hr : 'bucheon';
+    function fallbackMsg(reason){
+      var baseName = homeRegionLabel(baseRegion);
+      var picked = !!(hr && hr !== 'other');
+      var tail = picked ? '' : ' · 홈에서 내 거주지를 고르면 그 지역 기준으로 바뀝니다';
+      if (reason === 'denied') return '위치 권한이 꺼져 있어 ' + (picked ? '선택한 거주지' : '기본 지역') + '(' + baseName + ') 기준으로 보여드려요' + tail;
+      if (reason === 'unsupported') return '이 브라우저에서는 위치 기능을 쓸 수 없어 ' + (picked ? '선택한 거주지' : '기본 지역') + '(' + baseName + ') 기준으로 보여드려요' + tail;
+      return '현재 위치를 가져오지 못해 ' + (picked ? '선택한 거주지' : '기본 지역') + '(' + baseName + ') 기준으로 보여드려요' + tail;
+    }
+    var geo = null;
+    try { geo = (typeof navigator !== 'undefined' && navigator.geolocation) ? navigator.geolocation : null; } catch (e) { geo = null; }
+    if (!geo || typeof geo.getCurrentPosition !== 'function'){
+      openHomeRegionSheet({ region: baseRegion, gps: null, gpsMsg: fallbackMsg('unsupported') });
+      return;
+    }
+    homeGpsBusy = true;
+    toast('📍 현재 위치를 확인하는 중이에요…', 2000);
+    var done = function(){ homeGpsBusy = false; };
+    try {
+      geo.getCurrentPosition(function(pos){
+        done();
+        var lat = (pos && pos.coords) ? Number(pos.coords.latitude) : NaN;
+        var lon = (pos && pos.coords) ? Number(pos.coords.longitude) : NaN;
+        if (!isFinite(lat) || !isFinite(lon)){
+          openHomeRegionSheet({ region: baseRegion, gps: null, gpsMsg: fallbackMsg('fail') });
+          return;
+        }
+        toast('📍 현재 위치 기준 가까운 순으로 보여드려요', 2200);
+        openHomeRegionSheet({ region: hr || '', gps: { lat: lat, lon: lon } });
+      }, function(err){
+        done();
+        openHomeRegionSheet({ region: baseRegion, gps: null, gpsMsg: fallbackMsg((err && err.code === 1) ? 'denied' : 'fail') });
+      }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 120000 });
+    } catch (e){
+      done();
+      openHomeRegionSheet({ region: baseRegion, gps: null, gpsMsg: fallbackMsg('fail') });
+    }
+  }
+  /* v59: 홈에서 지역 칩을 누르거나 📍 내 위치로 구장 찾기를 누르면 바로 열리는 시트 —
+     상단에 그 지역 관내 이용 규정 요약, 아래에 구장 카드(홀수·요금·운영시간·거리·내 기준 판정·[⛳ 이 구장으로 게임하기]·[상세보기]) */
+  function openHomeRegionSheet(opt){
+    opt = opt || {};
+    var gps = opt.gps || null;
+    var gpsActive = !!gps;
+    var gpsMsg = opt.gpsMsg || '';
+    var region = opt.region || '';
+    if (!region && !gpsActive) region = 'other';
+    var judgeRegion = getHomeRegion();
+    var curId = currentCourse().id;
+    var items;
+    if (gpsActive){
+      items = coursesByDistance([gps.lat, gps.lon]).map(function(o){
+        return { c: o.c, d: o.d, distLabel: fmtDistKm(o.d) };
+      });
+    } else if (gpsMsg){
+      var baseG = HOME_GEO[region] || HOME_GEO.bucheon;
+      items = coursesByDistance(baseG).map(function(o){
+        return { c: o.c, d: o.d, distLabel: fmtDistKm(o.d) + ' · ' + homeRegionLabel(region) + ' 기준' };
+      });
+    } else if (region === 'other'){
+      items = coursesByDistance(HOME_GEO.other).map(function(o){
+        return { c: o.c, d: o.d, distLabel: fmtDistKm(o.d) + ' · 서울 기준' };
+      });
+    } else {
+      items = homeRegionCourses(region).map(function(c){ return { c: c, d: null, distLabel: '' }; });
+    }
+    var root = el('div', { class: 'home-course-sheet', id: 'homeCourseSheet', 'data-sheet-mode': gpsActive ? 'gps' : (gpsMsg ? 'gps-fallback' : (region === 'other' ? 'other' : 'region')) });
+    var titleText, subText;
+    if (gpsActive){
+      titleText = '📍 내 위치에서 가까운 구장';
+      subText = '지금 계신 곳에서 가까운 순 · 구장까지 거리를 함께 보여드려요';
+    } else if (gpsMsg){
+      titleText = '📍 가까운 구장 · ' + homeRegionLabel(region) + ' 기준';
+      subText = gpsMsg;
+    } else if (region === 'other'){
+      titleText = '⛳ 그 외 지역 · 가까운 구장';
+      subText = '서울 기준 가까운 순 · 구장별 내 기준 판정은 관외 기준이에요';
+    } else {
+      titleText = '⛳ ' + homeRegionLabel(region) + ' 구장 · 이용 규정';
+      subText = homeRegionLabel(region) + ' 구장 ' + items.length + '곳 · [⛳ 이 구장으로 게임하기]를 누르면 바로 라운드를 시작해요';
+    }
+    root.appendChild(el('div', { class: 'kp-head' },
+      el('div', { class: 'kp-namebox' },
+        el('div', { class: 'kp-title', id: 'homeCourseTitle', text: titleText }),
+        el('div', { class: 'kp-sub', id: 'homeCourseSub', text: subText })
+      ),
+      el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
+    ));
+    var guideRegion = '';
+    if (region && region !== 'other') guideRegion = region;
+    var guide = guideRegion ? HOME_REGION_GUIDE[guideRegion] : null;
+    if (guide){
+      var gbox = el('div', { class: 'home-guide', id: 'homeGuideBanner', 'data-guide-region': guideRegion });
+      gbox.appendChild(el('div', { class: 'hg-head', text: '🏠 ' + homeRegionLabel(guideRegion) + ' 기준 · 꼭 알아 둘 이용 규정' }));
+      var gul = el('ul', { class: 'hg-list' });
+      guide.lines.forEach(function(t){ gul.appendChild(el('li', { text: t })); });
+      gbox.appendChild(gul);
+      gbox.appendChild(el('div', { class: 'hg-foot', text: '※ 공식 자료(2026-12-24 확인)에 있는 내용만 정리했어요 · 방문 전 전화로 한 번 더 확인해 주세요.' }));
+      root.appendChild(gbox);
+    } else {
+      var noteText;
+      if (gpsActive) noteText = '📍 현재 계신 곳에서 가까운 순으로 보여드려요. 홈에서 [🏠 내 거주지]를 고르면 그 지역 관내 규정도 함께 보여드려요.';
+      else if (gpsMsg) noteText = '📍 ' + gpsMsg;
+      else noteText = '선택한 거주지(그 외 지역)의 관내 규정은 아직 정리하지 못했어요. 아래 [🏠 내 기준 판정]은 관외 기준이에요. 구장 전화로 한 번 더 확인해 주세요.';
+      root.appendChild(el('div', { class: 'home-guide note', id: 'homeGuideNote', text: noteText }));
+    }
+    var countEl = el('div', { class: 'hcs-count', id: 'homeCourseCount' });
+    root.appendChild(countEl);
+    if (!judgeRegion){
+      root.appendChild(el('div', { class: 'hcs-hint', id: 'homeJudgeHint', text: '🏠 홈에서 내 거주지를 고르면 구장마다 내 기준 판정(🟢/🟡/☎️)을 보여드려요' }));
+    }
+    var listBox = el('div', { class: 'home-course-list', id: 'homeCourseList' });
+    root.appendChild(listBox);
+    var isRanked = (gpsActive || !!gpsMsg || region === 'other');
+    var shown = isRanked ? Math.min(items.length, 6) : items.length;
+
+    function cardFor(o){
+      var c = o.c;
+      var isCur = (curId === c.id);
+      var info = courseInfo(c);
+      var hjc = homeJudge(c, judgeRegion);
+      var card = el('div', { class: 'course-item home-course-card' + (isCur ? ' on' : ''), 'data-course-id': c.id });
+      card.appendChild(el('div', { class: 'course-name-row' },
+        el('span', { class: 'course-name', text: c.name }),
+        (info && info.honor) ? el('span', { class: 'course-badge badge-honor', text: (info.honor === '원정 명소' ? '⭐ ' : '🏅 ') + info.honor }) : null,
+        c.badge ? el('span', { class: 'course-badge ' + (c.badgeKind === 'warn' ? 'badge-warn' : 'badge-limit'), text: c.badge }) : null,
+        isCur ? el('span', { class: 'course-badge badge-cur', text: '사용 중' }) : null
+      ));
+      if (o.distLabel){
+        card.appendChild(el('div', { class: 'hc-dist-wrap' },
+          el('span', { class: 'hc-dist', 'data-dist-km': String(Math.round(o.d * 10) / 10), text: '📍 ' + o.distLabel })
+        ));
+      }
+      if (hjc){
+        card.appendChild(el('div', { class: 'home-judge hj-' + hjc.lv, 'data-judge': hjc.lv },
+          el('span', { class: 'hj-k', text: '🏠 내 기준 판정' }),
+          el('span', { class: 'hj-v', text: hjc.t })
+        ));
+      }
+      var metaBits = [c.holes ? (c.holes + '홀') : '스크린 1면'];
+      if (c.feeShort && !isUnknownText(c.feeShort)) metaBits.push(c.feeShort);
+      if (c.phone) metaBits.push('☎ ' + c.phone);
+      card.appendChild(el('div', { class: 'course-meta2 home-course-meta', text: metaBits.join(' · ') }));
+      card.appendChild(el('div', { class: 'hc-hours', text: '🕒 ' + shortCourseHours(c) }));
+      card.appendChild(el('div', { class: 'hc-actions' },
+        el('button', { class: 'btn primary hc-play-btn', type: 'button', 'data-play': c.id, onclick: function(){ startWithCourse(c); } }, '⛳ 이 구장으로 게임하기'),
+        el('button', { class: 'btn hc-detail-btn', type: 'button', 'data-detail': c.id, onclick: function(){ openCourseDetail(c, function(){ openHomeRegionSheet(opt); }); } }, '상세보기')
+      ));
+      return card;
+    }
+    function paint(){
+      clear(listBox);
+      var lim = shown;
+      var where = gpsActive ? '📍 현재 위치 기준 가까운 순 ' : (gpsMsg ? '📍 ' + homeRegionLabel(region) + ' 기준 가까운 순 ' : (region === 'other' ? '📍 서울 기준 가까운 순 ' : homeRegionLabel(region) + ' 구장 '));
+      countEl.textContent = where + items.length + '곳' + (lim < items.length ? ' 중 ' + lim + '곳' : '');
+      if (!items.length){
+        listBox.appendChild(el('div', { class: 'empty-note', style: 'margin-top:10px;padding:14px;font-size:16.5px', text: '이 지역 구장은 아직 자료를 준비하고 있어요 · 다음 업데이트에 채워요.' }));
+        return;
+      }
+      items.slice(0, lim).forEach(function(o){ listBox.appendChild(cardFor(o)); });
+      if (items.length > lim){
+        listBox.appendChild(el('button', {
+          class: 'btn hcs-more', id: 'homeCourseMoreBtn', type: 'button',
+          onclick: function(){ shown = Math.min(items.length, shown + 10); paint(); }
+        }, '더 보기 · ' + (items.length - lim) + '곳 남음'));
+      }
+    }
+    paint();
+    root.appendChild(el('p', { class: 'hcs-foot', text: '※ 운영 시간·요금·휴장일은 구장 사정으로 바뀔 수 있으니 방문 전에 전화나 지도로 한 번 더 확인해 주세요.' }));
+    openSheet(root);
+  }
   function homeRegionBar(mode, onChange){
     var compact = (mode === 'sheet');
     var box = el('section', { class: 'home-bar' + (compact ? ' compact' : ''), id: compact ? 'homeRegionBarSheet' : 'homeRegionBar' });
@@ -1947,7 +2225,8 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
         valEl.appendChild(document.createTextNode('🏠 내 거주지: '));
         valEl.appendChild(el('b', { text: now ? homeRegionLabel(now) : '미설정' }));
       } else if (sub){
-        sub.textContent = now ? (homeRegionLabel(now) + ' 기준 · 구장마다 내 기준 판정을 보여드려요') : '고르면 구장마다 내 기준 판정 배지를 보여드려요';
+        /* v59: 홈에서는 지역을 누르면 그 지역 규정·구장·[⛳ 게임하기] 시트가 바로 열려요 */
+        sub.textContent = now ? (homeRegionLabel(now) + ' 기준 · 지역을 다시 누르면 규정과 구장이 열려요') : '지역을 누르면 그 지역 규정과 구장이 바로 열려요';
       }
       for (var i = 0; i < chipBox.children.length; i++){
         var on = HOME_REGIONS[i].id === now;
@@ -1972,6 +2251,8 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
           if (compact) setChipsOpen(false);
           if (onChange) onChange(r.id);
           toast(r.id ? ('🏠 ' + r.label + ' 기준으로 판정을 바꿨어요') : '내 거주지 설정을 비웠어요');
+          /* v59: 홈에서 지역 칩을 누르면 그 지역 규정·구장·[⛳ 게임하기] 시트를 바로 연다 ('미설정'은 시트 없이 설정만 비움) */
+          if (!compact && r.id) openHomeRegionSheet({ region: r.id });
         }
       }));
     });
@@ -1990,6 +2271,14 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
         sub
       ));
       box.appendChild(chipBox);
+      /* v59: 📍 내 위치로 구장 찾기 — GPS 허용 시 가까운 순·거리 표시, 거부·실패 시 거주지 기준 fallback */
+      box.appendChild(el('button', {
+        class: 'home-locate-btn', id: 'homeLocateBtn', type: 'button', 'aria-label': '📍 내 위치로 구장 찾기',
+        onclick: function(){ findNearbyByGps(); }
+      },
+        el('span', { class: 'hl-main', text: '📍 내 위치로 구장 찾기' }),
+        el('span', { class: 'hl-sub', text: '지금 계신 곳에서 가까운 구장부터 · 거리 표시' })
+      ));
     }
     paint();
     return box;
@@ -2479,15 +2768,16 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
     toast('지난 기록에 저장했어요!');
     refresh();
   }
-  function openCourseDetail(courseOrId){
+  function openCourseDetail(courseOrId, backFn){
     var c = (typeof courseOrId === 'string') ? courseById(courseOrId) : courseOrId;
     if (!c) return;
     var isCustom = c.id === 'custom';
+    var hasBack = (typeof backFn === 'function');
     var root = el('div', { class: 'cd-sheet', id: 'courseDetailSheet', 'data-course-id': c.id });
     var body = el('div', { class: 'cd-body', id: 'cdBody' });
     root.appendChild(body);
     body.appendChild(el('div', { class: 'cd-top' },
-      el('button', { class: 'cd-back', type: 'button', onclick: function(){ openCoursesSheet(); } }, iconEl('back', 16), '구장 목록'),
+      el('button', { class: 'cd-back', type: 'button', onclick: function(){ if (hasBack) backFn(); else openCoursesSheet(); } }, iconEl('back', 16), hasBack ? '뒤로' : '구장 목록'),
       el('button', { class: 'kp-close', type: 'button', text: '닫기', onclick: closeSheet })
     ));
     body.appendChild(el('div', { class: 'kp-sub', text: isCustom ? '원하는 홀 수(9~72홀)와 코스별 파를 직접 정해 기록' : ((courseAreaLine(c) ? courseAreaLine(c) + ' · ' : '') + '구장 상세 안내') }));
@@ -2937,10 +3227,18 @@ table.sgrid.compact .cellbtn{min-height:44px;font-size:20px;padding:0 2px}
           onclick: function(){ var now = toggleFav(c.id); toast(now ? '⭐ ' + c.name + '을(를) 즐겨찾기에 넣었어요' : '즐겨찾기에서 뺐어요', 1600); renderList(); }
         }, fav ? '⭐' : '☆')
       ));
-      card.appendChild(el('button', {
-        class: 'btn course-detail-btn', type: 'button',
-        onclick: function(){ openCourseDetail(c); }
-      }, isCustom ? '홀 수 골라 직접 설정하기' : '상세 보기'));
+      if (isCustom){
+        card.appendChild(el('button', {
+          class: 'btn course-detail-btn', type: 'button',
+          onclick: function(){ openCourseDetail(c); }
+        }, '홀 수 골라 직접 설정하기'));
+      } else {
+        /* v59: 구장 카드에서 [⛳ 이 구장으로 게임하기]와 [상세보기]를 나란히 — 1번 터치로 바로 라운드 시작 */
+        card.appendChild(el('div', { class: 'course-card-actions' },
+          el('button', { class: 'btn primary course-play-btn', type: 'button', 'data-play': c.id, onclick: function(){ startWithCourse(c); } }, '⛳ 이 구장으로 게임하기'),
+          el('button', { class: 'btn course-detail-btn', type: 'button', 'data-detail': c.id, onclick: function(){ openCourseDetail(c); } }, '상세보기')
+        ));
+      }
       return card;
     }
 
